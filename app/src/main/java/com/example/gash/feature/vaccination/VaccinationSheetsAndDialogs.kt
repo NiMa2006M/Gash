@@ -1,6 +1,7 @@
 package com.example.gash.feature.vaccination
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -14,6 +15,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -42,19 +44,31 @@ fun VaccinationSheetsAndDialogs(
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
                 )
                 if (uiState.availableVaccineTypes.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.vaccination_picker_vaccine_empty),
-                        color = GashTextSecondary,
-                        modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
-                    )
-                    OutlinedButton(
-                        onClick = {
-                            actions.onDismissPicker()
-                            actions.onGoToVaccineSettings()
-                        },
-                        modifier = Modifier.padding(horizontal = 20.dp)
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 32.dp),
+                        contentAlignment = Alignment.Center
                     ) {
-                        Text(stringResource(R.string.vaccination_define_vaccines), color = GashGreen)
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = stringResource(R.string.vaccination_picker_vaccine_empty),
+                                color = GashTextSecondary,
+                                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                            )
+                            OutlinedButton(
+                                onClick = {
+                                    actions.onDismissPicker()
+                                    actions.onGoToVaccineSettings()
+                                },
+                                modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
+                            ) {
+                                Text(stringResource(R.string.vaccination_define_vaccines), color = GashGreen)
+                            }
+                        }
                     }
                 } else {
                     uiState.availableVaccineTypes.forEach { type ->
