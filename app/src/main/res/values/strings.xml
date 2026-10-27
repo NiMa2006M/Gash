@@ -51,13 +51,13 @@
     <string name="activation_form_phoneNumber">Enter your mobile number</string>
     <string name="activation_form_requestCode">Request verification code</string>
     <string name="activation_form_fillAllFields">Please fill in all fields</string>
+    <string name="activation_form_invalidPhone">The mobile number is not valid</string>
 
     <string name="activation_code_title">Enter the code you received</string>
     <string name="activation_code_codeSendTo">Verification code sent to %1$s</string>
     <string name="activation_code_wrongCode">You entered the wrong code!</string>
     <string name="activation_code_resendCode">Resend verification code</string>
-    <string name="activation_code_codeRemainingTime">Code will be resent in %1$02d:%2$02d</string>
-
+    <string name="activation_code_codeRemainingTime">You can request again in %1$02d:%2$02d</string>
 
     <!-- ERROR -->
     <string name="error_empty_rfid_code">RFID code cannot be empty</string>
@@ -80,6 +80,11 @@
     <string name="error_nothing_to_export">There is nothing to export</string>
     <string name="error_export_source_not_found">This item was not found</string>
     <string name="error_export_failed">Couldn\'t create the file. Please try again.</string>
+    <string name="error_sms_permission_denied">SMS permission is required to send your request. Enable it in the app settings.</string>
+    <string name="error_sms_unavailable">Sending SMS is not possible on this device.</string>
+    <string name="error_sms_send_failed">Couldn\'t send the SMS. Check your SIM and signal, then try again.</string>
+    <string name="error_too_many_activation_attempts">Too many wrong attempts. Please request a new code.</string>
+    <string name="error_no_activation_request">No pending request. Please request a code again.</string>
 
     <!-- HOME -->
     <string name="operation_milking">Milking</string>

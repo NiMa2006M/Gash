@@ -1,5 +1,6 @@
 package com.example.gash.feature.activation
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,6 +37,7 @@ import com.example.gash.ui.theme.GashGreen
 import com.example.gash.ui.theme.GashTextSecondary
 
 
+@SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
 fun ActivationCodeContent(
     uiState: ActivationUiState,
@@ -146,6 +148,17 @@ fun ActivationCodeContent(
 
             }
 
+            uiState.formError?.let { error ->
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = error.asString(),
+                    modifier = Modifier.fillMaxWidth(),
+                    color = androidx.compose.material3.MaterialTheme.colorScheme.error,
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center
+                )
+            }
+
             Spacer(Modifier.height(16.dp))
 
             if (uiState.remainingSeconds > 0) {
@@ -157,7 +170,8 @@ fun ActivationCodeContent(
             } else {
 
                 TextButton(
-                    onClick = onResendCode
+                    onClick = onResendCode,
+                    enabled = !uiState.isRequestingCode
                 ) {
                     Text(text = stringResource(R.string.activation_code_resendCode))
                 }

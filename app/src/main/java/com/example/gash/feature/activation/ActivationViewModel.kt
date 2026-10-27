@@ -1,11 +1,13 @@
 package com.example.gash.feature.activation
 
-
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.gash.R
+import com.example.gash.domain.error.DomainError
 import com.example.gash.domain.usecase.activation.ActivateDeviceUseCase
+import com.example.gash.domain.usecase.activation.RequestActivationCodeUseCase
 import com.example.gash.ui.helper.UiText
+import com.example.gash.ui.helper.toUiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -18,11 +20,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
-
+import kotlin.time.Duration.Companion.milliseconds
 
 @HiltViewModel
 class ActivationViewModel @Inject constructor(
-    private val activateDeviceUseCase: ActivateDeviceUseCase
+    private val activateDeviceUseCase: ActivateDeviceUseCase,
+    private val requestActivationCodeUseCase: RequestActivationCodeUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(ActivationUiState())
@@ -37,22 +40,26 @@ class ActivationViewModel @Inject constructor(
     fun onFarmIdChange(value: String) = _uiState.update { it.copy(farmId = value, formError = null) }
     fun onPhoneNumberChange(value: String) = _uiState.update { it.copy(phoneNumber = value, formError = null) }
 
-
     fun onRequestCode() {
         val s = _uiState.value
         if (s.farmName.isBlank() || s.farmId.isBlank() || s.phoneNumber.isBlank()) {
             _uiState.update { it.copy(formError = UiText.StringResource(R.string.activation_form_fillAllFields)) }
             return
         }
-        _uiState.update {
-            it.copy(step = ActivationStep.CodeEntry, formError = null, isCodeError = false, enteredCode = "")
+        sendRequest()
+    }
+
+    fun onSmsPermissionResult(granted: Boolean) {
+        if (!granted) {
+            _uiState.update { it.copy(formError = DomainError.SmsPermissionDenied.toUiText()) }
+            return
         }
-        startCountdown()
+        if (_uiState.value.step == ActivationStep.CodeEntry) onResendCode() else onRequestCode()
     }
 
     fun onEditClick() {
         countdownJob?.cancel()
-        _uiState.update { it.copy(step = ActivationStep.Form) }
+        _uiState.update { it.copy(step = ActivationStep.Form, formError = null) }
     }
 
     fun onCodeChange(value: String) {
@@ -61,14 +68,42 @@ class ActivationViewModel @Inject constructor(
     }
 
     fun onResendCode() {
-        _uiState.update {
-            it.copy(
-                isCodeError = false,
-                enteredCode = ""
-            )
-        }
+        _uiState.update { it.copy(isCodeError = false, enteredCode = "") }
+        sendRequest()
+    }
 
-        startCountdown()
+    private fun sendRequest() {
+        val s = _uiState.value
+        if (s.isRequestingCode) return
+
+        viewModelScope.launch {
+            _uiState.update { it.copy(isRequestingCode = true, formError = null) }
+            val result = requestActivationCodeUseCase(
+                farmName = s.farmName,
+                farmId = s.farmId,
+                phoneNumber = s.phoneNumber
+            )
+            _uiState.update { it.copy(isRequestingCode = false) }
+
+            if (result.isSuccess) {
+                _uiState.update {
+                    it.copy(
+                        phoneNumber = result.getOrThrow(),
+                        step = ActivationStep.CodeEntry,
+                        isCodeError = false,
+                        enteredCode = ""
+                    )
+                }
+                startCountdown()
+            } else {
+                val error = result.exceptionOrNull()
+                if (error is DomainError.SmsPermissionDenied) {
+                    _events.emit(ActivationEvent.RequestSmsPermission)
+                } else {
+                    _uiState.update { it.copy(formError = error?.toUiText()) }
+                }
+            }
+        }
     }
 
     fun onSubmitCode() {
@@ -85,9 +120,17 @@ class ActivationViewModel @Inject constructor(
             )
             _uiState.update { it.copy(isSubmitting = false) }
             if (result.isSuccess) {
-                _events.emit(ActivationEvent.NavigateToHome)
+            _events.emit(ActivationEvent.NavigateToHome)
             } else {
-                _uiState.update { it.copy(isCodeError = true) }
+                val error = result.exceptionOrNull()
+                if (error is DomainError.InvalidActivationCode) {
+                    _uiState.update { it.copy(isCodeError = true) }
+                } else {
+                    countdownJob?.cancel()
+                    _uiState.update {
+                        it.copy(formError = error?.toUiText(), enteredCode = "", remainingSeconds = 0)
+                    }
+                }
             }
         }
     }
@@ -97,7 +140,7 @@ class ActivationViewModel @Inject constructor(
         countdownJob = viewModelScope.launch {
             for (remaining in COUNTDOWN_SECONDS downTo 0) {
                 _uiState.update { it.copy(remainingSeconds = remaining) }
-                delay(1000)
+                delay(1000.milliseconds)
             }
         }
     }
@@ -108,8 +151,6 @@ class ActivationViewModel @Inject constructor(
     }
 
     fun onCodeFocus() {
-        _uiState.update {
-            it.copy(isCodeError = false)
-        }
+        _uiState.update { it.copy(isCodeError = false) }
     }
 }

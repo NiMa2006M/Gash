@@ -1,5 +1,8 @@
 package com.example.gash.feature.activation
 
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -13,10 +16,16 @@ fun ActivationRoute(
     viewModel: ActivationViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val smsPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted -> viewModel.onSmsPermissionResult(granted) }
+
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
             when (event) {
                 ActivationEvent.NavigateToHome -> onActivated()
+                ActivationEvent.RequestSmsPermission ->
+                    smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
             }
         }
     }

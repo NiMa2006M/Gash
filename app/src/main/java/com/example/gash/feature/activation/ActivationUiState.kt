@@ -13,6 +13,7 @@ data class ActivationUiState(
     val enteredCode: String = "",
     val isCodeError: Boolean = false,
     val remainingSeconds: Int = 59,
-    val isSubmitting: Boolean = false
+    val isSubmitting: Boolean = false,
+    val isRequestingCode: Boolean = false
 )
 

@@ -5,7 +5,11 @@ import com.example.gash.core.locale.LanguageProvider
 import com.example.gash.core.security.ActivationCodeValidator
 import com.example.gash.core.security.AndroidIdProvider
 import com.example.gash.core.security.DeviceIdProvider
-import com.example.gash.core.security.XorActivationCodeValidator
+import com.example.gash.core.security.HmacActivationCodeValidator
+import com.example.gash.core.security.NonceGenerator
+import com.example.gash.core.security.SecureNonceGenerator
+import com.example.gash.core.sms.AndroidSmsSender
+import com.example.gash.core.sms.SmsSender
 import com.example.gash.data.repository.ActivationRepositoryImpl
 import com.example.gash.data.repository.AnimalRepositoryImpl
 import com.example.gash.data.repository.HerdRepositoryImpl
@@ -60,7 +64,11 @@ abstract class RepositoryModule {
 
     @Binds
     @Singleton
-    abstract fun bindActivationCodeValidator(impl: XorActivationCodeValidator): ActivationCodeValidator
+    abstract fun bindActivationCodeValidator(impl: HmacActivationCodeValidator): ActivationCodeValidator
+
+    @Binds
+    @Singleton
+    abstract fun bindNonceGenerator(impl: SecureNonceGenerator): NonceGenerator
 
     @Binds
     @Singleton
@@ -89,4 +97,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindVaccinationRepository(impl: VaccinationRepositoryImpl): VaccinationRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSmsSender(impl: AndroidSmsSender): SmsSender
 }

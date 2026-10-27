@@ -26,6 +26,12 @@ fun DomainError.toUiText(): UiText = when (this) {
     is DomainError.NothingToExport -> UiText.StringResource(R.string.error_nothing_to_export)
     is DomainError.ExportSourceNotFound -> UiText.StringResource(R.string.error_export_source_not_found)
     is DomainError.ExportFailed -> UiText.StringResource(R.string.error_export_failed)
+    is DomainError.InvalidPhoneNumber -> UiText.StringResource(R.string.activation_form_invalidPhone)
+    is DomainError.SmsPermissionDenied -> UiText.StringResource(R.string.error_sms_permission_denied)
+    is DomainError.SmsUnavailable -> UiText.StringResource(R.string.error_sms_unavailable)
+    is DomainError.SmsSendFailed -> UiText.StringResource(R.string.error_sms_send_failed)
+    is DomainError.TooManyActivationAttempts -> UiText.StringResource(R.string.error_too_many_activation_attempts)
+    is DomainError.NoActivationRequest -> UiText.StringResource(R.string.error_no_activation_request)
 }
 
 fun Throwable.toUiText(): UiText =

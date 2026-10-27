@@ -52,13 +52,13 @@
     <string name="activation_form_phoneNumber">شماره همراه خود رو وارد کنید</string>
     <string name="activation_form_requestCode">دریافت کد تایید</string>
     <string name="activation_form_fillAllFields">همه‌ی فیلدها را پر کنید</string>
+    <string name="activation_form_invalidPhone">شماره همراه معتبر نیست</string>
 
     <string name="activation_code_title">کد دریافتی را وارد کنید</string>
     <string name="activation_code_codeSendTo">کد تایید به شماره %1$s ارسال شد</string>
     <string name="activation_code_wrongCode">کد رو اشتباه وارد کردی!</string>
     <string name="activation_code_resendCode">دریافت مجدد کد تایید</string>
-    <string name="activation_code_codeRemainingTime">کد تا %1$02d:%2$02d دیگر برای شما ارسال خواهد شد</string>
-
+    <string name="activation_code_codeRemainingTime">تا %1$02d:%2$02d دیگر می‌توانید دوباره درخواست دهید</string>
 
     <!-- ERROR -->
     <string name="error_empty_rfid_code">کد آر‌اف‌آي‌دی نمی‌تواند خالی باشد</string>
@@ -81,6 +81,11 @@
     <string name="error_nothing_to_export">داده‌ای برای ارسال وجود ندارد</string>
     <string name="error_export_source_not_found">این مورد پیدا نشد</string>
     <string name="error_export_failed">ساخت فایل ناموفق بود. دوباره تلاش کن.</string>
+    <string name="error_sms_permission_denied">برای ارسال درخواست، اجازه‌ی ارسال پیامک لازم است. آن را در تنظیمات برنامه فعال کن.</string>
+    <string name="error_sms_unavailable">ارسال پیامک روی این دستگاه ممکن نیست.</string>
+    <string name="error_sms_send_failed">ارسال پیامک ناموفق بود. سیم‌کارت و آنتن‌دهی را بررسی کن و دوباره تلاش کن.</string>
+    <string name="error_too_many_activation_attempts">تعداد تلاش‌های اشتباه زیاد بود. کد جدید درخواست کن.</string>
+    <string name="error_no_activation_request">درخواستی ثبت نشده. دوباره درخواست کد بده.</string>
 
     <!-- HOME -->
     <string name="operation_milking">شیردوشی</string>

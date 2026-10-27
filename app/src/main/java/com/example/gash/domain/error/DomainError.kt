@@ -30,7 +30,12 @@ sealed class DomainError(cause: Throwable? = null) : Exception(cause) {
     data object VaccinationRecordNotFound : DomainError()
     data object NothingToExport : DomainError()
     data object ExportSourceNotFound : DomainError()
-
     class ExportFailed(cause: Throwable? = null) : DomainError(cause)
+    data object InvalidPhoneNumber : DomainError()
+    data object SmsPermissionDenied : DomainError()
+    data object SmsUnavailable : DomainError()
+    data object TooManyActivationAttempts : DomainError()
+    data object NoActivationRequest : DomainError()
+    class SmsSendFailed(cause: Throwable? = null) : DomainError(cause)
     class Unknown(cause: Throwable? = null) : DomainError(cause)
 }

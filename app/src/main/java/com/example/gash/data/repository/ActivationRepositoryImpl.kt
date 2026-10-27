@@ -1,9 +1,11 @@
 package com.example.gash.data.repository
 
 import com.example.gash.core.datastore.ActivationPreferences
+import com.example.gash.domain.model.PendingActivation
 import com.example.gash.domain.repository.ActivationRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
+
 
 class ActivationRepositoryImpl @Inject constructor(
     private val prefs: ActivationPreferences
@@ -17,4 +19,16 @@ class ActivationRepositoryImpl @Inject constructor(
         prefs.saveActivation(farmName, farmId, phoneNumber)
 
     override suspend fun clearActivation() = prefs.clearActivation()
+
+    override suspend fun getPendingActivation(): PendingActivation? =
+        prefs.getPendingActivation()?.let {
+            PendingActivation(it.nonce, it.phoneNumber, it.farmId, it.failedAttempts)
+        }
+
+    override suspend fun savePendingActivation(nonce: String, phoneNumber: String, farmId: String) =
+        prefs.savePendingActivation(nonce, phoneNumber, farmId)
+
+    override suspend fun incrementFailedAttempts(): Int = prefs.incrementFailedAttempts()
+
+    override suspend fun clearPendingActivation() = prefs.clearPendingActivation()
 }
