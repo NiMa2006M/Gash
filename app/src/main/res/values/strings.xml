@@ -150,6 +150,14 @@
     <string name="herd_detail_culling_from_herd">Culling from the herd</string>
     <string name="herd_detail_view_list">list view</string>
     <string name="herd_detail_view_grid">grid view</string>
+    <string name="herd_detail_rfid_scan_hint">Scan it: the reader\'s Enter registers the animal instantly</string>
+    <string name="herd_detail_register_counter">%1$d registered</string>
+    <string name="herd_detail_register_success">Registered: %1$s</string>
+    <string name="herd_detail_register_failure">%1$s not registered: %2$s</string>
+    <string name="herd_detail_keep_tags">Keep tag values for the next animal</string>
+    <string name="herd_detail_register_and_next">Register and next</string>
+    <string name="herd_detail_register_finish">Done</string>
+
 
     <!-- ANIMAL DETAIL -->
     <string name="animal_detail_status_active">Active</string>

@@ -39,7 +39,6 @@ class RfidTagRepositoryImpl @Inject constructor(
                     return@withTransaction
                 }
 
-                // این تگ الان رو یه دام دیگه فعاله - فقط وقتی مجازه که اون دام منقضی شده باشه
                 if (activeByCode != null) {
                     val ownerAnimal = activeByCode.animalId?.let { animalDao.getById(it) }
                     val ownerIsExpired = ownerAnimal?.expiredAt != null

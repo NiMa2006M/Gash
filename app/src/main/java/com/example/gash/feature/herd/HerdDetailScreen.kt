@@ -63,8 +63,7 @@ fun HerdDetailScreen(
     onToggleUnassignedSelection: (Long) -> Unit,
     onConfirmAddExisting: () -> Unit,
     onRemoveAnimalFromHerd: (Long) -> Unit,
-    onConfirmRegisterNew: (String?, AnimalTags) -> Unit,
-    onRfidCodeChange: () -> Unit
+    onConfirmRegisterNew: (String?, AnimalTags) -> Unit
 ) {
     var flippedAnimalId by rememberSaveable {
         mutableStateOf<Long?>(null)
@@ -337,20 +336,20 @@ fun HerdDetailScreen(
             onRegisterNew = onRegisterNewSelected,
             onDismiss = onDismissAddSheet
         )
+        AddAnimalMode.RegisterNew -> RegisterNewAnimalSheet(
+            tagConfigs = uiState.enabledTags,
+            registeredCount = uiState.registeredCount,
+            feedback = uiState.registerFeedback,
+            isSubmitting = uiState.isSubmitting,
+            onConfirm = onConfirmRegisterNew,
+            onDismiss = onDismissAddSheet
+        )
         AddAnimalMode.PickExisting -> PickExistingAnimalsSheet(
             animals = uiState.unassignedAnimals,
             selectedIds = uiState.selectedUnassignedIds,
             isSubmitting = uiState.isSubmitting,
             onToggle = onToggleUnassignedSelection,
             onConfirm = onConfirmAddExisting,
-            onDismiss = onDismissAddSheet
-        )
-        AddAnimalMode.RegisterNew -> RegisterNewAnimalSheet(
-            tagConfigs = uiState.enabledTags,
-            error = uiState.error,
-            isSubmitting = uiState.isSubmitting,
-            onRfidCodeChange = onRfidCodeChange,
-            onConfirm = onConfirmRegisterNew,
             onDismiss = onDismissAddSheet
         )
         null -> Unit

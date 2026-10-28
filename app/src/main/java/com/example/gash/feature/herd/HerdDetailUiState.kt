@@ -13,13 +13,24 @@ data class HerdDetailUiState(
     val addSheetMode: AddAnimalMode? = null,
     val unassignedAnimals: List<Animal> = emptyList(),
     val selectedUnassignedIds: Set<Long> = emptySet(),
-    val error: UiText? = null,
     val isSubmitting: Boolean = false,
-    val enabledTags: List<TagConfig> = emptyList()
-)
+    val enabledTags: List<TagConfig> = emptyList(),
+    val registeredCount: Int = 0,
+    val registerFeedback: RegisterNewFeedback? = null)
 
 sealed interface AddAnimalMode {
     data object ChooseMethod : AddAnimalMode
     data object PickExisting : AddAnimalMode
     data object RegisterNew : AddAnimalMode
+}
+sealed interface RegisterNewFeedback {
+    val id: Long
+
+    data class Success(override val id: Long, val rfidCode: String?) : RegisterNewFeedback
+
+    data class Failure(
+        override val id: Long,
+        val rfidCode: String?,
+        val message: UiText
+    ) : RegisterNewFeedback
 }

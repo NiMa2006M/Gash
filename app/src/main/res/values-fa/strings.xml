@@ -151,6 +151,14 @@
     <string name="herd_detail_culling_from_herd">حذف از گله</string>
     <string name="herd_detail_view_list">نمایش لیستی</string>
     <string name="herd_detail_view_grid">نمایش مربعی</string>
+    <string name="herd_detail_rfid_scan_hint">اسکن کن؛ با Enter ریدر، دام همون لحظه ثبت می‌شه</string>
+    <string name="herd_detail_register_counter">%1$d دام ثبت شد</string>
+    <string name="herd_detail_register_success">ثبت شد: %1$s</string>
+    <string name="herd_detail_register_failure">%1$s ثبت نشد: %2$s</string>
+    <string name="herd_detail_keep_tags">نگه داشتن مقدار برچسب‌ها برای دام بعدی</string>
+    <string name="herd_detail_register_and_next">ثبت و بعدی</string>
+    <string name="herd_detail_register_finish">پایان</string>
+
 
     <!-- ANIMAL DETAIL -->
     <string name="animal_detail_status_active">فعال</string>

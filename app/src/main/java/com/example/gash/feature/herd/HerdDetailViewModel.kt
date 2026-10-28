@@ -24,6 +24,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.example.gash.R
+import com.example.gash.ui.helper.UiText
 
 @HiltViewModel
 class HerdDetailViewModel @Inject constructor(
@@ -33,7 +35,7 @@ class HerdDetailViewModel @Inject constructor(
     getAnimalsUseCase: GetAnimalsUseCase,
     private val getUnassignedAnimalsUseCase: GetUnassignedAnimalsUseCase,
     private val moveAnimalToHerdUseCase: MoveAnimalToHerdUseCase,
-    private val registerAnimalUseCase: RegisterAnimalUseCase
+    private val registerAnimalUseCase: RegisterAnimalUseCase,
 ) : ViewModel() {
 
     private val herdId: Long = savedStateHandle.toRoute<GashRoute.HerdDetail>().herdId
@@ -44,6 +46,7 @@ class HerdDetailViewModel @Inject constructor(
     private val searchQuery = MutableStateFlow("")
 
     private var unassignedJob: Job? = null
+    private var feedbackCounter = 0L
 
     init {
         viewModelScope.launch {
@@ -96,7 +99,6 @@ class HerdDetailViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 addSheetMode = AddAnimalMode.ChooseMethod,
-                error = null
             )
         }
     }
@@ -108,7 +110,6 @@ class HerdDetailViewModel @Inject constructor(
                 addSheetMode = null,
                 selectedUnassignedIds = emptySet(),
                 unassignedAnimals = emptyList(),
-                error = null
             )
         }
     }
@@ -117,7 +118,6 @@ class HerdDetailViewModel @Inject constructor(
         _uiState.update {
             it.copy(
                 addSheetMode = AddAnimalMode.PickExisting,
-                error = null
             )
         }
 
@@ -126,15 +126,6 @@ class HerdDetailViewModel @Inject constructor(
             getUnassignedAnimalsUseCase().collect { animals ->
                 _uiState.update { it.copy(unassignedAnimals = animals) }
             }
-        }
-    }
-
-    fun onRegisterNewSelected() {
-        _uiState.update {
-            it.copy(
-                addSheetMode = AddAnimalMode.RegisterNew,
-                error = null
-            )
         }
     }
 
@@ -168,17 +159,6 @@ class HerdDetailViewModel @Inject constructor(
         }
     }
 
-    fun onConfirmRegisterNew(rfidCode: String?, tags: AnimalTags) {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isSubmitting = true) }
-            val result = registerAnimalUseCase(herdId, rfidCode?.takeIf { it.isNotBlank() }, tags)
-            _uiState.update {
-                if (result.isSuccess) it.copy(isSubmitting = false, addSheetMode = null)
-                else it.copy(isSubmitting = false, error = result.exceptionOrNull()?.toUiText())
-            }
-        }
-    }
-
     fun onRemoveAnimalFromHerd(animalId: Long) {
         viewModelScope.launch {
             moveAnimalToHerdUseCase(
@@ -188,10 +168,40 @@ class HerdDetailViewModel @Inject constructor(
         }
     }
 
-    fun onRfidCodeChange() {
-        if (_uiState.value.error != null) {
-            _uiState.update {
-                it.copy(error = null)
+    fun onRegisterNewSelected() {
+        _uiState.update {
+            it.copy(
+                addSheetMode = AddAnimalMode.RegisterNew,
+                registeredCount = 0,
+                registerFeedback = null,
+            )
+        }
+    }
+
+    fun onConfirmRegisterNew(rfidCode: String?, tags: AnimalTags) {
+        val code = rfidCode?.trim()?.takeIf { it.isNotEmpty() }
+        viewModelScope.launch {
+            _uiState.update { it.copy(isSubmitting = true) }
+            val result = registerAnimalUseCase(herdId, code, tags)
+            val id = ++feedbackCounter
+            _uiState.update { state ->
+                if (result.isSuccess) {
+                    state.copy(
+                        isSubmitting = false,
+                        registeredCount = state.registeredCount + 1,
+                        registerFeedback = RegisterNewFeedback.Success(id, code)
+                    )
+                } else {
+                    state.copy(
+                        isSubmitting = false,
+                        registerFeedback = RegisterNewFeedback.Failure(
+                            id = id,
+                            rfidCode = code,
+                            message = result.exceptionOrNull()?.toUiText()
+                                ?: UiText.StringResource(R.string.common_error_unknown)
+                        )
+                    )
+                }
             }
         }
     }
