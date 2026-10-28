@@ -15,7 +15,6 @@ class ActivateDeviceUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(
         farmName: String,
-        farmId: String,
         phoneNumber: String,
         enteredCode: String
     ): Result<Unit> {
@@ -27,11 +26,10 @@ class ActivateDeviceUseCase @Inject constructor(
             deviceId = deviceIdProvider.getDeviceId(),
             nonce = pending.nonce,
             phoneNumber = pending.phoneNumber,
-            farmId = pending.farmId,
             enteredCode = enteredCode.toAsciiDigits()
         )
         if (valid) {
-            activationRepository.saveActivation(farmName, farmId, phoneNumber)
+            activationRepository.saveActivation(farmName, phoneNumber)
             return Result.success(Unit)
         }
 

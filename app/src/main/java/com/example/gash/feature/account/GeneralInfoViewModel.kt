@@ -35,7 +35,6 @@ class GeneralInfoViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                     farmName = activationRepository.farmName.first().orEmpty(),
-                    farmId = activationRepository.farmId.first().orEmpty(),
                     phoneNumber = activationRepository.phoneNumber.first().orEmpty()
                 )
             }
@@ -50,9 +49,6 @@ class GeneralInfoViewModel @Inject constructor(
     fun onFarmNameChange(value: String) =
         _uiState.update { it.copy(farmName = value, farmNameError = false, isSaved = false) }
 
-    fun onFarmIdChange(value: String) =
-        _uiState.update { it.copy(farmId = value, farmIdError = false, isSaved = false) }
-
     fun onPhoneNumberChange(value: String) =
         _uiState.update { it.copy(phoneNumber = value, phoneNumberError = false, isSaved = false) }
 
@@ -60,7 +56,7 @@ class GeneralInfoViewModel @Inject constructor(
         val state = _uiState.value
         viewModelScope.launch {
             _uiState.update { it.copy(isSubmitting = true) }
-            val result = updateFarmInfoUseCase(state.farmName, state.farmId, state.phoneNumber)
+            val result = updateFarmInfoUseCase(state.farmName, state.phoneNumber)
             val failure = result.exceptionOrNull()
 
             _uiState.update {
@@ -70,7 +66,6 @@ class GeneralInfoViewModel @Inject constructor(
                         isSaved = true,
                         error = null,
                         farmNameError = false,
-                        farmIdError = false,
                         phoneNumberError = false
                     )
                     failure is DomainError.InvalidFarmInfo -> it.copy(
@@ -78,7 +73,6 @@ class GeneralInfoViewModel @Inject constructor(
                         isSaved = false,
                         error = null,
                         farmNameError = failure.farmNameEmpty,
-                        farmIdError = failure.farmIdEmpty,
                         phoneNumberError = failure.phoneNumberEmpty
                     )
                     else -> it.copy(isSubmitting = false, error = failure?.toUiText())

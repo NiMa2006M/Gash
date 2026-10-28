@@ -142,17 +142,6 @@ fun GeneralInfoScreen(
                         Spacer(modifier = Modifier.height(16.dp))
 
                         ActivationTextField(
-                            value = uiState.farmId,
-                            onValueChange = viewModel::onFarmIdChange,
-                            placeholder = stringResource(R.string.activation_form_farmId),
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            isError = uiState.farmIdError,
-                            errorText = requiredText
-                        )
-
-                        Spacer(modifier = Modifier.height(16.dp))
-
-                        ActivationTextField(
                             value = uiState.phoneNumber,
                             onValueChange = viewModel::onPhoneNumberChange,
                             placeholder = stringResource(R.string.activation_form_phoneNumber),

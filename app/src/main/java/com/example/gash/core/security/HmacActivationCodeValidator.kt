@@ -9,15 +9,13 @@ class HmacActivationCodeValidator @Inject constructor() : ActivationCodeValidato
         deviceId: String,
         nonce: String,
         phoneNumber: String,
-        farmId: String,
         enteredCode: String
     ): Boolean {
         val expected = ActivationCodeAlgorithm.generate(
             secret = ActivationSecret.bytes,
             deviceId = deviceId,
             nonce = nonce,
-            phoneNumber = phoneNumber,
-            farmId = farmId
+            phoneNumber = phoneNumber
         )
         return MessageDigest.isEqual(
             expected.toByteArray(Charsets.UTF_8),

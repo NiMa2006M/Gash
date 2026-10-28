@@ -20,18 +20,14 @@ class RequestActivationCodeUseCase @Inject constructor(
 ) {
     suspend operator fun invoke(
         farmName: String,
-        farmId: String,
         phoneNumber: String
     ): Result<String> {
         val phone = phoneNumber.toNormalizedPhoneNumber()
         if (!phone.isValidPhoneNumber()) return Result.failure(DomainError.InvalidPhoneNumber)
 
-        val cleanFarmId = ActivationSmsFormat.sanitize(farmId)
-
         val pending = activationRepository.getPendingActivation()
         val reusable = pending != null &&
                 pending.phoneNumber == phone &&
-                pending.farmId == cleanFarmId &&
                 !pending.isExhausted
         val nonce = if (reusable) pending!!.nonce else nonceGenerator.generate()
 
@@ -40,7 +36,6 @@ class RequestActivationCodeUseCase @Inject constructor(
                 deviceId = deviceIdProvider.getDeviceId(),
                 nonce = nonce,
                 phoneNumber = phone,
-                farmId = cleanFarmId,
                 farmName = farmName
             )
         )
@@ -48,7 +43,7 @@ class RequestActivationCodeUseCase @Inject constructor(
         val sendResult = smsSender.send(ActivationSmsConfig.OPERATOR_PHONE_NUMBER, body)
         sendResult.exceptionOrNull()?.let { return Result.failure(it) }
 
-        if (!reusable) activationRepository.savePendingActivation(nonce, phone, cleanFarmId)
+        if (!reusable) activationRepository.savePendingActivation(nonce, phone)
         return Result.success(phone)
     }
 }

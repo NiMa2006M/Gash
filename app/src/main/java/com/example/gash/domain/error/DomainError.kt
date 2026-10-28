@@ -14,7 +14,6 @@ sealed class DomainError(cause: Throwable? = null) : Exception(cause) {
 
     class InvalidFarmInfo(
         val farmNameEmpty: Boolean,
-        val farmIdEmpty: Boolean,
         val phoneNumberEmpty: Boolean
     ) : DomainError()
 

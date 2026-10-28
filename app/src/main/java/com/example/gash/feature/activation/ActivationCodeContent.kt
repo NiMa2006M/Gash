@@ -159,6 +159,11 @@ fun ActivationCodeContent(
                 )
             }
 
+            uiState.manualMessage?.let { message ->
+                Spacer(Modifier.height(12.dp))
+                ManualSendFallback(messageText = message)
+            }
+
             Spacer(Modifier.height(16.dp))
 
             if (uiState.remainingSeconds > 0) {

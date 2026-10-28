@@ -40,9 +40,9 @@ import com.example.gash.ui.theme.GashText_DARKGREEN
 fun ActivationFormContent(
     uiState: ActivationUiState,
     onFarmNameChange: (String) -> Unit,
-    onFarmIdChange: (String) -> Unit,
     onPhoneNumberChange: (String) -> Unit,
-    onRequestCode: () -> Unit
+    onRequestCode: () -> Unit,
+    onManualSendConfirmed: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -85,15 +85,6 @@ fun ActivationFormContent(
             Spacer(Modifier.height(12.dp))
 
             ActivationTextField(
-                value = uiState.farmId,
-                onValueChange = onFarmIdChange,
-                placeholder = stringResource(R.string.activation_form_farmId),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Next)
-            )
-
-            Spacer(Modifier.height(12.dp))
-
-            ActivationTextField(
                 value = uiState.phoneNumber,
                 onValueChange = onPhoneNumberChange,
                 placeholder = stringResource(R.string.activation_form_phoneNumber),
@@ -103,6 +94,14 @@ fun ActivationFormContent(
             uiState.formError?.let { error ->
                 Spacer(Modifier.height(8.dp))
                 Text(text = error.asString(), color = GashError_RED, fontSize = 13.sp)
+            }
+
+            uiState.manualMessage?.let { message ->
+                Spacer(Modifier.height(12.dp))
+                ManualSendFallback(
+                    messageText = message,
+                    onContinue = onManualSendConfirmed
+                )
             }
         }
 

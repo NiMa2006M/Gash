@@ -36,9 +36,9 @@ fun ActivationRoute(
             ActivationFormContent(
                 uiState = uiState,
                 onFarmNameChange = viewModel::onFarmNameChange,
-                onFarmIdChange = viewModel::onFarmIdChange,
                 onPhoneNumberChange = viewModel::onPhoneNumberChange,
-                onRequestCode = viewModel::onRequestCode
+                onRequestCode = viewModel::onRequestCode,
+                onManualSendConfirmed = viewModel::onManualSendConfirmed
             )
         }
 

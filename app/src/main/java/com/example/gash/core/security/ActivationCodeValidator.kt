@@ -5,7 +5,6 @@ interface ActivationCodeValidator {
         deviceId: String,
         nonce: String,
         phoneNumber: String,
-        farmId: String,
         enteredCode: String
     ): Boolean
 }

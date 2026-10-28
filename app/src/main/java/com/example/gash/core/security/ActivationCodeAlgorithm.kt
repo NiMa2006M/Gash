@@ -14,12 +14,11 @@ object ActivationCodeAlgorithm {
         deviceId: String,
         nonce: String,
         phoneNumber: String,
-        farmId: String
     ): String {
         val mac = Mac.getInstance(HMAC)
         mac.init(SecretKeySpec(secret, HMAC))
         val hash = mac.doFinal(
-            "$CONTEXT|$deviceId|$nonce|$phoneNumber|$farmId".toByteArray(Charsets.UTF_8)
+            "$CONTEXT|$deviceId|$nonce|$phoneNumber".toByteArray(Charsets.UTF_8)
         )
 
         val offset = hash.last().toInt() and 0x0F

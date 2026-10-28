@@ -48,7 +48,6 @@
     <!--ACTIVATION -->
     <string name="activation_form_title">ورود به حساب کاربری</string>
     <string name="activation_form_farmName">نام دامداری رو وارد کنید</string>
-    <string name="activation_form_farmId">شناسه دامداری رو وارد کنید</string>
     <string name="activation_form_phoneNumber">شماره همراه خود رو وارد کنید</string>
     <string name="activation_form_requestCode">دریافت کد تایید</string>
     <string name="activation_form_fillAllFields">همه‌ی فیلدها را پر کنید</string>
@@ -59,6 +58,11 @@
     <string name="activation_code_wrongCode">کد رو اشتباه وارد کردی!</string>
     <string name="activation_code_resendCode">دریافت مجدد کد تایید</string>
     <string name="activation_code_codeRemainingTime">تا %1$02d:%2$02d دیگر می‌توانید دوباره درخواست دهید</string>
+
+    <string name="activation_manual_hint">پیامک ارسال نشد. می‌تونی متن زیر رو کپی کنی و از راه دیگه‌ای برای ما بفرستی. بعد از دریافت کد، اینجا واردش کن.</string>
+    <string name="activation_manual_copy">کپی متن پیام</string>
+    <string name="activation_manual_copied">کپی شد</string>
+    <string name="activation_manual_continue">فرستادم، ادامه</string>
 
     <!-- ERROR -->
     <string name="error_empty_rfid_code">کد آر‌اف‌آي‌دی نمی‌تواند خالی باشد</string>
@@ -174,7 +178,7 @@
     <!-- ACCOUNT -->
     <string name="account_logout">خروج از حساب</string>
     <string name="account_general_info">اطلاعات عمومی</string>
-    <string name="account_general_info_dec">نام دامداری، شناسه و شماره تماس</string>
+    <string name="account_general_info_dec">نام دامداری و شماره تماس</string>
     <string name="account_settings">تنظیمات</string>
     <string name="account_settings_dec">زبان برنامه و تنظیمات تگ‌ها</string>
     <string name="account_about">درباره‌ی گاش</string>
