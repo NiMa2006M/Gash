@@ -72,7 +72,7 @@ fun HerdDetailScreen(
         mutableStateOf(false)
     }
     var isGridView by rememberSaveable {
-        mutableStateOf(true)
+        mutableStateOf(false)
     }
 
     Scaffold(

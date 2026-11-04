@@ -39,6 +39,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
@@ -133,7 +134,7 @@ fun RegisterNewAnimalSheet(
                 supportingText = { Text(stringResource(R.string.herd_detail_rfid_scan_hint)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
-                    imeAction = if (hasTags) ImeAction.Next else ImeAction.Done
+                    imeAction = if (hasTags) ImeAction.Next else ImeAction.Done, keyboardType = KeyboardType.Number
                 ),
                 keyboardActions = KeyboardActions(
                     onDone = { if (canSubmit) submit(rfidCode) }
