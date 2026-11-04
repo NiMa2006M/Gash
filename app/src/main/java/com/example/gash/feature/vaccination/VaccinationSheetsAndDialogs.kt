@@ -15,12 +15,15 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.gash.R
+import com.example.gash.core.feedback.FeedbackType
+import com.example.gash.core.feedback.LocalFeedback
 import com.example.gash.ui.theme.GashGreen
 import com.example.gash.ui.theme.GashTextSecondary
 
@@ -120,6 +123,8 @@ fun VaccinationSheetsAndDialogs(
     }
 
     uiState.herdMismatchPrompt?.let { prompt ->
+        val player = LocalFeedback.current
+        LaunchedEffect(Unit) { player?.play(FeedbackType.Warning) }
         AlertDialog(
             onDismissRequest = actions.onDismissHerdMismatch,
             title = { Text(stringResource(R.string.vaccination_mismatch_title)) },

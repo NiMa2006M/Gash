@@ -5,13 +5,20 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.example.gash.core.feedback.FeedbackPlayer
+import com.example.gash.core.feedback.LocalFeedback
 import com.example.gash.ui.GashApp
 import com.example.gash.ui.theme.GashTheme
 import dagger.hilt.android.AndroidEntryPoint
+import jakarta.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var feedbackPlayer: FeedbackPlayer
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -31,7 +38,9 @@ class MainActivity : AppCompatActivity() {
 
         setContent {
             GashTheme {
-                GashApp()
+                CompositionLocalProvider(LocalFeedback provides feedbackPlayer) {
+                    GashApp()
+                }
             }
         }
     }

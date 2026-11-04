@@ -42,6 +42,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
+import com.example.gash.core.feedback.FeedbackType
+import com.example.gash.core.feedback.LocalFeedback
 import com.example.gash.domain.model.AnimalTags
 import com.example.gash.domain.model.TagConfig
 import com.example.gash.feature.animal.AnimalTagFields
@@ -64,7 +66,7 @@ fun RegisterNewAnimalSheet(
     var keepTags by remember { mutableStateOf(false) }
 
     val focusRequester = remember { FocusRequester() }
-    val haptic = LocalHapticFeedback.current
+    val player = LocalFeedback.current
 
     val hasTags = tagConfigs.isNotEmpty()
     val canSubmit = rfidCode.isNotBlank() || tags.normalized() != AnimalTags.EMPTY
@@ -76,13 +78,14 @@ fun RegisterNewAnimalSheet(
 
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
 
+
     LaunchedEffect(feedback?.id) {
         if (feedback == null) return@LaunchedEffect
         if (feedback is RegisterNewFeedback.Success) {
             if (!keepTags) tags = AnimalTags.EMPTY
-            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            player?.play(FeedbackType.Success)
         } else {
-            haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+            player?.play(FeedbackType.Error)
         }
         focusRequester.requestFocus()
     }
@@ -120,7 +123,6 @@ fun RegisterNewAnimalSheet(
                 value = rfidCode,
                 onValueChange = { raw ->
                     if (raw.any { it == '\n' || it == '\r' }) {
-                        // Some readers send the line break as a character instead of a key event
                         val cleaned = raw.filterNot { it == '\n' || it == '\r' }
                         if (cleaned.isNotBlank()) submit(cleaned) else rfidCode = ""
                     } else {

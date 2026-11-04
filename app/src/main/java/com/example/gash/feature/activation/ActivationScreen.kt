@@ -8,6 +8,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.gash.core.feedback.FeedbackType
+import com.example.gash.core.feedback.LocalFeedback
 
 @Composable
 fun ActivationRoute(
@@ -27,6 +29,12 @@ fun ActivationRoute(
                     smsPermissionLauncher.launch(Manifest.permission.SEND_SMS)
             }
         }
+
+    }
+    val player = LocalFeedback.current
+
+    LaunchedEffect(uiState.isCodeError) {
+        if (uiState.isCodeError) player?.play(FeedbackType.Error)
     }
 
     when (uiState.step) {

@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.gash.core.feedback.FeedbackType
+import com.example.gash.core.feedback.LocalFeedback
 
 @Composable
 fun AnimalDetailRoute(
@@ -11,21 +13,22 @@ fun AnimalDetailRoute(
     viewModel: AnimalDetailViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val player = LocalFeedback.current
     AnimalDetailScreen(
         uiState = uiState,
         onBack = onBack,
         onRecordWeightClick = viewModel::onRecordWeightClick,
         onDismissRecordWeight = viewModel::onDismissRecordWeight,
-        onConfirmRecordWeight = viewModel::onConfirmRecordWeight,
+        onConfirmRecordWeight = { kg -> player?.play(FeedbackType.Success); viewModel.onConfirmRecordWeight(kg) },
         onEditTagsClick = viewModel::onEditTagsClick,
         onDismissEditTags = viewModel::onDismissEditTags,
-        onConfirmEditTags = viewModel::onConfirmEditTags,
+        onConfirmEditTags = { t -> player?.play(FeedbackType.Success); viewModel.onConfirmEditTags(t) },
         onMoveHerdClick = viewModel::onMoveHerdClick,
         onDismissMoveHerd = viewModel::onDismissMoveHerd,
-        onHerdSelected = viewModel::onHerdSelected,
+        onHerdSelected = { id -> player?.play(FeedbackType.Success); viewModel.onHerdSelected(id) },
         onExpireClick = viewModel::onExpireClick,
         onDismissExpireConfirm = viewModel::onDismissExpireConfirm,
-        onConfirmExpire = viewModel::onConfirmExpire,
-        onRestoreClick = viewModel::onRestoreClick
+        onConfirmExpire = { player?.play(FeedbackType.Warning); viewModel.onConfirmExpire() },
+        onRestoreClick = { player?.play(FeedbackType.Success); viewModel.onRestoreClick() }
     )
 }

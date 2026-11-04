@@ -38,6 +38,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
+import com.example.gash.core.feedback.FeedbackType
+import com.example.gash.core.feedback.LocalFeedback
 import com.example.gash.core.operation.OperationBottomButton
 import com.example.gash.ui.theme.GashBorder
 import com.example.gash.ui.theme.GashError_RED
@@ -71,8 +73,16 @@ private fun RegisterContent(
 ) {
     val focusRequester = remember { FocusRequester() }
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
+    val player = LocalFeedback.current
     LaunchedEffect(uiState.feedback) {
-        if (uiState.feedback is RegisterFeedback.Success) focusRequester.requestFocus()
+        when (uiState.feedback) {
+            is RegisterFeedback.Success -> {
+                player?.play(FeedbackType.Success)
+                focusRequester.requestFocus()
+            }
+            is RegisterFeedback.Failure -> player?.play(FeedbackType.Error)
+            null -> Unit
+        }
     }
 
     Column(modifier = modifier.fillMaxSize()) {

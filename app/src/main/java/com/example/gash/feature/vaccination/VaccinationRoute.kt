@@ -6,6 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.gash.core.feedback.FeedbackType
+import com.example.gash.core.feedback.LocalFeedback
 
 @Composable
 fun VaccinationRoute(
@@ -16,9 +18,14 @@ fun VaccinationRoute(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
+    val player = LocalFeedback.current
+
     LaunchedEffect(Unit) {
         viewModel.events.collect { event ->
-            if (event is VaccinationEvent.Finished) onBack()
+            if (event is VaccinationEvent.Finished) {
+                player?.play(FeedbackType.Complete)
+                onBack()
+            }
         }
     }
 
@@ -41,7 +48,10 @@ fun VaccinationRoute(
             onDismissHerdMismatch = viewModel::onDismissHerdMismatch,
             onRecordClick = { record -> onAnimalClick(record.animalId) },
             onRecordDeleteClick = viewModel::onRecordDeleteClick,
-            onConfirmDeleteRecord = viewModel::onConfirmDeleteRecord,
+            onConfirmDeleteRecord = {
+                player?.play(FeedbackType.Warning)
+                viewModel.onConfirmDeleteRecord()
+            },
             onDismissDeleteRecord = viewModel::onDismissDeleteRecord,
             onFinishClick = viewModel::onFinishClick,
             onConfirmFinish = viewModel::onConfirmFinish,
