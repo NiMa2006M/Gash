@@ -55,12 +55,16 @@ fun MainScaffold(
         ) {
             homeScreen(
                 onNavigateToHerdDetail = onNavigateToHerdDetail,
-                onOperationClick = onOperationClick
+                onOperationClick = onOperationClick,
+                onProfileClick = onNavigateToGeneralInfo
             )
             accountScreen(
                 onNavigateToGeneralInfo = onNavigateToGeneralInfo,
                 onNavigateToSettings = onNavigateToSettings,
-                onNavigateToAbout = onNavigateToAbout
+                onNavigateToAbout = onNavigateToAbout,
+                onNavigateHome = {
+                    navController.navigateToMainDestination(GashRoute.Home)
+                }
             )
             fileTransferScreen()
         }

@@ -11,11 +11,17 @@ enum class HomeOperation(
     ULTRASOUND(
         labelRes = R.string.operation_ultrasound,
         iconRes = R.drawable.gash_home_icon_ultrasound
+
+
     ),
 
     VACCINATION(
         labelRes = R.string.operation_vaccination,
         iconRes = R.drawable.gash_home_icon_vaccination
+    ),
+
+    CENSUS(
+        labelRes = R.string.operation_census
     ),
 
     CIDR(

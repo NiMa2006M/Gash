@@ -9,6 +9,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -29,7 +30,10 @@ fun AccountHeader(
     isMenuExpanded: Boolean,
     onMenuClick: () -> Unit,
     onDismissMenu: () -> Unit,
-    onLogout: () -> Unit
+    onLogout: () -> Unit,
+    deviceReferenceCode: String,
+    onBackgroundClick: () -> Unit,
+    showMenu: Boolean = true
 ) {
     Box(
         modifier = Modifier
@@ -43,36 +47,44 @@ fun AccountHeader(
                 top = 8.dp,
                 bottom = 28.dp
             )
+            .clickable(
+                interactionSource = remember {
+                    androidx.compose.foundation.interaction.MutableInteractionSource()
+                },
+                indication = null
+            ) {
+                onBackgroundClick()
+            }
     ) {
 
-        Box(modifier = Modifier.align(Alignment.TopEnd)) {
-            IconButton(onClick = onMenuClick) {
-                Icon(
-                    imageVector = Icons.Default.MoreVert,
-                    contentDescription = stringResource(R.string.common_btn_more),
-                    tint = Color.White
-                )
-            }
+        if (showMenu) {
+            Box(modifier = Modifier.align(Alignment.TopEnd)) {
+                IconButton(onClick = onMenuClick) {
+                    Icon(
+                        imageVector = Icons.Default.MoreVert,
+                        contentDescription = stringResource(R.string.common_btn_more),
+                        tint = Color.White
+                    )
+                }
 
-            DropdownMenu(
-                expanded = isMenuExpanded,
-                onDismissRequest = onDismissMenu
-            ) {
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            text = stringResource(R.string.account_logout)
-                        )
-                    },
-                    leadingIcon = {
-                        Icon(
-                            painter = painterResource(R.drawable.icon_log_out),
-                            contentDescription = null,
-                            tint = GashGreen
-                        )
-                    },
-                    onClick = onLogout
-                )
+                DropdownMenu(
+                    expanded = isMenuExpanded,
+                    onDismissRequest = onDismissMenu
+                ) {
+                    DropdownMenuItem(
+                        text = {
+                            Text(stringResource(R.string.account_logout))
+                        },
+                        leadingIcon = {
+                            Icon(
+                                painter = painterResource(R.drawable.icon_log_out),
+                                contentDescription = null,
+                                tint = GashGreen
+                            )
+                        },
+                        onClick = onLogout
+                    )
+                }
             }
         }
 

@@ -184,6 +184,10 @@
 
     <!-- ACCOUNT -->
     <string name="account_logout">Log Out</string>
+    <string name="account_logout_confirm_title">Log Out</string>
+    <string name="account_logout_confirm_message">Are you sure you want to log out ?!</string>
+    <string name="account_logout_back_home">Back to Home</string>
+    <string name="account_logout_confirm_button">Log Out</string>
     <string name="account_general_info">General Info</string>
     <string name="account_general_info_dec">Livestock farm name and contact number</string>
     <string name="account_settings">Settings</string>
@@ -309,4 +313,43 @@
     <string name="herd_management_placeholder">Herd management screen coming soon</string>
     <string name="weight_placeholder">Weight screen coming soon</string>
 
+    <!-- CENSUS -->
+    <string name="operation_census">Census</string>
+    <string name="census_title">Census</string>
+    <string name="census_subtitle_select_herd">Select the herd to count</string>
+    <string name="census_header_subtitle">Herd: %1$s</string>
+    <string name="census_herd_animal_count">%1$s animals</string>
+    <string name="census_herd_empty">No herds yet. Add a herd first.</string>
+    <string name="census_scanned_label">Scanned</string>
+    <string name="census_stat_present">Present</string>
+    <string name="census_stat_absent">Absent</string>
+    <string name="census_stat_surplus">Surplus</string>
+    <string name="census_btn_show">Show</string>
+    <string name="census_btn_start">Start</string>
+    <string name="census_btn_stop">Finish</string>
+    <string name="census_hint_not_connected">Not connected to the counter</string>
+    <string name="census_hint_ready">Press Start to begin counting</string>
+    <string name="census_hint_counting">Pass the animals through the counter</string>
+    <string name="census_conn_connected">Connected</string>
+    <string name="census_conn_connecting">Connecting…</string>
+    <string name="census_conn_disconnected">Disconnected · tap to connect</string>
+    <string name="census_battery">Battery %1$s%%</string>
+    <string name="census_list_title">Animals</string>
+    <string name="census_filter_scanned">All scanned</string>
+    <string name="census_list_empty">Nothing here yet</string>
+    <string name="census_reason_other_herd">Other herd</string>
+    <string name="census_reason_no_herd">No herd</string>
+    <string name="census_reason_unregistered">Unregistered tag</string>
+    <string name="census_reason_expired">Removed animal</string>
+    <string name="census_finish_title">Finish census</string>
+    <string name="census_finish_message">Present: %1$s\nAbsent: %2$s\nSurplus: %3$s\n\nThe result will be saved and can\'t be edited.</string>
+    <string name="census_finish_confirm">Finish</string>
+    <string name="census_import">Import from counter memory</string>
+    <string name="census_import_done">%1$s tags imported from the counter</string>
+    <string name="census_import_empty">No readable tags found in the counter file</string>
+    <string name="census_import_failed">The counter did not respond</string>
+    <string name="census_error_not_connected">Not connected to the counter. Make sure the hotspot is on.</string>
+    <string name="census_error_send_failed">The command could not be sent to the counter</string>
+    <string name="error_census_operation_closed">This census is already closed</string>
+    <string name="error_census_herd_not_found">The selected herd was not found</string>
 </resources>

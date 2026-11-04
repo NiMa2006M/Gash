@@ -23,7 +23,8 @@ fun HomeScreen(
     uiState: HomeUiState,
     onNavigateToHerdDetail: (Long) -> Unit,
     onOperationClick: (HomeOperation) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onProfileClick: () -> Unit
 ) {
     val pagerState = rememberPagerState(initialPage = HomePage.OPERATIONS.ordinal) { HomePage.entries.size }
     val scope = rememberCoroutineScope()
@@ -41,7 +42,8 @@ fun HomeScreen(
         HomeHeader(
             uiState = uiState,
             currentPage = currentPage,
-            onPageSelected = { scrollTo(it) }
+            onPageSelected = { scrollTo(it) },
+            onProfileClick = onProfileClick
         )
 
         HorizontalPager(

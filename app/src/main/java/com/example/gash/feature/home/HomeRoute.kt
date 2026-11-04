@@ -9,12 +9,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 fun HomeRoute(
     onNavigateToHerdDetail: (Long) -> Unit,
     onOperationClick: (HomeOperation) -> Unit,
-    viewModel: HomeViewModel = hiltViewModel()
+    viewModel: HomeViewModel = hiltViewModel(),
+    onProfileClick: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     HomeScreen(
         uiState = uiState,
         onNavigateToHerdDetail = onNavigateToHerdDetail,
-        onOperationClick = onOperationClick
+        onOperationClick = onOperationClick,
+        onProfileClick = onProfileClick
     )
 }

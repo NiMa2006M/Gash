@@ -185,6 +185,10 @@
 
     <!-- ACCOUNT -->
     <string name="account_logout">خروج از حساب</string>
+    <string name="account_logout_confirm_title">خروج از حساب کاربری</string>
+    <string name="account_logout_confirm_message">مطمئنی می‌خوای از حساب خارج بشی؟!</string>
+    <string name="account_logout_back_home">برگشت به خانه</string>
+    <string name="account_logout_confirm_button">خروج از حساب</string>
     <string name="account_general_info">اطلاعات عمومی</string>
     <string name="account_general_info_dec">نام دامداری و شماره تماس</string>
     <string name="account_settings">تنظیمات</string>
@@ -310,5 +314,43 @@
     <string name="herd_management_placeholder">صفحه‌ی مدیریت گله به‌زودی اینجا میاد</string>
     <string name="weight_placeholder">صفحه‌ی وزن‌کشی به‌زودی اینجا میاد</string>
 
-
+    <!-- CENSUS -->
+    <string name="operation_census">سرشماری</string>
+    <string name="census_title">سرشماری</string>
+    <string name="census_subtitle_select_herd">گله‌ی مورد نظر برای سرشماری را انتخاب کنید</string>
+    <string name="census_header_subtitle">گله: %1$s</string>
+    <string name="census_herd_animal_count">%1$s راس</string>
+    <string name="census_herd_empty">هنوز گله‌ای ثبت نشده. ابتدا یک گله اضافه کنید.</string>
+    <string name="census_scanned_label">اسکن شده</string>
+    <string name="census_stat_present">حاضر</string>
+    <string name="census_stat_absent">غایب</string>
+    <string name="census_stat_surplus">مازاد</string>
+    <string name="census_btn_show">نمایش</string>
+    <string name="census_btn_start">شروع</string>
+    <string name="census_btn_stop">پایان</string>
+    <string name="census_hint_not_connected">اتصال به سرشمار برقرار نیست</string>
+    <string name="census_hint_ready">برای شروع، دکمه‌ی شروع را بزنید</string>
+    <string name="census_hint_counting">دام‌ها را از داخل سرشمار عبور دهید</string>
+    <string name="census_conn_connected">متصل</string>
+    <string name="census_conn_connecting">در حال اتصال…</string>
+    <string name="census_conn_disconnected">قطع · برای اتصال لمس کنید</string>
+    <string name="census_battery">شارژ %1$s%%</string>
+    <string name="census_list_title">فهرست دام‌ها</string>
+    <string name="census_filter_scanned">همه‌ی اسکن‌شده‌ها</string>
+    <string name="census_list_empty">موردی وجود ندارد</string>
+    <string name="census_reason_other_herd">گله‌ی دیگر</string>
+    <string name="census_reason_no_herd">بدون گله</string>
+    <string name="census_reason_unregistered">پلاک ثبت‌نشده</string>
+    <string name="census_reason_expired">دام حذف‌شده</string>
+    <string name="census_finish_title">پایان سرشماری</string>
+    <string name="census_finish_message">حاضر: %1$s\nغایب: %2$s\nمازاد: %3$s\n\nنتیجه ذخیره می‌شود و دیگر قابل ویرایش نیست.</string>
+    <string name="census_finish_confirm">پایان</string>
+    <string name="census_import">دریافت از حافظه‌ی دستگاه</string>
+    <string name="census_import_done">%1$s پلاک از حافظه‌ی دستگاه دریافت شد</string>
+    <string name="census_import_empty">پلاکی در فایل دستگاه پیدا نشد</string>
+    <string name="census_import_failed">دستگاه پاسخی نداد</string>
+    <string name="census_error_not_connected">اتصال به سرشمار برقرار نیست. از روشن بودن هات‌اسپات مطمئن شوید.</string>
+    <string name="census_error_send_failed">ارسال فرمان به دستگاه ناموفق بود</string>
+    <string name="error_census_operation_closed">این سرشماری بسته شده است</string>
+    <string name="error_census_herd_not_found">گله‌ی انتخاب‌شده پیدا نشد</string>
 </resources>

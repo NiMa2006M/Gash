@@ -2,6 +2,7 @@ package com.example.gash.feature.home
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +39,8 @@ import com.example.gash.ui.theme.GashGreen
 fun HomeHeader(
     uiState: HomeUiState,
     currentPage: HomePage,
-    onPageSelected: (HomePage) -> Unit
+    onPageSelected: (HomePage) -> Unit,
+    onProfileClick: () -> Unit
 ) {
     val headerShape = RoundedCornerShape(
         bottomStart = 28.dp,
@@ -101,7 +103,10 @@ fun HomeHeader(
                 verticalAlignment = Alignment.Top
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    ProfileAvatar(imagePath = uiState.profileImagePath)
+                    ProfileAvatar(
+                        imagePath = uiState.profileImagePath,
+                        modifier = Modifier.clickable(onClick = onProfileClick)
+                    )
                     Spacer(Modifier.width(10.dp))
                     Column(horizontalAlignment = Alignment.Start) {
                         Text(

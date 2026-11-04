@@ -11,13 +11,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.example.gash.domain.usecase.activation.GetDeviceReferenceCodeUseCase
 
 @HiltViewModel
 class AccountViewModel @Inject constructor(
     observeFarmNameUseCase: ObserveFarmNameUseCase,
     observeProfileImageUseCase: ObserveProfileImageUseCase,
+    getDeviceReferenceCodeUseCase: GetDeviceReferenceCodeUseCase,
     private val clearActivationUseCase: ClearActivationUseCase
 ) : ViewModel() {
+    val deviceReferenceCode: String = getDeviceReferenceCodeUseCase()
 
     val farmName: StateFlow<String?> = observeFarmNameUseCase()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)

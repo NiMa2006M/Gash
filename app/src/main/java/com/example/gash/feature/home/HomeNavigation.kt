@@ -6,12 +6,14 @@ import com.example.gash.core.navigation.GashRoute
 
 fun NavGraphBuilder.homeScreen(
     onNavigateToHerdDetail: (Long) -> Unit,
-    onOperationClick: (HomeOperation) -> Unit
+    onOperationClick: (HomeOperation) -> Unit,
+    onProfileClick: () -> Unit,
 ) {
     composable<GashRoute.Home> {
         HomeRoute(
             onNavigateToHerdDetail = onNavigateToHerdDetail,
-            onOperationClick = onOperationClick
+            onOperationClick = onOperationClick,
+            onProfileClick = onProfileClick
         )
     }
 }
