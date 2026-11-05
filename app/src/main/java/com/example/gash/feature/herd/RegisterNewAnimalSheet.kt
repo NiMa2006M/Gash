@@ -1,5 +1,6 @@
 package com.example.gash.feature.herd
 
+import android.R.attr.fontWeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -60,6 +61,7 @@ fun RegisterNewAnimalSheet(
     feedback: RegisterNewFeedback?,
     isSubmitting: Boolean,
     onConfirm: (rfidCode: String?, tags: AnimalTags) -> Unit,
+    onClearFeedback: () -> Unit,
     onDismiss: () -> Unit
 ) {
     var rfidCode by remember { mutableStateOf("") }
@@ -78,7 +80,6 @@ fun RegisterNewAnimalSheet(
     }
 
     LaunchedEffect(Unit) { focusRequester.requestFocus() }
-
 
     LaunchedEffect(feedback?.id) {
         if (feedback == null) return@LaunchedEffect
@@ -123,6 +124,10 @@ fun RegisterNewAnimalSheet(
             OutlinedTextField(
                 value = rfidCode,
                 onValueChange = { raw ->
+                    if (feedback != null) {
+                        onClearFeedback()
+                    }
+
                     if (raw.any { it == '\n' || it == '\r' }) {
                         val cleaned = raw.filterNot { it == '\n' || it == '\r' }
                         if (cleaned.isNotBlank()) submit(cleaned) else rfidCode = ""
@@ -134,7 +139,8 @@ fun RegisterNewAnimalSheet(
                 supportingText = { Text(stringResource(R.string.herd_detail_rfid_scan_hint)) },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
-                    imeAction = if (hasTags) ImeAction.Next else ImeAction.Done, keyboardType = KeyboardType.Number
+                    imeAction = if (hasTags) ImeAction.Next else ImeAction.Done,
+                    keyboardType = KeyboardType.Number
                 ),
                 keyboardActions = KeyboardActions(
                     onDone = { if (canSubmit) submit(rfidCode) }
@@ -172,8 +178,7 @@ fun RegisterNewAnimalSheet(
                         feedback.message.asString()
                     ),
                     color = GashError_RED,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Medium
+                    fontSize = 13.sp
                 )
                 null -> Unit
             }
@@ -183,7 +188,12 @@ fun RegisterNewAnimalSheet(
                 AnimalTagFields(
                     tagConfigs = tagConfigs,
                     values = tags,
-                    onValueChange = { slot, value -> tags = tags.withValue(slot, value) },
+                    onValueChange = { slot, value ->
+                        if (feedback != null) {
+                            onClearFeedback()
+                        }
+                        tags = tags.withValue(slot, value)
+                    },
                     onDone = { if (canSubmit) submit(rfidCode) }
                 )
                 Row(

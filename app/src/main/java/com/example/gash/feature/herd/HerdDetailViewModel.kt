@@ -178,6 +178,12 @@ class HerdDetailViewModel @Inject constructor(
         }
     }
 
+    fun onClearRegisterFeedback() {
+        if (_uiState.value.registerFeedback != null) {
+            _uiState.update { it.copy(registerFeedback = null) }
+        }
+    }
+
     fun onConfirmRegisterNew(rfidCode: String?, tags: AnimalTags) {
         val code = rfidCode?.trim()?.takeIf { it.isNotEmpty() }
         viewModelScope.launch {

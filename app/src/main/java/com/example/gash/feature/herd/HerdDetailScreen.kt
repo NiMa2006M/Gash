@@ -43,8 +43,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.gash.R
 import com.example.gash.domain.model.AnimalTags
+import com.example.gash.feature.herd.RegisterNewAnimalSheet
 import com.example.gash.ui.theme.GashGreen
 import com.example.gash.ui.theme.GashSurface
 import com.example.gash.ui.theme.GashTextPrimary
@@ -63,7 +65,8 @@ fun HerdDetailScreen(
     onToggleUnassignedSelection: (Long) -> Unit,
     onConfirmAddExisting: () -> Unit,
     onRemoveAnimalFromHerd: (Long) -> Unit,
-    onConfirmRegisterNew: (String?, AnimalTags) -> Unit
+    onConfirmRegisterNew: (String?, AnimalTags) -> Unit,
+    onClearRegisterFeedback: () -> Unit
 ) {
     var flippedAnimalId by rememberSaveable {
         mutableStateOf<Long?>(null)
@@ -342,6 +345,7 @@ fun HerdDetailScreen(
             feedback = uiState.registerFeedback,
             isSubmitting = uiState.isSubmitting,
             onConfirm = onConfirmRegisterNew,
+            onClearFeedback = onClearRegisterFeedback,
             onDismiss = onDismissAddSheet
         )
         AddAnimalMode.PickExisting -> PickExistingAnimalsSheet(
