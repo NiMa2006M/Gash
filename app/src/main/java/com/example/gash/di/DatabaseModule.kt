@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.example.gash.core.database.AppDatabase
 import com.example.gash.core.database.dao.AnimalDao
+import com.example.gash.core.database.dao.CensusDao
 import com.example.gash.core.database.dao.ExportDao
 import com.example.gash.core.database.dao.HerdDao
 import com.example.gash.core.database.dao.RfidTagDao
@@ -48,4 +49,7 @@ object DatabaseModule {
 
     @Provides
     fun provideExportDao(db: AppDatabase): ExportDao = db.exportDao()
+
+    @Provides
+    fun provideCensusDao(db: AppDatabase): CensusDao = db.censusDao()
 }

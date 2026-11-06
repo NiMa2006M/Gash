@@ -12,6 +12,7 @@ import com.example.gash.core.sms.AndroidSmsSender
 import com.example.gash.core.sms.SmsSender
 import com.example.gash.data.repository.ActivationRepositoryImpl
 import com.example.gash.data.repository.AnimalRepositoryImpl
+import com.example.gash.data.repository.CensusRepositoryImpl
 import com.example.gash.data.repository.HerdRepositoryImpl
 import com.example.gash.data.repository.ProfileImageRepositoryImpl
 import com.example.gash.data.repository.RfidTagRepositoryImpl
@@ -22,6 +23,7 @@ import com.example.gash.data.repository.WeightRecordRepositoryImpl
 import com.example.gash.data.transaction.RoomTransactionRunner
 import com.example.gash.domain.repository.ActivationRepository
 import com.example.gash.domain.repository.AnimalRepository
+import com.example.gash.domain.repository.CensusRepository
 import com.example.gash.domain.repository.HerdRepository
 import com.example.gash.domain.repository.ProfileImageRepository
 import com.example.gash.domain.repository.RfidTagRepository
@@ -97,6 +99,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindVaccinationRepository(impl: VaccinationRepositoryImpl): VaccinationRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindCensusRepository(impl: CensusRepositoryImpl): CensusRepository
 
     @Binds
     @Singleton

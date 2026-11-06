@@ -38,5 +38,8 @@ sealed interface GashRoute {
     data object AccountAbout : GashRoute
     @Serializable
     data object Vaccination : GashRoute
+
+    @Serializable
+    data object Census : GashRoute
 }
 

@@ -22,6 +22,8 @@ fun DomainError.toUiText(): UiText = when (this) {
     is DomainError.AnimalAlreadyVaccinatedInOperation -> UiText.StringResource(R.string.error_animal_already_vaccinated)
     is DomainError.VaccinationOperationClosed -> UiText.StringResource(R.string.error_vaccination_operation_closed)
     is DomainError.VaccinationRecordNotFound -> UiText.StringResource(R.string.error_vaccination_record_not_found)
+    is DomainError.CensusOperationClosed -> UiText.StringResource(R.string.error_census_operation_closed)
+    is DomainError.CensusHerdNotFound -> UiText.StringResource(R.string.error_census_herd_not_found)
     is DomainError.Unknown -> UiText.StringResource(R.string.common_error_unknown)
     is DomainError.NothingToExport -> UiText.StringResource(R.string.error_nothing_to_export)
     is DomainError.ExportSourceNotFound -> UiText.StringResource(R.string.error_export_source_not_found)

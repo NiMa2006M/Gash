@@ -17,6 +17,7 @@ import com.example.gash.feature.account.accountGeneralInfoScreen
 import com.example.gash.feature.account.accountSettingsScreen
 import com.example.gash.feature.activation.activationScreen
 import com.example.gash.feature.animal.animalDetailScreen
+import com.example.gash.feature.census.censusScreen
 import com.example.gash.feature.herd.herdDetailScreen
 import com.example.gash.feature.home.HomeOperation
 import com.example.gash.feature.welcome.welcomeScreen
@@ -60,6 +61,7 @@ fun GashApp(viewModel: GashAppViewModel = hiltViewModel()) {
                 onOperationClick = { operation ->
                     when (operation) {
                         HomeOperation.VACCINATION -> navController.navigate(GashRoute.Vaccination)
+                        HomeOperation.CENSUS -> navController.navigate(GashRoute.Census)
                         else -> Unit
                     }
                 }
@@ -76,6 +78,7 @@ fun GashApp(viewModel: GashAppViewModel = hiltViewModel()) {
         accountGeneralInfoScreen(onBack = { navController.popBackStack() })
         accountSettingsScreen(onBack = { navController.popBackStack() })
         accountAboutScreen(onBack = { navController.popBackStack() })
+        censusScreen(onBack = { navController.popBackStack() })
         vaccinationScreen(
             onBack = { navController.popBackStack() },
             onAnimalClick = { animalId -> navController.navigate(GashRoute.AnimalDetail(animalId)) },
