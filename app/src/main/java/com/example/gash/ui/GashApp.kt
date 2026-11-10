@@ -28,13 +28,34 @@ fun GashApp(viewModel: GashAppViewModel = hiltViewModel()) {
     val navController = rememberNavController()
     val isActivated by viewModel.isActivated.collectAsStateWithLifecycle()
     var welcomeFinished by rememberSaveable { mutableStateOf(false) }
+    var initialNavigationDone by rememberSaveable {
+        mutableStateOf(false)
+    }
 
-    LaunchedEffect(welcomeFinished, isActivated) {
-        if (welcomeFinished && isActivated != null) {
-            val destination = if (isActivated == true) GashRoute.Main else GashRoute.Activation
-            navController.navigate(destination) {
-                popUpTo(0) { inclusive = true }
+    LaunchedEffect(
+        welcomeFinished,
+        isActivated,
+        initialNavigationDone
+    ) {
+        if (
+            !initialNavigationDone &&
+            welcomeFinished &&
+            isActivated != null
+        ) {
+            val destination = if (isActivated == true) {
+                GashRoute.Main
+            } else {
+                GashRoute.Activation
             }
+
+            navController.navigate(destination) {
+                popUpTo<GashRoute.Welcome> {
+                    inclusive = true
+                }
+                launchSingleTop = true
+            }
+
+            initialNavigationDone = true
         }
     }
 
