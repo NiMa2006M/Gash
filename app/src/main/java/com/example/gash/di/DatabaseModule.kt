@@ -10,6 +10,7 @@ import com.example.gash.core.database.dao.HerdDao
 import com.example.gash.core.database.dao.RfidTagDao
 import com.example.gash.core.database.dao.VaccinationDao
 import com.example.gash.core.database.dao.VaccineTypeDao
+import com.example.gash.core.database.dao.WeighingDao
 import com.example.gash.core.database.dao.WeightRecordDao
 import dagger.Module
 import dagger.Provides
@@ -52,4 +53,7 @@ object DatabaseModule {
 
     @Provides
     fun provideCensusDao(db: AppDatabase): CensusDao = db.censusDao()
+
+    @Provides
+    fun provideWeighingDao(db: AppDatabase): WeighingDao = db.weighingDao()
 }

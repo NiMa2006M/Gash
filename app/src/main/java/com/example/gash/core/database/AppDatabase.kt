@@ -9,6 +9,7 @@ import com.example.gash.core.database.dao.HerdDao
 import com.example.gash.core.database.dao.RfidTagDao
 import com.example.gash.core.database.dao.VaccinationDao
 import com.example.gash.core.database.dao.VaccineTypeDao
+import com.example.gash.core.database.dao.WeighingDao
 import com.example.gash.core.database.dao.WeightRecordDao
 import com.example.gash.core.database.entity.AnimalEntity
 import com.example.gash.core.database.entity.CensusOperationEntity
@@ -18,6 +19,7 @@ import com.example.gash.core.database.entity.RfidTagEntity
 import com.example.gash.core.database.entity.VaccinationOperationEntity
 import com.example.gash.core.database.entity.VaccinationRecordEntity
 import com.example.gash.core.database.entity.VaccineTypeEntity
+import com.example.gash.core.database.entity.WeighingSessionEntity
 import com.example.gash.core.database.entity.WeightRecordEntity
 
 @Database(
@@ -30,9 +32,10 @@ import com.example.gash.core.database.entity.WeightRecordEntity
         VaccinationOperationEntity::class,
         VaccinationRecordEntity::class,
         CensusOperationEntity::class,
-        CensusRecordEntity::class
+        CensusRecordEntity::class,
+        WeighingSessionEntity::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -44,4 +47,5 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun vaccinationDao(): VaccinationDao
     abstract fun exportDao(): ExportDao
     abstract fun censusDao(): CensusDao
+    abstract fun weighingDao(): WeighingDao
 }

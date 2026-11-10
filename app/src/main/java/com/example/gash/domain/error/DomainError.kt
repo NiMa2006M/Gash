@@ -29,6 +29,8 @@ sealed class DomainError(cause: Throwable? = null) : Exception(cause) {
     data object VaccinationRecordNotFound : DomainError()
     data object CensusOperationClosed : DomainError()
     data object CensusHerdNotFound : DomainError()
+    data object WeighingSessionClosed : DomainError()
+    data object WeighingHerdNotFound : DomainError()
     data object NothingToExport : DomainError()
     data object ExportSourceNotFound : DomainError()
     class ExportFailed(cause: Throwable? = null) : DomainError(cause)

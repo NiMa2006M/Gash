@@ -13,14 +13,21 @@ import androidx.room.PrimaryKey
             parentColumns = ["id"],
             childColumns = ["animalId"],
             onDelete = ForeignKey.CASCADE
+        ),
+        ForeignKey(
+            entity = WeighingSessionEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["sessionId"],
+            onDelete = ForeignKey.SET_NULL
         )
     ],
-    indices = [Index("animalId")]
+    indices = [Index("animalId"), Index("sessionId")]
 )
 data class WeightRecordEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
     val animalId: Long,
     val weightKg: Double,
-    val recordedAt: Long
+    val recordedAt: Long,
+    val sessionId: Long? = null
 )

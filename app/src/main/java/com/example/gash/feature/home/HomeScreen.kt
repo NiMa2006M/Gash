@@ -51,7 +51,7 @@ fun HomeScreen(
             modifier = Modifier.fillMaxSize()
         ) { pageIndex ->
             when (HomePage.entries[pageIndex]) {
-                HomePage.WEIGHT -> WeightScreen()
+                HomePage.WEIGHT -> WeightScreen(isActive = currentPage == HomePage.WEIGHT)
                 HomePage.OPERATIONS -> HomeOperationsPage(onOperationClick = onOperationClick)
                 HomePage.HERD_MANAGEMENT -> HerdManagementScreen(onHerdClick = onNavigateToHerdDetail)
             }

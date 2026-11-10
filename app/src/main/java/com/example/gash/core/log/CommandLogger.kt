@@ -46,6 +46,24 @@ class CommandLogger @Inject constructor(
         }
     }
 
+    fun exportSnapshot(): File? {
+        return try {
+            executor.submit<File?> {
+                val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+                val target = File(dir, "device-log.txt")
+                target.delete()
+                val current = logFile()
+                val previous = File(current.parentFile, "$LOG_FILE.1")
+                listOf(previous, current).filter { it.exists() }.forEach { source ->
+                    target.appendBytes(source.readBytes())
+                }
+                target.takeIf { it.exists() }
+            }.get()
+        } catch (_: Exception) {
+            null
+        }
+    }
+
     private fun logFile(): File {
         val dir = File(context.filesDir, LOG_DIR)
         if (!dir.exists()) dir.mkdirs()

@@ -6,6 +6,7 @@ import com.example.gash.domain.usecase.export.CreateExportFileUseCase
 import com.example.gash.domain.usecase.network.CheckInternetUseCase
 import com.example.gash.domain.usecase.network.ObserveInternetStatusUseCase
 import com.example.gash.domain.usecase.vaccination.ObserveVaccinationOperationSummariesUseCase
+import com.example.gash.domain.usecase.weighing.ObserveWeighingSessionSummariesUseCase
 import com.example.gash.ui.helper.toUiText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.delay
@@ -25,6 +26,7 @@ class FileTransferViewModel @Inject constructor(
     observeInternetStatusUseCase: ObserveInternetStatusUseCase,
     private val checkInternetUseCase: CheckInternetUseCase,
     observeVaccinationOperationSummariesUseCase: ObserveVaccinationOperationSummariesUseCase,
+    observeWeighingSessionSummariesUseCase: ObserveWeighingSessionSummariesUseCase,
     private val createExportFileUseCase: CreateExportFileUseCase
 ) : ViewModel() {
 
@@ -51,6 +53,21 @@ class FileTransferViewModel @Inject constructor(
                 }
             }
         }
+        viewModelScope.launch {
+            observeWeighingSessionSummariesUseCase().collect { sessions ->
+                _uiState.update { state ->
+                    state.copy(
+                        weighingSessions = sessions,
+                        selectedSessionId = state.selectedSessionId
+                            ?.takeIf { id -> sessions.any { it.id == id } }
+                    )
+                }
+            }
+        }
+    }
+
+    fun onSessionSelected(sessionId: Long) {
+        _uiState.update { it.copy(selectedSessionId = sessionId, error = null) }
     }
 
     fun onRetryConnectivity() {

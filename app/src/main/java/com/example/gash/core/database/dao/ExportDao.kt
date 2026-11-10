@@ -29,6 +29,18 @@ data class VaccinationExportRow(
     val animalHerdName: String?
 )
 
+data class WeighingExportRow(
+    val recordId: Long,
+    val recordedAt: Long,
+    val animalId: Long,
+    val rfidCode: String?,
+    val tag1: String?,
+    val tag2: String?,
+    val tag3: String?,
+    val animalHerdName: String?,
+    val weightKg: Double
+)
+
 @Dao
 interface ExportDao {
 
@@ -76,4 +88,19 @@ interface ExportDao {
         """
     )
     suspend fun getVaccinationRows(operationId: Long): List<VaccinationExportRow>
+
+    @Query(
+        """
+        SELECT w.id AS recordId, w.recordedAt AS recordedAt, w.animalId AS animalId,
+               r.code AS rfidCode, a.tag1 AS tag1, a.tag2 AS tag2, a.tag3 AS tag3,
+               h.name AS animalHerdName, w.weightKg AS weightKg
+        FROM weight_records w
+        INNER JOIN animals a ON a.id = w.animalId
+        LEFT JOIN herds h ON h.id = a.herdId
+        LEFT JOIN rfid_tags r ON r.animalId = a.id AND r.isActive = 1
+        WHERE w.sessionId = :sessionId
+        ORDER BY w.recordedAt ASC, w.id ASC
+        """
+    )
+    suspend fun getWeighingRows(sessionId: Long): List<WeighingExportRow>
 }

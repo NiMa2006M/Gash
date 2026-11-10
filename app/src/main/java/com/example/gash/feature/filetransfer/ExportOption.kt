@@ -21,5 +21,11 @@ enum class ExportOption(
         descriptionRes = R.string.file_transfer_option_vaccination_desc,
         iconRes = R.drawable.gash_home_icon_vaccination,
         isIconMonochrome = false
+    ),
+    WEIGHING_SESSION(
+        titleRes = R.string.file_transfer_option_weighing_title,
+        descriptionRes = R.string.file_transfer_option_weighing_desc,
+        iconRes = R.drawable.icon_weight,
+        isIconMonochrome = true
     )
 }

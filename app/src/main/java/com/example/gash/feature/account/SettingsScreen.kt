@@ -163,6 +163,7 @@ fun SettingsScreen(
                 }
             }
             VaccineTypesSection()
+            WeighingSettingsSection()
         }
     }
 }

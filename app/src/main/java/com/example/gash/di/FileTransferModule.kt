@@ -8,6 +8,7 @@ import com.example.gash.data.export.AnimalsWeightsExportBuilder
 import com.example.gash.data.export.ExportBuilder
 import com.example.gash.data.export.ExportRepositoryImpl
 import com.example.gash.data.export.VaccinationExportBuilder
+import com.example.gash.data.export.WeighingExportBuilder
 import com.example.gash.domain.repository.ExportRepository
 import dagger.Binds
 import dagger.Module
@@ -34,4 +35,7 @@ abstract class FileTransferModule {
 
     @Binds @IntoSet
     abstract fun bindVaccinationExportBuilder(impl: VaccinationExportBuilder): ExportBuilder
+
+    @Binds @IntoSet
+    abstract fun bindWeighingExportBuilder(impl: WeighingExportBuilder): ExportBuilder
 }

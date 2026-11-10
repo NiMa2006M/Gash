@@ -89,6 +89,8 @@
     <string name="error_sms_send_failed">Couldn\'t send the SMS. Check your SIM and signal, then try again.</string>
     <string name="error_too_many_activation_attempts">Too many wrong attempts. Please request a new code.</string>
     <string name="error_no_activation_request">No pending request. Please request a code again.</string>
+    <string name="error_census_operation_closed">This census is already closed</string>
+    <string name="error_census_herd_not_found">The selected herd was not found</string>
 
     <!-- HOME -->
     <string name="operation_milking">Milking</string>
@@ -100,6 +102,7 @@
     <string name="operation_insemination">Insemination</string>
     <string name="operation_weaning">Weaning</string>
     <string name="operation_disease">Disease</string>
+    <string name="operation_census">Census</string>
 
     <string name="home_shortcut_weight">Weighing</string>
     <string name="home_shortcut_operations_census">Operations</string>
@@ -283,6 +286,11 @@
     <string name="file_transfer_no_internet_title">No internet connection</string>
     <string name="file_transfer_no_internet_message">You need to be online to send files. Check your connection and try again.</string>
     <string name="file_transfer_retry">Try again</string>
+    <string name="file_transfer_option_weighing_title">Weighing session</string>
+    <string name="file_transfer_option_weighing_desc">Excel of one weighing session, with each animal\'s weight</string>
+    <string name="file_transfer_choose_session">Choose the session</string>
+    <string name="file_transfer_sessions_empty">No weighing sessions yet</string>
+    <string name="file_transfer_session_title">Session #%1$d</string>
 
     <!-- EXCEL SHEETS & COLUMNS -->
     <string name="export_sheet_animals">Animals</string>
@@ -304,6 +312,11 @@
     <string name="export_col_operation_herd">Operation herd</string>
     <string name="export_col_record_time">Vaccinated at</string>
     <string name="export_col_animal_current_herd">Animal\'s current herd</string>
+    <string name="export_sheet_weighing">Session %1$d</string>
+    <string name="export_col_row">Row</string>
+    <string name="export_col_session_number">Session number</string>
+    <string name="export_col_session_herd">Session herd</string>
+    <string name="export_col_tags">Tags</string>
 
     <string name="about_copyright">All rights reserved</string>
 
@@ -314,7 +327,6 @@
     <string name="weight_placeholder">Weight screen coming soon</string>
 
     <!-- CENSUS -->
-    <string name="operation_census">Census</string>
     <string name="census_title">Census</string>
     <string name="census_subtitle_select_herd">Select the herd to count</string>
     <string name="census_header_subtitle">Herd: %1$s</string>
@@ -381,6 +393,95 @@
     <string name="census_dialog_back">Back</string>
     <string name="census_error_not_connected">Not connected to the counter. Make sure the hotspot is on.</string>
     <string name="census_error_send_failed">The command could not be sent to the counter</string>
-    <string name="error_census_operation_closed">This census is already closed</string>
-    <string name="error_census_herd_not_found">The selected herd was not found</string>
+
+
+    <!-- WEIGHING -->
+    <string name="error_weighing_session_closed">This weighing session is already closed</string>
+    <string name="error_weighing_herd_not_found">The selected herd was not found</string>
+    <string name="weighing_pick_title">Weighing</string>
+    <string name="weighing_pick_subtitle">Select the herd you want to weigh</string>
+    <string name="weighing_pick_hint">Turn on the hotspot (gaash) so the scale and reader can connect to the phone. Weighing starts after you pick a herd.</string>
+    <string name="weighing_pick_empty">No herds yet. Add a herd first.</string>
+    <string name="weighing_settings_title">Scale settings</string>
+    <string name="weighing_chip_scale">Scale</string>
+    <string name="weighing_chip_reader">Reader</string>
+    <string name="weighing_chip_manual_only">Manual only</string>
+    <string name="weighing_chip_battery">Battery %1$s%%</string>
+    <string name="weighing_chip_in_herd">In herd</string>
+    <string name="weighing_chip_other_herd">Other herd</string>
+    <string name="weighing_chip_no_herd">No herd</string>
+    <string name="weighing_chip_unknown">Unregistered tag</string>
+    <string name="weighing_chip_expired">Removed</string>
+    <string name="weighing_unit_kg">kg</string>
+    <string name="weighing_stage_scale_offline">Scale not connected</string>
+    <string name="weighing_stage_remeasure_wait">Re-weigh: put the animal on the scale</string>
+    <string name="weighing_stage_idle">Put an animal on the scale</string>
+    <string name="weighing_stage_waiting_id">Waiting for the tag…</string>
+    <string name="weighing_stage_waiting_id_countdown">Waiting for the tag… (%1$s)</string>
+    <string name="weighing_stage_collecting">Calculating weight; keep the animal still</string>
+    <string name="weighing_stage_done">Weight saved</string>
+    <string name="weighing_animal_waiting">Hold the tag near the reader or tap “Manual entry”</string>
+    <string name="weighing_animal_empty">No animal on the scale yet</string>
+    <string name="weighing_previous_weight">Previous</string>
+    <string name="weighing_stat_weighed">Weighed</string>
+    <string name="weighing_stat_weighed_of">%1$s of %2$s</string>
+    <string name="weighing_stat_total">Total (kg)</string>
+    <string name="weighing_stat_average">Average (kg)</string>
+    <string name="weighing_recent_title">Latest weights</string>
+    <string name="weighing_recent_all">All (%1$s)</string>
+    <string name="weighing_recent_empty">No weights yet</string>
+    <string name="weighing_all_title">All weights in this session (%1$s)</string>
+    <string name="weighing_remeasure_button">Re-weigh</string>
+    <string name="weighing_remeasure_banner">Re-weigh is on; put the same animal on the scale again</string>
+    <string name="weighing_remeasure_cancel">Cancel</string>
+    <string name="weighing_btn_manual">Manual entry</string>
+    <string name="weighing_btn_finish">Finish weighing</string>
+    <string name="weighing_manual_title">Enter tag manually</string>
+    <string name="weighing_manual_hint">Type the tag number (or RFID code) and pick the animal.</string>
+    <string name="weighing_manual_label">Animal tag</string>
+    <string name="weighing_manual_not_found">No animal found with this tag.</string>
+    <string name="weighing_manual_register_new">Register a new animal with tag “%1$s”</string>
+    <string name="weighing_unknown_title">Unregistered tag</string>
+    <string name="weighing_unknown_message">Tag %1$s is not in the system.\n\nRegister a new animal in herd “%2$s” and save %3$s kg for it?</string>
+    <string name="weighing_unknown_confirm">Register &amp; save weight</string>
+    <string name="weighing_dialog_cancel">Cancel</string>
+    <string name="weighing_duplicate_title">This animal was already weighed</string>
+    <string name="weighing_duplicate_message">Previous weight in this session: %1$s kg\nNew weight: %2$s kg</string>
+    <string name="weighing_duplicate_replace">Replace</string>
+    <string name="weighing_duplicate_add">Add new</string>
+    <string name="weighing_finish_title">Finish weighing?</string>
+    <string name="weighing_finish_message">Count: %1$s animals\nTotal: %2$s kg\nAverage: %3$s kg\n\nThe result is saved and can be sent from “File transfer”.</string>
+    <string name="weighing_finish_empty">No weights were recorded; the session is closed without saving.</string>
+    <string name="weighing_finish_confirm">Finish</string>
+    <string name="weighing_msg_not_on_scale">Put the animal on the scale first</string>
+    <string name="weighing_msg_expired">This animal was removed; weight not saved</string>
+    <string name="weighing_msg_scale_not_connected">Not connected to the scale</string>
+    <string name="weighing_msg_calibrated">Scale sample rate: %1$s per second</string>
+    <string name="weighing_msg_calibration_failed">Not enough data came from the scale</string>
+    <string name="weighing_settings_section_hint">Weighing parameters, reader and device addresses</string>
+    <string name="weighing_settings_expand">Edit</string>
+    <string name="weighing_settings_collapse">Close</string>
+    <string name="weighing_settings_group_params">Weighing parameters</string>
+    <string name="weighing_settings_group_reader">RFID reader</string>
+    <string name="weighing_settings_group_network">Network</string>
+    <string name="weighing_settings_min_weight">Minimum animal weight (kg)</string>
+    <string name="weighing_settings_tolerance">Allowed weight fluctuation (kg)</string>
+    <string name="weighing_settings_average_seconds">Averaging time (seconds)</string>
+    <string name="weighing_settings_sample_rate">Scale sample rate (per second)</string>
+    <string name="weighing_settings_sample_rate_hint">Measured automatically with the tool below (inside the weighing tab)</string>
+    <string name="weighing_settings_calibrate">Measure rate automatically</string>
+    <string name="weighing_settings_calibrating">Measuring…</string>
+    <string name="weighing_settings_tag_wait">Wait for tag (seconds)</string>
+    <string name="weighing_settings_tag_wait_hint">0 means manual entry does not open automatically</string>
+    <string name="weighing_settings_recent_count">Latest weights shown</string>
+    <string name="weighing_settings_rfid_enabled">Use the RFID reader</string>
+    <string name="weighing_settings_network_hint">Full address = phone hotspot network + the last number below (default: scale 100, reader 110)</string>
+    <string name="weighing_settings_scale_octet">Scale IP last number</string>
+    <string name="weighing_settings_scale_port">Scale port</string>
+    <string name="weighing_settings_rfid_octet">Reader IP last number</string>
+    <string name="weighing_settings_rfid_port">Reader port</string>
+    <string name="weighing_settings_reset">Reset to defaults</string>
+    <string name="debug_log_share">Share device log (test build)</string>
+    <string name="debug_log_empty">No log yet</string>
+
 </resources>

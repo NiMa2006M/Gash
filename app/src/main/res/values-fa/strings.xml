@@ -90,6 +90,10 @@
     <string name="error_sms_send_failed">ارسال پیامک ناموفق بود. سیم‌کارت و آنتن‌دهی را بررسی کن و دوباره تلاش کن.</string>
     <string name="error_too_many_activation_attempts">تعداد تلاش‌های اشتباه زیاد بود. کد جدید درخواست کن.</string>
     <string name="error_no_activation_request">درخواستی ثبت نشده. دوباره درخواست کد بده.</string>
+    <string name="error_census_operation_closed">این سرشماری بسته شده است</string>
+    <string name="error_census_herd_not_found">گله‌ی انتخاب‌شده پیدا نشد</string>
+    <string name="error_weighing_session_closed">این جلسه‌ی وزن‌کشی بسته شده است</string>
+    <string name="error_weighing_herd_not_found">گله‌ی انتخاب‌شده پیدا نشد</string>
 
     <!-- HOME -->
     <string name="operation_milking">شیردوشی</string>
@@ -101,6 +105,7 @@
     <string name="operation_insemination">تلقیح</string>
     <string name="operation_weaning">قطع شیر</string>
     <string name="operation_disease">بیماری</string>
+    <string name="operation_census">سرشماری</string>
 
     <string name="home_shortcut_weight">وزن گیری</string>
     <string name="home_shortcut_operations_census">عملیات</string>
@@ -284,6 +289,11 @@
     <string name="file_transfer_no_internet_title">اینترنت وصل نیست</string>
     <string name="file_transfer_no_internet_message">برای ارسال فایل باید به اینترنت وصل باشی. اتصالت را بررسی کن و دوباره امتحان کن.</string>
     <string name="file_transfer_retry">تلاش دوباره</string>
+    <string name="file_transfer_option_weighing_title">جلسه‌ی وزن‌کشی</string>
+    <string name="file_transfer_option_weighing_desc">اکسل یکی از جلسه‌های وزن‌کشی، با وزن هر دام</string>
+    <string name="file_transfer_choose_session">جلسه را انتخاب کن</string>
+    <string name="file_transfer_sessions_empty">هنوز جلسه‌ی وزن‌کشی ثبت نشده</string>
+    <string name="file_transfer_session_title">جلسه‌ی شماره %1$d</string>
 
     <!-- EXCEL SHEETS & COLUMNS -->
     <string name="export_sheet_animals">گوسفندها</string>
@@ -305,6 +315,11 @@
     <string name="export_col_operation_herd">گله‌ی عملیات</string>
     <string name="export_col_record_time">زمان ثبت واکسن</string>
     <string name="export_col_animal_current_herd">گله‌ی فعلی دام</string>
+    <string name="export_sheet_weighing">جلسه %1$d</string>
+    <string name="export_col_row">ردیف</string>
+    <string name="export_col_session_number">شماره‌ی جلسه</string>
+    <string name="export_col_session_herd">گله‌ی جلسه</string>
+    <string name="export_col_tags">پلاک‌ها</string>
 
     <string name="about_copyright">تمامی حقوق این اپلیکیشن محفوظ است</string>
 
@@ -315,7 +330,6 @@
     <string name="weight_placeholder">صفحه‌ی وزن‌کشی به‌زودی اینجا میاد</string>
 
     <!-- CENSUS -->
-    <string name="operation_census">سرشماری</string>
     <string name="census_title">سرشماری</string>
     <string name="census_subtitle_select_herd">گله‌ی مورد نظر برای سرشماری را انتخاب کنید</string>
     <string name="census_header_subtitle">گله: %1$s</string>
@@ -382,6 +396,93 @@
     <string name="census_dialog_back">بازگشت</string>
     <string name="census_error_not_connected">اتصال به سرشمار برقرار نیست. از روشن بودن هات‌اسپات مطمئن شوید.</string>
     <string name="census_error_send_failed">ارسال فرمان به دستگاه ناموفق بود</string>
-    <string name="error_census_operation_closed">این سرشماری بسته شده است</string>
-    <string name="error_census_herd_not_found">گله‌ی انتخاب‌شده پیدا نشد</string>
+
+    <!-- WEIGHING -->
+    <string name="weighing_pick_title">وزن‌کشی</string>
+    <string name="weighing_pick_subtitle">گله‌ای را که می‌خواهید وزن کنید انتخاب کنید</string>
+    <string name="weighing_pick_hint">هات‌اسپات (gaash) را روشن کنید تا باسکول و ریدر به گوشی وصل شوند. بعد از انتخاب گله، وزن‌کشی شروع می‌شود.</string>
+    <string name="weighing_pick_empty">هنوز گله‌ای ثبت نشده. ابتدا یک گله اضافه کنید.</string>
+    <string name="weighing_settings_title">تنظیمات باسکول</string>
+    <string name="weighing_chip_scale">باسکول</string>
+    <string name="weighing_chip_reader">ریدر</string>
+    <string name="weighing_chip_manual_only">فقط دستی</string>
+    <string name="weighing_chip_battery">شارژ %1$s%%</string>
+    <string name="weighing_chip_in_herd">در گله</string>
+    <string name="weighing_chip_other_herd">گله‌ی دیگر</string>
+    <string name="weighing_chip_no_herd">بدون گله</string>
+    <string name="weighing_chip_unknown">پلاک ثبت‌ نشده</string>
+    <string name="weighing_chip_expired">حذف‌شده</string>
+    <string name="weighing_unit_kg">کیلوگرم</string>
+    <string name="weighing_stage_scale_offline">باسکول متصل نیست</string>
+    <string name="weighing_stage_remeasure_wait">بازخوانی: دام را روی باسکول ببرید</string>
+    <string name="weighing_stage_idle">دام را روی باسکول ببرید</string>
+    <string name="weighing_stage_waiting_id">در انتظار خواندن پلاک…</string>
+    <string name="weighing_stage_waiting_id_countdown">در انتظار پلاک… (%1$s)</string>
+    <string name="weighing_stage_collecting">در حال محاسبه‌ی وزن؛ دام ثابت بایستد</string>
+    <string name="weighing_stage_done">وزن ثبت شد</string>
+    <string name="weighing_animal_waiting">پلاک دام را جلوی ریدر بگیرید یا «ثبت دستی» را بزنید</string>
+    <string name="weighing_animal_empty">هنوز دامی روی باسکول نیست</string>
+    <string name="weighing_previous_weight">وزن قبلی</string>
+    <string name="weighing_stat_weighed">وزن‌شده</string>
+    <string name="weighing_stat_weighed_of">%1$s از %2$s</string>
+    <string name="weighing_stat_total">مجموع (kg)</string>
+    <string name="weighing_stat_average">میانگین (kg)</string>
+    <string name="weighing_recent_title">آخرین وزن‌ها</string>
+    <string name="weighing_recent_all">همه (%1$s)</string>
+    <string name="weighing_recent_empty">هنوز وزنی ثبت نشده</string>
+    <string name="weighing_all_title">همه‌ی وزن‌های این جلسه (%1$s)</string>
+    <string name="weighing_remeasure_button">بازخوانی</string>
+    <string name="weighing_remeasure_banner">بازخوانی فعال است؛ همین دام را دوباره روی باسکول ببرید</string>
+    <string name="weighing_remeasure_cancel">لغو</string>
+    <string name="weighing_btn_manual">ثبت دستی</string>
+    <string name="weighing_btn_finish">پایان وزن‌کشی</string>
+    <string name="weighing_manual_title">ورود دستی پلاک</string>
+    <string name="weighing_manual_hint">شماره‌ی پلاک (یا کد RFID) را بنویسید و دام را انتخاب کنید.</string>
+    <string name="weighing_manual_label">پلاک دام</string>
+    <string name="weighing_manual_not_found">دامی با این پلاک پیدا نشد.</string>
+    <string name="weighing_manual_register_new">ثبت دام جدید با پلاک «%1$s»</string>
+    <string name="weighing_unknown_title">پلاک ثبت‌نشده</string>
+    <string name="weighing_unknown_message">پلاک %1$s در سیستم نیست.\n\nدام جدید در گله‌ی «%2$s» ثبت شود و وزن %3$s کیلوگرم برایش ذخیره شود؟</string>
+    <string name="weighing_unknown_confirm">ثبت دام و وزن</string>
+    <string name="weighing_dialog_cancel">انصراف</string>
+    <string name="weighing_duplicate_title">این دام قبلاً وزن شده</string>
+    <string name="weighing_duplicate_message">وزن قبلی در این جلسه: %1$s کیلوگرم\nوزن جدید: %2$s کیلوگرم</string>
+    <string name="weighing_duplicate_replace">جایگزین کن</string>
+    <string name="weighing_duplicate_add">ثبت جدید</string>
+    <string name="weighing_finish_title">پایان وزن‌کشی؟</string>
+    <string name="weighing_finish_message">تعداد: %1$s راس\nمجموع: %2$s کیلوگرم\nمیانگین: %3$s کیلوگرم\n\nنتیجه ذخیره می‌شود و از «ارسال فایل» قابل دریافت است.</string>
+    <string name="weighing_finish_empty">هیچ وزنی ثبت نشده؛ جلسه بدون ذخیره بسته می‌شود.</string>
+    <string name="weighing_finish_confirm">پایان</string>
+    <string name="weighing_msg_not_on_scale">ابتدا دام را روی باسکول ببرید</string>
+    <string name="weighing_msg_expired">این دام حذف‌شده است؛ وزن ثبت نشد</string>
+    <string name="weighing_msg_scale_not_connected">اتصال به باسکول برقرار نیست</string>
+    <string name="weighing_msg_calibrated">نرخ نمونه‌برداری باسکول: %1$s در ثانیه</string>
+    <string name="weighing_msg_calibration_failed">داده‌ی کافی از باسکول نرسید</string>
+    <string name="weighing_settings_section_hint">پارامترهای وزن‌کشی، ریدر و آدرس دستگاه‌ها</string>
+    <string name="weighing_settings_expand">ویرایش</string>
+    <string name="weighing_settings_collapse">بستن</string>
+    <string name="weighing_settings_group_params">پارامترهای وزن‌کشی</string>
+    <string name="weighing_settings_group_reader">ریدر RFID</string>
+    <string name="weighing_settings_group_network">شبکه</string>
+    <string name="weighing_settings_min_weight">حداقل وزن دام (kg)</string>
+    <string name="weighing_settings_tolerance">نوسان مجاز وزن (kg)</string>
+    <string name="weighing_settings_average_seconds">مدت میانگین‌گیری (ثانیه)</string>
+    <string name="weighing_settings_sample_rate">نرخ نمونه‌برداری باسکول (در ثانیه)</string>
+    <string name="weighing_settings_sample_rate_hint">با ابزار زیر (داخل تب وزن‌کشی) خودکار اندازه‌گیری می‌شود</string>
+    <string name="weighing_settings_calibrate">اندازه‌گیری خودکار نرخ</string>
+    <string name="weighing_settings_calibrating">در حال اندازه‌گیری…</string>
+    <string name="weighing_settings_tag_wait">انتظار برای پلاک (ثانیه)</string>
+    <string name="weighing_settings_tag_wait_hint">۰ یعنی ورود دستی خودکار باز نشود</string>
+    <string name="weighing_settings_recent_count">تعداد آخرین وزن‌های نمایشی</string>
+    <string name="weighing_settings_rfid_enabled">استفاده از ریدر RFID</string>
+    <string name="weighing_settings_network_hint">آدرس کامل = شبکه‌ی hotspot گوشی + عدد آخر زیر (پیش‌فرض: باسکول 100 و ریدر 110)</string>
+    <string name="weighing_settings_scale_octet">عدد آخر IP باسکول</string>
+    <string name="weighing_settings_scale_port">پورت باسکول</string>
+    <string name="weighing_settings_rfid_octet">عدد آخر IP ریدر</string>
+    <string name="weighing_settings_rfid_port">پورت ریدر</string>
+    <string name="weighing_settings_reset">بازگشت به پیش‌فرض</string>
+    <string name="debug_log_share">اشتراک لاگ دستگاه‌ها (نسخه‌ی آزمایشی)</string>
+    <string name="debug_log_empty">لاگی وجود ندارد</string>
+
+
 </resources>

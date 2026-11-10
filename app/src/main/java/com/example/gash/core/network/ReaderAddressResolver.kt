@@ -30,6 +30,8 @@ class ReaderAddressResolver @Inject constructor(
         }
     }
 
+    fun hostFor(lastOctet: Int): String? = subnetBase()?.let { "$it.$lastOctet" }
+
     private fun subnetBase(): String? {
         val ip = hotspotInterfaceAddress() ?: gatewayAddress() ?: return null
         val lastDot = ip.lastIndexOf('.')

@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
 import com.example.gash.domain.model.VaccinationOperationSummary
+import com.example.gash.domain.model.WeighingSessionSummary
 import com.example.gash.ui.theme.GashGreen
 import com.example.gash.ui.theme.GashTextSecondary
 import java.util.Locale
@@ -31,6 +32,7 @@ fun FileTransferScreen(
     onRetryConnectivity: () -> Unit,
     onOptionSelected: (ExportOption) -> Unit,
     onOperationSelected: (Long) -> Unit,
+    onSessionSelected: (Long) -> Unit,
     onExportClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -57,6 +59,7 @@ fun FileTransferScreen(
                 uiState = uiState,
                 onOptionSelected = onOptionSelected,
                 onOperationSelected = onOperationSelected,
+                onSessionSelected = onSessionSelected,
                 onExportClick = onExportClick,
                 modifier = Modifier.weight(1f)
             )
@@ -69,6 +72,7 @@ private fun ExportContent(
     uiState: FileTransferUiState,
     onOptionSelected: (ExportOption) -> Unit,
     onOperationSelected: (Long) -> Unit,
+    onSessionSelected: (Long) -> Unit,
     onExportClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -104,6 +108,15 @@ private fun ExportContent(
                         selectedId = uiState.selectedOperationId,
                         locale = locale,
                         onSelect = onOperationSelected
+                    )
+                }
+
+                if (option == ExportOption.WEIGHING_SESSION && uiState.selectedOption == option) {
+                    weighingSessionItems(
+                        sessions = uiState.weighingSessions,
+                        selectedId = uiState.selectedSessionId,
+                        locale = locale,
+                        onSelect = onSessionSelected
                     )
                 }
             }
@@ -149,6 +162,43 @@ private fun LazyListScope.vaccinationOperationItems(
                 selected = operation.id == selectedId,
                 locale = locale,
                 onClick = { onSelect(operation.id) },
+                modifier = Modifier.padding(start = 12.dp)
+            )
+        }
+    }
+}
+
+private fun LazyListScope.weighingSessionItems(
+    sessions: List<WeighingSessionSummary>,
+    selectedId: Long?,
+    locale: Locale,
+    onSelect: (Long) -> Unit
+) {
+    item(key = "sessions_title") {
+        Text(
+            text = stringResource(R.string.file_transfer_choose_session),
+            color = GashTextSecondary,
+            fontSize = 13.sp,
+            modifier = Modifier.padding(start = 12.dp, top = 4.dp)
+        )
+    }
+
+    if (sessions.isEmpty()) {
+        item(key = "sessions_empty") {
+            Text(
+                text = stringResource(R.string.file_transfer_sessions_empty),
+                color = GashTextSecondary,
+                fontSize = 13.sp,
+                modifier = Modifier.padding(start = 12.dp, bottom = 4.dp)
+            )
+        }
+    } else {
+        items(items = sessions, key = { "session_${it.id}" }) { session ->
+            WeighingSessionItem(
+                summary = session,
+                selected = session.id == selectedId,
+                locale = locale,
+                onClick = { onSelect(session.id) },
                 modifier = Modifier.padding(start = 12.dp)
             )
         }

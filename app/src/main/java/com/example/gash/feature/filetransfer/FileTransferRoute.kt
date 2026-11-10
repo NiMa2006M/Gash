@@ -30,6 +30,7 @@ fun FileTransferRoute(viewModel: FileTransferViewModel = hiltViewModel()) {
         onRetryConnectivity = viewModel::onRetryConnectivity,
         onOptionSelected = viewModel::onOptionSelected,
         onOperationSelected = viewModel::onOperationSelected,
+        onSessionSelected = viewModel::onSessionSelected,
         onExportClick = viewModel::onExportClick
     )
 }

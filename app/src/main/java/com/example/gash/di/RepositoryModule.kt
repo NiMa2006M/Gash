@@ -19,6 +19,8 @@ import com.example.gash.data.repository.RfidTagRepositoryImpl
 import com.example.gash.data.repository.TagSettingsRepositoryImpl
 import com.example.gash.data.repository.VaccinationRepositoryImpl
 import com.example.gash.data.repository.VaccineTypeRepositoryImpl
+import com.example.gash.data.repository.WeighingRepositoryImpl
+import com.example.gash.data.repository.WeighingSettingsRepositoryImpl
 import com.example.gash.data.repository.WeightRecordRepositoryImpl
 import com.example.gash.data.transaction.RoomTransactionRunner
 import com.example.gash.domain.repository.ActivationRepository
@@ -28,6 +30,8 @@ import com.example.gash.domain.repository.HerdRepository
 import com.example.gash.domain.repository.ProfileImageRepository
 import com.example.gash.domain.repository.RfidTagRepository
 import com.example.gash.domain.repository.TagSettingsRepository
+import com.example.gash.domain.repository.WeighingRepository
+import com.example.gash.domain.repository.WeighingSettingsRepository
 import com.example.gash.domain.repository.VaccinationRepository
 import com.example.gash.domain.repository.VaccineTypeRepository
 import com.example.gash.domain.repository.WeightRecordRepository
@@ -103,6 +107,14 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindCensusRepository(impl: CensusRepositoryImpl): CensusRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWeighingRepository(impl: WeighingRepositoryImpl): WeighingRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWeighingSettingsRepository(impl: WeighingSettingsRepositoryImpl): WeighingSettingsRepository
 
     @Binds
     @Singleton
