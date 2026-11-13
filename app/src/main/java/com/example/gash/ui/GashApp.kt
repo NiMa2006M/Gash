@@ -12,6 +12,10 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.gash.core.navigation.GashRoute
+import com.example.gash.core.navigation.rootEnterTransition
+import com.example.gash.core.navigation.rootExitTransition
+import com.example.gash.core.navigation.rootPopEnterTransition
+import com.example.gash.core.navigation.rootPopExitTransition
 import com.example.gash.feature.account.accountAboutScreen
 import com.example.gash.feature.account.accountGeneralInfoScreen
 import com.example.gash.feature.account.accountSettingsScreen
@@ -61,7 +65,11 @@ fun GashApp(viewModel: GashAppViewModel = hiltViewModel()) {
 
     NavHost(
         navController = navController,
-        startDestination = GashRoute.Welcome
+        startDestination = GashRoute.Welcome,
+        enterTransition = { rootEnterTransition() },
+        exitTransition = { rootExitTransition() },
+        popEnterTransition = { rootPopEnterTransition() },
+        popExitTransition = { rootPopExitTransition() }
     ) {
         welcomeScreen(onFinished = { welcomeFinished = true })
 

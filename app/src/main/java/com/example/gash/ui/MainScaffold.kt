@@ -29,6 +29,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.gash.R
 import com.example.gash.core.navigation.GashRoute
+import com.example.gash.core.navigation.TabEnterTransition
+import com.example.gash.core.navigation.TabExitTransition
 import com.example.gash.feature.account.accountScreen
 import com.example.gash.feature.filetransfer.fileTransferScreen
 import com.example.gash.feature.home.HomeOperation
@@ -51,7 +53,11 @@ fun MainScaffold(
         NavHost(
             navController = navController,
             startDestination = GashRoute.Home,
-            modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())
+            modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()),
+            enterTransition = { TabEnterTransition },
+            exitTransition = { TabExitTransition },
+            popEnterTransition = { TabEnterTransition },
+            popExitTransition = { TabExitTransition }
         ) {
             homeScreen(
                 onNavigateToHerdDetail = onNavigateToHerdDetail,
