@@ -46,7 +46,8 @@ enum class HomeOperation(
     ),
 
     HOOF_TRIMMING(
-        labelRes = R.string.operation_hoof_trimming
+        labelRes = R.string.operation_hoof_trimming,
+        iconRes = R.drawable.gash_home_icon_hoof_trimming
     ),
 
     DISEASE(

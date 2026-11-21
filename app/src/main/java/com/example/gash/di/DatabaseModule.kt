@@ -3,6 +3,10 @@ package com.example.gash.di
 import android.content.Context
 import androidx.room.Room
 import com.example.gash.core.database.AppDatabase
+import com.example.gash.core.database.DATABASE_NAME
+import com.example.gash.core.database.DATABASE_VERSION
+import com.example.gash.core.database.DatabaseBackup
+import com.example.gash.core.database.LEGACY_DEV_VERSIONS
 import com.example.gash.core.database.dao.AnimalDao
 import com.example.gash.core.database.dao.CensusDao
 import com.example.gash.core.database.dao.ExportDao
@@ -12,6 +16,7 @@ import com.example.gash.core.database.dao.VaccinationDao
 import com.example.gash.core.database.dao.VaccineTypeDao
 import com.example.gash.core.database.dao.WeighingDao
 import com.example.gash.core.database.dao.WeightRecordDao
+import com.example.gash.core.database.migration.DatabaseMigrations
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,10 +30,14 @@ object DatabaseModule {
 
     @Provides
     @Singleton
-    fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase =
-        Room.databaseBuilder(context, AppDatabase::class.java, "gash.db")
-            .fallbackToDestructiveMigration(dropAllTables = true)
+    fun provideAppDatabase(@ApplicationContext context: Context): AppDatabase {
+        DatabaseBackup.backupBeforeMigration(context, DATABASE_NAME, DATABASE_VERSION)
+
+        return Room.databaseBuilder(context, AppDatabase::class.java, DATABASE_NAME)
+            .addMigrations(*DatabaseMigrations.ALL)
+            .fallbackToDestructiveMigrationFrom(true, *LEGACY_DEV_VERSIONS)
             .build()
+    }
 
     @Provides
     fun provideHerdDao(db: AppDatabase): HerdDao = db.herdDao()

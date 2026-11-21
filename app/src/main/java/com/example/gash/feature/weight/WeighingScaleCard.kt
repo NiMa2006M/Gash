@@ -1,8 +1,14 @@
 package com.example.gash.feature.weight
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -13,6 +19,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
@@ -22,6 +31,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
@@ -46,13 +56,9 @@ fun WeighingScaleCard(state: WeighingUiState, modifier: Modifier = Modifier) {
     val dark = remember { lerp(GashGreen, Color.Black, 0.32f) }
 
     val done = state.stage == WeighingEngine.Stage.DONE && state.finalWeightKg != null
-    val shownWeight: Double? = when {
-        done -> state.finalWeightKg
-        state.isScaleConnected -> state.liveWeightKg?.toDouble()
-        else -> null
-    }
 
-    // وقتی وزن نهایی ثبت شد، عدد با یک جهش کوتاه نشان داده می‌شود.
+    val liveWeight: Double? = if (state.isScaleConnected) state.liveWeightKg?.toDouble() else null
+
     val pulse = remember { Animatable(1f) }
     LaunchedEffect(state.finalWeightKg) {
         if (state.finalWeightKg != null) {
@@ -77,48 +83,102 @@ fun WeighingScaleCard(state: WeighingUiState, modifier: Modifier = Modifier) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 18.dp),
+                .padding(horizontal = 20.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             StageBadge(state)
 
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(12.dp))
+
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                PulsingDot(color = Color.White, active = liveWeight != null)
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    text = stringResource(R.string.weighing_live_label),
+                    color = Color.White.copy(alpha = 0.75f),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium
+                )
+            }
 
             Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Center) {
                 Text(
-                    text = shownWeight?.let { formatWeight(it, locale, decimals = if (done) 2 else 1) } ?: "— — —",
-                    color = Color.White,
-                    fontSize = 58.sp,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.graphicsLayer {
-                        scaleX = pulse.value
-                        scaleY = pulse.value
-                    }
+                    text = liveWeight?.let { formatWeight(it, locale, decimals = 1) } ?: "— — —",
+                    color = Color.White.copy(alpha = if (liveWeight != null) 1f else 0.6f),
+                    fontSize = 56.sp,
+                    fontWeight = FontWeight.Bold
                 )
-                if (shownWeight != null) {
+                if (liveWeight != null) {
                     Text(
                         text = stringResource(R.string.weighing_unit_kg),
                         color = Color.White.copy(alpha = 0.85f),
                         fontSize = 15.sp,
-                        modifier = Modifier.padding(start = 8.dp, bottom = 14.dp)
+                        modifier = Modifier.padding(start = 8.dp, bottom = 12.dp)
                     )
                 }
             }
 
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(6.dp))
 
-            if (state.stage == WeighingEngine.Stage.COLLECTING) {
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)),
-                    color = Color.White,
-                    trackColor = Color.White.copy(alpha = 0.22f)
-                )
-            } else {
-                Spacer(Modifier.height(6.dp))
+            Box(
+                modifier = Modifier.fillMaxWidth().height(32.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                when {
+                    state.stage == WeighingEngine.Stage.COLLECTING -> LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)),
+                        color = Color.White,
+                        trackColor = Color.White.copy(alpha = 0.22f)
+                    )
+
+                    done -> Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .graphicsLayer {
+                                scaleX = pulse.value
+                                scaleY = pulse.value
+                            }
+                            .clip(RoundedCornerShape(50))
+                            .background(Color.White)
+                            .padding(horizontal = 14.dp, vertical = 5.dp)
+                    ) {
+                        Text(
+                            text = "✓  " + stringResource(R.string.weighing_recorded_label),
+                            color = GashGreen,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            text = formatWeight(state.finalWeightKg ?: 0.0, locale, decimals = 2) + " " +
+                                    stringResource(R.string.weighing_unit_kg),
+                            color = GashGreen,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
             }
         }
     }
+}
+
+@Composable
+internal fun PulsingDot(color: Color, active: Boolean, modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "dot")
+    val pulseAlpha by transition.animateFloat(
+        initialValue = 0.25f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(900, easing = LinearEasing), RepeatMode.Reverse),
+        label = "dotAlpha"
+    )
+    Box(
+        modifier = modifier
+            .size(8.dp)
+            .alpha(if (active) pulseAlpha else 0.35f)
+            .background(color, CircleShape)
+    )
 }
 
 @Composable
@@ -137,24 +197,22 @@ private fun StageBadge(state: WeighingUiState) {
             WeighingEngine.Stage.DONE -> stringResource(R.string.weighing_stage_done)
         }
     }
-    val accent = when {
+    val isDone = state.stage == WeighingEngine.Stage.DONE && state.isScaleConnected
+    val textColor = when {
         !state.isScaleConnected -> GashOrange
-        state.stage == WeighingEngine.Stage.DONE -> Color.White
+        isDone -> GashGreen
         else -> Color.White.copy(alpha = 0.9f)
     }
 
     Text(
         text = text,
-        color = if (state.stage == WeighingEngine.Stage.DONE && state.isScaleConnected) GashGreen else accent,
+        color = textColor,
         fontSize = 13.sp,
         fontWeight = FontWeight.Medium,
         textAlign = TextAlign.Center,
         modifier = Modifier
             .clip(RoundedCornerShape(50))
-            .background(
-                if (state.stage == WeighingEngine.Stage.DONE && state.isScaleConnected) Color.White
-                else Color.White.copy(alpha = 0.16f)
-            )
+            .background(if (isDone) Color.White else Color.White.copy(alpha = 0.16f))
             .padding(horizontal = 16.dp, vertical = 6.dp)
     )
 }

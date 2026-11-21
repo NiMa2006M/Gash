@@ -1,5 +1,12 @@
 package com.example.gash.ui
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -14,6 +21,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
@@ -46,12 +57,23 @@ fun MainScaffold(
     onOperationClick: (HomeOperation) -> Unit
 ) {
     val navController = rememberNavController()
+    var bottomBarHidden by rememberSaveable { mutableStateOf(false) }
+
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
-        bottomBar = { MainBottomBar(navController) }
+        bottomBar = {
+            AnimatedVisibility(
+                visible = !bottomBarHidden,
+                enter = expandVertically(tween(350, easing = FastOutSlowInEasing), expandFrom = Alignment.Top) + fadeIn(tween(350)),
+                exit = shrinkVertically(tween(350, easing = FastOutSlowInEasing), shrinkTowards = Alignment.Top) + fadeOut(tween(150))
+            ) {
+                MainBottomBar(navController)
+            }
+        }
     ) { innerPadding ->
         NavHost(
             navController = navController,
+
             startDestination = GashRoute.Home,
             modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding()),
             enterTransition = { TabEnterTransition },
@@ -62,7 +84,8 @@ fun MainScaffold(
             homeScreen(
                 onNavigateToHerdDetail = onNavigateToHerdDetail,
                 onOperationClick = onOperationClick,
-                onProfileClick = onNavigateToGeneralInfo
+                onProfileClick = onNavigateToGeneralInfo,
+                onWeighingLockChange = { bottomBarHidden = it }
             )
             accountScreen(
                 onNavigateToGeneralInfo = onNavigateToGeneralInfo,

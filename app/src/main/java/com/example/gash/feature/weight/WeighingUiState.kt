@@ -21,6 +21,7 @@ data class WeighingAnimalInfo(
     val rfidCode: String?,
     val herdMatch: HerdMatch?,
     val previousWeightKg: Double?,
+    val previousWeightRecordedAt: Long?,
     val source: IdentitySource,
     val isUnknown: Boolean = false,
     val isExpired: Boolean = false

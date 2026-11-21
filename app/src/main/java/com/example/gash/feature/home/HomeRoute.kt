@@ -11,12 +11,14 @@ fun HomeRoute(
     onOperationClick: (HomeOperation) -> Unit,
     viewModel: HomeViewModel = hiltViewModel(),
     onProfileClick: () -> Unit,
+    onWeighingLockChange: (Boolean) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     HomeScreen(
         uiState = uiState,
         onNavigateToHerdDetail = onNavigateToHerdDetail,
         onOperationClick = onOperationClick,
-        onProfileClick = onProfileClick
+        onProfileClick = onProfileClick,
+        onWeighingLockChange = onWeighingLockChange
     )
 }

@@ -23,6 +23,7 @@ import com.example.gash.ui.theme.GashGreen
 fun WeightScreen(
     isActive: Boolean,
     modifier: Modifier = Modifier,
+    onSessionActiveChange: (Boolean) -> Unit = {},
     viewModel: WeighingViewModel = hiltViewModel()
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -33,6 +34,12 @@ fun WeightScreen(
     DisposableEffect(isActive) {
         viewModel.setActive(isActive)
         onDispose { viewModel.setActive(false) }
+    }
+
+    LaunchedEffect(state.phase) {
+        if (state.phase != WeighingPhase.LOADING) {
+            onSessionActiveChange(state.phase == WeighingPhase.WEIGHING)
+        }
     }
 
     val keepScreenOn = isActive && state.phase == WeighingPhase.WEIGHING

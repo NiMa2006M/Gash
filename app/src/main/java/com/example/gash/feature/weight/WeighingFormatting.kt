@@ -4,7 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import com.example.gash.domain.model.AnimalTags
 import java.text.NumberFormat
+import java.text.DateFormat
 import java.util.Locale
+import java.util.Date
 
 @Composable
 fun rememberWeighingLocale(): Locale = LocalConfiguration.current.locales[0]
@@ -35,3 +37,40 @@ fun normalizeDigits(text: String): String = buildString {
         )
     }
 }
+
+fun calculateDailyWeightChange(
+    currentWeight: Double,
+    previousWeight: Double,
+    previousRecordedAt: Long,
+    now: Long = System.currentTimeMillis()
+): Double? {
+    val elapsedMillis = now - previousRecordedAt
+
+    if (elapsedMillis < 86_400_000L) return null
+
+    val elapsedDays = elapsedMillis / 86_400_000.0
+
+    return (currentWeight - previousWeight) / elapsedDays
+}
+
+fun formatWeightDateTime(
+    timestamp: Long,
+    locale: Locale
+): String {
+    val date = Date(timestamp)
+
+    val dateText = DateFormat.getDateInstance(
+        DateFormat.MEDIUM,
+        locale
+    ).format(date)
+
+    val timeText = DateFormat.getTimeInstance(
+        DateFormat.SHORT,
+        locale
+    ).format(date)
+
+    return "$dateText - $timeText"
+}
+
+fun formatWeightDate(timestamp: Long, locale: Locale): String =
+    DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date(timestamp))

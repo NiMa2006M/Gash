@@ -39,6 +39,7 @@ sealed interface WeighingIdentity {
         val animal: Animal,
         val herdMatch: HerdMatch,
         val previousWeightKg: Double?,
+        val previousWeightRecordedAt: Long?,
         val rfidCode: String?
     ) : WeighingIdentity
 

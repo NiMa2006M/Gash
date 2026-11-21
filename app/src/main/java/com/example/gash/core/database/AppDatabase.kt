@@ -35,7 +35,7 @@ import com.example.gash.core.database.entity.WeightRecordEntity
         CensusRecordEntity::class,
         WeighingSessionEntity::class
     ],
-    version = 9,
+    version = DATABASE_VERSION,
     exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {

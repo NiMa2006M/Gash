@@ -38,10 +38,12 @@ class IdentifyWeighingAnimalUseCase @Inject constructor(
             animal.herdId == sessionHerdId -> HerdMatch.IN_HERD
             else -> HerdMatch.OTHER_HERD
         }
+        val previousWeight = weightRecordRepository.getLatest(animal.id)
         return WeighingIdentity.Known(
             animal = animal,
             herdMatch = match,
-            previousWeightKg = weightRecordRepository.getLatest(animal.id)?.weightKg,
+            previousWeightKg = previousWeight?.weightKg,
+            previousWeightRecordedAt = previousWeight?.recordedAt,
             rfidCode = rfidCode
         )
     }

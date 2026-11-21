@@ -1,6 +1,7 @@
 package com.example.gash.feature.weight
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,8 +12,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -31,6 +34,8 @@ import androidx.compose.ui.unit.sp
 import com.example.gash.R
 import com.example.gash.core.time.formatTime
 import com.example.gash.domain.model.WeighingRecord
+import com.example.gash.ui.theme.GashBackground_GRAY
+import com.example.gash.ui.theme.GashBackground_WHITE
 import com.example.gash.ui.theme.GashBorder
 import com.example.gash.ui.theme.GashGreen
 import com.example.gash.ui.theme.GashOrange
@@ -90,30 +95,50 @@ fun WeighingRecentRecords(
         }
 
         if (recent.isEmpty()) {
-            Text(
-                text = stringResource(R.string.weighing_recent_empty),
-                fontSize = 13.sp,
-                color = GashTextSecondary,
-                modifier = Modifier.padding(vertical = 10.dp)
-            )
-        } else {
-            recent.forEachIndexed { index, record ->
-                RecordRow(
-                    position = state.sessionCount - index,
-                    record = record,
-                    trailing = if (index == 0 && !state.isRemeasuring) {
-                        {
-                            OutlinedButton(
-                                onClick = onRemeasure,
-                                shape = RoundedCornerShape(50),
-                                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 0.dp),
-                                modifier = Modifier.heightIn(min = 30.dp)
-                            ) {
-                                Text(stringResource(R.string.weighing_remeasure_button), fontSize = 12.sp, color = GashGreen)
-                            }
-                        }
-                    } else null
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(GashBackground_GRAY)
+                    .padding(vertical = 22.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = stringResource(R.string.weighing_recent_empty),
+                    fontSize = 13.sp,
+                    color = GashTextSecondary
                 )
+            }
+        } else {
+            val cardShape = RoundedCornerShape(20.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(cardShape)
+                    .border(1.dp, GashBorder, cardShape)
+                    .background(GashBackground_WHITE)
+                    .padding(horizontal = 12.dp, vertical = 4.dp)
+            ) {
+                recent.forEachIndexed { index, record ->
+                    if (index > 0) HorizontalDivider(color = GashBorder)
+                    RecordRow(
+                        position = state.sessionCount - index,
+                        record = record,
+                        highlight = index == 0,
+                        trailing = if (index == 0 && !state.isRemeasuring) {
+                            {
+                                OutlinedButton(
+                                    onClick = onRemeasure,
+                                    shape = RoundedCornerShape(50),
+                                    contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                                    modifier = Modifier.heightIn(min = 30.dp)
+                                ) {
+                                    Text(stringResource(R.string.weighing_remeasure_button), fontSize = 12.sp, color = GashGreen)
+                                }
+                            }
+                        } else null
+                    )
+                }
             }
         }
     }
@@ -123,23 +148,33 @@ fun WeighingRecentRecords(
 private fun RecordRow(
     position: Int,
     record: WeighingRecord,
+    highlight: Boolean = false,
     trailing: (@Composable () -> Unit)? = null
 ) {
     val locale = rememberWeighingLocale()
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(androidx.compose.ui.graphics.Color.Transparent)
-            .padding(vertical = 6.dp),
+            .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = formatWeightCount(position, locale),
-            fontSize = 12.sp,
-            color = GashTextSecondary,
-            modifier = Modifier.width(30.dp)
-        )
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .background(
+                    if (highlight) GashGreen.copy(alpha = 0.14f) else GashBackground_GRAY,
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = formatWeightCount(position, locale),
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Bold,
+                color = if (highlight) GashGreen else GashTextSecondary
+            )
+        }
+        Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = animalLabel(record.tags, record.rfidCode),
@@ -153,12 +188,20 @@ private fun RecordRow(
             trailing()
             Spacer(Modifier.width(10.dp))
         }
-        Text(
-            text = formatWeight(record.weightKg, locale, decimals = 2),
-            fontSize = 17.sp,
-            fontWeight = FontWeight.Bold,
-            color = GashGreen
-        )
+        Row(verticalAlignment = Alignment.Bottom) {
+            Text(
+                text = formatWeight(record.weightKg, locale, decimals = 2),
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold,
+                color = GashGreen
+            )
+            Text(
+                text = " " + stringResource(R.string.weighing_unit_kg),
+                fontSize = 11.sp,
+                color = GashTextSecondary,
+                modifier = Modifier.padding(bottom = 2.dp)
+            )
+        }
     }
 }
 

@@ -244,18 +244,19 @@ class WeighingViewModel @Inject constructor(
                 rfidCode = identity.rfidCode,
                 herdMatch = identity.herdMatch,
                 previousWeightKg = identity.previousWeightKg,
+                previousWeightRecordedAt = identity.previousWeightRecordedAt,
                 source = source
             )
 
             is WeighingIdentity.UnknownTag -> WeighingAnimalInfo(
                 animalId = null, tags = AnimalTags.EMPTY, rfidCode = identity.code,
-                herdMatch = null, previousWeightKg = null, source = source, isUnknown = true
+                herdMatch = null, previousWeightKg = null, previousWeightRecordedAt = null, source = source, isUnknown = true
             )
 
             is WeighingIdentity.Expired -> WeighingAnimalInfo(
                 animalId = identity.animal.id, tags = identity.animal.tags,
                 rfidCode = identity.animal.activeRfidCode, herdMatch = null,
-                previousWeightKg = null, source = source, isExpired = true
+                previousWeightKg = null, previousWeightRecordedAt = null, source = source, isExpired = true
             )
         }
         _uiState.update { it.copy(animal = info) }

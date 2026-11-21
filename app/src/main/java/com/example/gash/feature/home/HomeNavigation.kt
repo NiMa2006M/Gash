@@ -8,12 +8,14 @@ fun NavGraphBuilder.homeScreen(
     onNavigateToHerdDetail: (Long) -> Unit,
     onOperationClick: (HomeOperation) -> Unit,
     onProfileClick: () -> Unit,
-) {
+    onWeighingLockChange: (Boolean) -> Unit = {},
+    ) {
     composable<GashRoute.Home> {
         HomeRoute(
             onNavigateToHerdDetail = onNavigateToHerdDetail,
             onOperationClick = onOperationClick,
-            onProfileClick = onProfileClick
+            onProfileClick = onProfileClick,
+            onWeighingLockChange = onWeighingLockChange
         )
     }
 }
