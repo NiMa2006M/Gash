@@ -294,6 +294,12 @@
     <string name="file_transfer_choose_session">جلسه را انتخاب کن</string>
     <string name="file_transfer_sessions_empty">هنوز جلسه‌ی وزن‌کشی ثبت نشده</string>
     <string name="file_transfer_session_title">جلسه‌ی شماره %1$d</string>
+    <string name="file_transfer_picker_change">تغییر</string>
+    <string name="file_transfer_picker_count">%1$d مورد</string>
+    <string name="file_transfer_picker_choose_operation">برای انتخاب عملیات بزنید</string>
+    <string name="file_transfer_picker_choose_session">برای انتخاب جلسه بزنید</string>
+    <string name="file_transfer_picker_search_hint">جستجو با شماره، گله، واکسن یا تاریخ</string>
+    <string name="file_transfer_picker_no_results">موردی با این جستجو پیدا نشد</string>
 
     <!-- EXCEL SHEETS & COLUMNS -->
     <string name="export_sheet_animals">گوسفندها</string>
@@ -481,6 +487,16 @@
     <string name="weighing_settings_rfid_octet">عدد آخر IP ریدر</string>
     <string name="weighing_settings_rfid_port">پورت ریدر</string>
     <string name="weighing_settings_reset">بازگشت به پیش‌فرض</string>
+    <string name="weighing_exit_title">خروج از وزن‌کشی؟</string>
+    <string name="weighing_exit_message">جلسه باز می‌ماند و رکوردهای ثبت‌شده حفظ می‌شود. هر زمان بخواهید می‌توانید برگردید و ادامه دهید.</string>
+    <string name="weighing_exit_confirm">خروج</string>
+    <string name="weighing_exit_stay">ادامه وزن‌کشی</string>
+    <string name="weighing_live_label">وزن لحظه‌ای</string>
+    <string name="weighing_recorded_label">ثبت شد</string>
+    <string name="weighing_change_label">تغییر</string>
+    <string name="weighing_daily_label">روزانه</string>
+    <string name="weighing_no_previous">اولین وزن‌کشی این دام</string>
+    <string name="weighing_unit_kg_per_day">کیلوگرم/روز</string>
     <string name="debug_log_share">اشتراک لاگ دستگاه‌ها (نسخه‌ی آزمایشی)</string>
     <string name="debug_log_empty">لاگی وجود ندارد</string>
 

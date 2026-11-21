@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,11 +18,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
-import com.example.gash.domain.model.VaccinationOperationSummary
-import com.example.gash.domain.model.WeighingSessionSummary
+import com.example.gash.core.time.formatDate
 import com.example.gash.ui.theme.GashGreen
 import com.example.gash.ui.theme.GashTextSecondary
-import java.util.Locale
 
 @Composable
 fun FileTransferScreen(
@@ -103,21 +99,67 @@ private fun ExportContent(
                 }
 
                 if (option == ExportOption.VACCINATION && uiState.selectedOption == option) {
-                    vaccinationOperationItems(
-                        operations = uiState.operations,
-                        selectedId = uiState.selectedOperationId,
-                        locale = locale,
-                        onSelect = onOperationSelected
-                    )
+                    item(key = "vaccination_picker") {
+                        OperationPicker(
+                            items = uiState.operations,
+                            selectedId = uiState.selectedOperationId,
+                            idOf = { it.id },
+                            startedAtOf = { it.startedAt },
+                            searchTextOf = { op, loc ->
+                                listOfNotNull(
+                                    op.id.toString(),
+                                    op.vaccineTypeName,
+                                    op.herdName,
+                                    op.operatorName,
+                                    formatDate(op.startedAt, loc)
+                                ).joinToString(" ")
+                            },
+                            sheetTitle = stringResource(R.string.file_transfer_choose_operation),
+                            placeholder = stringResource(R.string.file_transfer_picker_choose_operation),
+                            emptyText = stringResource(R.string.file_transfer_operations_empty),
+                            onSelect = onOperationSelected,
+                            modifier = Modifier.padding(start = 12.dp)
+                        ) { op, selected, showRadio, onClick ->
+                            VaccinationOperationItem(
+                                summary = op,
+                                selected = selected,
+                                locale = locale,
+                                onClick = onClick,
+                                showRadio = showRadio
+                            )
+                        }
+                    }
                 }
 
                 if (option == ExportOption.WEIGHING_SESSION && uiState.selectedOption == option) {
-                    weighingSessionItems(
-                        sessions = uiState.weighingSessions,
-                        selectedId = uiState.selectedSessionId,
-                        locale = locale,
-                        onSelect = onSessionSelected
-                    )
+                    item(key = "weighing_picker") {
+                        OperationPicker(
+                            items = uiState.weighingSessions,
+                            selectedId = uiState.selectedSessionId,
+                            idOf = { it.id },
+                            startedAtOf = { it.startedAt },
+                            searchTextOf = { session, loc ->
+                                listOf(
+                                    session.id.toString(),
+                                    session.herdName,
+                                    formatDate(session.startedAt, loc)
+                                ).joinToString(" ")
+                            },
+                            sheetTitle = stringResource(R.string.file_transfer_choose_session),
+                            placeholder = stringResource(R.string.file_transfer_picker_choose_session),
+                            emptyText = stringResource(R.string.file_transfer_sessions_empty),
+                            onSelect = onSessionSelected,
+                            modifier = Modifier.padding(start = 12.dp)
+                        ) { session, selected, showRadio, onClick ->
+                            WeighingSessionItem(
+                                summary = session,
+                                selected = selected,
+                                locale = locale,
+                                onClick = onClick,
+                                showRadio = showRadio
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -128,79 +170,5 @@ private fun ExportContent(
             error = uiState.error,
             onClick = onExportClick
         )
-    }
-}
-
-private fun LazyListScope.vaccinationOperationItems(
-    operations: List<VaccinationOperationSummary>,
-    selectedId: Long?,
-    locale: Locale,
-    onSelect: (Long) -> Unit
-) {
-    item(key = "operations_title") {
-        Text(
-            text = stringResource(R.string.file_transfer_choose_operation),
-            color = GashTextSecondary,
-            fontSize = 13.sp,
-            modifier = Modifier.padding(start = 12.dp, top = 4.dp)
-        )
-    }
-
-    if (operations.isEmpty()) {
-        item(key = "operations_empty") {
-            Text(
-                text = stringResource(R.string.file_transfer_operations_empty),
-                color = GashTextSecondary,
-                fontSize = 13.sp,
-                modifier = Modifier.padding(start = 12.dp, bottom = 4.dp)
-            )
-        }
-    } else {
-        items(items = operations, key = { "operation_${it.id}" }) { operation ->
-            VaccinationOperationItem(
-                summary = operation,
-                selected = operation.id == selectedId,
-                locale = locale,
-                onClick = { onSelect(operation.id) },
-                modifier = Modifier.padding(start = 12.dp)
-            )
-        }
-    }
-}
-
-private fun LazyListScope.weighingSessionItems(
-    sessions: List<WeighingSessionSummary>,
-    selectedId: Long?,
-    locale: Locale,
-    onSelect: (Long) -> Unit
-) {
-    item(key = "sessions_title") {
-        Text(
-            text = stringResource(R.string.file_transfer_choose_session),
-            color = GashTextSecondary,
-            fontSize = 13.sp,
-            modifier = Modifier.padding(start = 12.dp, top = 4.dp)
-        )
-    }
-
-    if (sessions.isEmpty()) {
-        item(key = "sessions_empty") {
-            Text(
-                text = stringResource(R.string.file_transfer_sessions_empty),
-                color = GashTextSecondary,
-                fontSize = 13.sp,
-                modifier = Modifier.padding(start = 12.dp, bottom = 4.dp)
-            )
-        }
-    } else {
-        items(items = sessions, key = { "session_${it.id}" }) { session ->
-            WeighingSessionItem(
-                summary = session,
-                selected = session.id == selectedId,
-                locale = locale,
-                onClick = { onSelect(session.id) },
-                modifier = Modifier.padding(start = 12.dp)
-            )
-        }
     }
 }

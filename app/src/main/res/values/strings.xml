@@ -291,6 +291,12 @@
     <string name="file_transfer_choose_session">Choose the session</string>
     <string name="file_transfer_sessions_empty">No weighing sessions yet</string>
     <string name="file_transfer_session_title">Session #%1$d</string>
+    <string name="file_transfer_picker_change">Change</string>
+    <string name="file_transfer_picker_count">%1$d items</string>
+    <string name="file_transfer_picker_choose_operation">Tap to choose an operation</string>
+    <string name="file_transfer_picker_choose_session">Tap to choose a session</string>
+    <string name="file_transfer_picker_search_hint">Search by number, herd, vaccine or date</string>
+    <string name="file_transfer_picker_no_results">Nothing matches your search</string>
 
     <!-- EXCEL SHEETS & COLUMNS -->
     <string name="export_sheet_animals">Animals</string>
@@ -481,6 +487,16 @@
     <string name="weighing_settings_rfid_octet">Reader IP last number</string>
     <string name="weighing_settings_rfid_port">Reader port</string>
     <string name="weighing_settings_reset">Reset to defaults</string>
+    <string name="weighing_exit_title">Leave weighing?</string>
+    <string name="weighing_exit_message">The session stays open and your records are kept. You can come back and continue anytime.</string>
+    <string name="weighing_exit_confirm">Leave</string>
+    <string name="weighing_exit_stay">Keep weighing</string>
+    <string name="weighing_live_label">Live weight</string>
+    <string name="weighing_recorded_label">Saved</string>
+    <string name="weighing_change_label">Change</string>
+    <string name="weighing_daily_label">Per day</string>
+    <string name="weighing_no_previous">First weighing for this animal</string>
+    <string name="weighing_unit_kg_per_day">kg/day</string>
     <string name="debug_log_share">Share device log (test build)</string>
     <string name="debug_log_empty">No log yet</string>
 

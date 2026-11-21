@@ -41,7 +41,8 @@ fun WeighingSessionItem(
     selected: Boolean,
     locale: Locale,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    showRadio: Boolean = true
 ) {
     val shape = RoundedCornerShape(14.dp)
     val dateText = remember(summary.startedAt, locale) { formatDate(summary.startedAt, locale) }
@@ -65,14 +66,16 @@ fun WeighingSessionItem(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        RadioButton(
-            selected = selected,
-            onClick = null,
-            modifier = Modifier.padding(start = 8.dp),
-            colors = RadioButtonDefaults.colors(selectedColor = GashGreen)
-        )
+        if (showRadio) {
+            RadioButton(
+                selected = selected,
+                onClick = null,
+                modifier = Modifier.padding(start = 8.dp),
+                colors = RadioButtonDefaults.colors(selectedColor = GashGreen)
+            )
+        }
 
-        Column(modifier = Modifier.weight(1f).padding(horizontal = 8.dp)) {
+        Column(modifier = Modifier.weight(1f).padding(start = if (showRadio) 8.dp else 12.dp, end = 8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
                     text = stringResource(R.string.file_transfer_session_title, summary.id),
