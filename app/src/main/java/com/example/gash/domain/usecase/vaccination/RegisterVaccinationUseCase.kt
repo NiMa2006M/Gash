@@ -1,5 +1,6 @@
 package com.example.gash.domain.usecase.vaccination
 
+import com.example.gash.core.common.withAsciiDigits
 import com.example.gash.domain.error.DomainError
 import com.example.gash.domain.model.VaccinationRegistration
 import com.example.gash.domain.model.VaccinationSettings
@@ -22,7 +23,7 @@ class RegisterVaccinationUseCase @Inject constructor(
         rfidCode: String,
         allowHerdMismatch: Boolean = false
     ): Result<VaccinationRegistration> {
-        val code = rfidCode.trim()
+        val code = rfidCode.trim().withAsciiDigits()
         if (code.isEmpty()) return Result.failure(DomainError.EmptyRfidCode)
 
         val cleanSettings = settings.normalized()

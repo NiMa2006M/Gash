@@ -1,5 +1,6 @@
 package com.example.gash.domain.usecase.census
 
+import com.example.gash.core.common.withAsciiDigits
 import com.example.gash.domain.error.DomainError
 import com.example.gash.domain.model.AnimalTags
 import com.example.gash.domain.model.CensusRecord
@@ -23,7 +24,7 @@ class RegisterCensusScanUseCase @Inject constructor(
         readAt: Long? = null
     ): Result<CensusScanOutcome> {
         return try {
-            val code = rfidCode.trim()
+            val code = rfidCode.trim().withAsciiDigits()
             if (code.isEmpty()) throw DomainError.EmptyRfidCode
 
             val operation = censusRepository.getOperation(operationId)

@@ -1,5 +1,6 @@
 package com.example.gash.domain.usecase.weighing
 
+import com.example.gash.core.common.withAsciiDigits
 import com.example.gash.domain.error.DomainError
 import com.example.gash.domain.model.Animal
 import com.example.gash.domain.model.HerdMatch
@@ -16,7 +17,7 @@ class IdentifyWeighingAnimalUseCase @Inject constructor(
     private val weightRecordRepository: WeightRecordRepository
 ) {
     suspend fun byRfid(code: String, sessionHerdId: Long?): Result<WeighingIdentity> = guarded {
-        val trimmed = code.trim()
+        val trimmed = code.trim().withAsciiDigits()
         if (trimmed.isEmpty()) throw DomainError.EmptyRfidCode
 
         val assignment = rfidTagRepository.findActiveByCode(trimmed)

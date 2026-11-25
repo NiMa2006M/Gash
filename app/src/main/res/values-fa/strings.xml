@@ -497,6 +497,7 @@
     <string name="weighing_daily_label">روزانه</string>
     <string name="weighing_no_previous">اولین وزن‌کشی این دام</string>
     <string name="weighing_unit_kg_per_day">کیلوگرم/روز</string>
+    <string name="weighing_recorded_weight_label">وزن ثبت‌شده</string>
     <string name="debug_log_share">اشتراک لاگ دستگاه‌ها (نسخه‌ی آزمایشی)</string>
     <string name="debug_log_empty">لاگی وجود ندارد</string>
 

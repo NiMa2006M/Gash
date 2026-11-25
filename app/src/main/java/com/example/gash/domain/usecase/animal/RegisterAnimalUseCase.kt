@@ -1,5 +1,6 @@
 package com.example.gash.domain.usecase.animal
 
+import com.example.gash.core.common.withAsciiDigits
 import com.example.gash.domain.error.DomainError
 import com.example.gash.domain.model.AnimalTags
 import com.example.gash.domain.repository.AnimalRepository
@@ -23,7 +24,7 @@ class RegisterAnimalUseCase @Inject constructor(
                 val id = animalRepository.registerAnimal(herdId, tags.normalized())
 
                 if (!rfidCode.isNullOrBlank()) {
-                    val assignResult = rfidTagRepository.assignTagToAnimal(rfidCode.trim(), id)
+                    val assignResult = rfidTagRepository.assignTagToAnimal(rfidCode.trim().withAsciiDigits(), id)
                     if (assignResult.isFailure) {
                         val cause = assignResult.exceptionOrNull()
                         throw cause as? DomainError ?: DomainError.RfidAssignmentFailed(cause)

@@ -3,6 +3,7 @@ package com.example.gash.feature.weight
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.gash.R
+import com.example.gash.core.common.withAsciiDigits
 import com.example.gash.core.log.CommandLogger
 import com.example.gash.core.network.ReaderAddressResolver
 import com.example.gash.core.rfid.RfidConnectionState
@@ -388,7 +389,8 @@ class WeighingViewModel @Inject constructor(
         _uiState.update { it.copy(manualEntry = null) }
     }
 
-    fun onManualQueryChange(query: String) {
+    fun onManualQueryChange(rawQuery: String) {
+        val query = rawQuery.withAsciiDigits()
         _uiState.update { it.copy(manualEntry = (it.manualEntry ?: ManualEntryState()).copy(query = query)) }
         searchJob?.cancel()
         if (query.isBlank()) {
@@ -413,7 +415,7 @@ class WeighingViewModel @Inject constructor(
         if (query.isEmpty()) return
 
         viewModelScope.launch {
-            registerAnimal(session.herdId, null, AnimalTags(tag1 = query))
+            registerAnimal(session.herdId, query, AnimalTags.EMPTY)
                 .onSuccess { animalId -> selectManually(animalId) }
                 .onFailure { emitMessage(it.toUiText()) }
         }

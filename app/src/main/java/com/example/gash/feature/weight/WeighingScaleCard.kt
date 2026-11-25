@@ -90,77 +90,107 @@ fun WeighingScaleCard(state: WeighingUiState, modifier: Modifier = Modifier) {
 
             Spacer(Modifier.height(12.dp))
 
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                PulsingDot(color = Color.White, active = liveWeight != null)
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    text = stringResource(R.string.weighing_live_label),
-                    color = Color.White.copy(alpha = 0.75f),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                WeightPanel(
+                    label = stringResource(R.string.weighing_live_label),
+                    value = liveWeight?.let { formatWeight(it, locale, decimals = 1) },
+                    unit = stringResource(R.string.weighing_unit_kg),
+                    highlighted = false,
+                    showDot = true,
+                    dotActive = liveWeight != null,
+                    modifier = Modifier.weight(1f)
+                )
+                WeightPanel(
+                    label = stringResource(R.string.weighing_recorded_weight_label),
+                    value = state.finalWeightKg?.let { formatWeight(it, locale, decimals = 2) },
+                    unit = stringResource(R.string.weighing_unit_kg),
+                    highlighted = done,
+                    showDot = false,
+                    dotActive = false,
+                    modifier = Modifier
+                        .weight(1f)
+                        .graphicsLayer {
+                            scaleX = pulse.value
+                            scaleY = pulse.value
+                        }
                 )
             }
 
-            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.Center) {
-                Text(
-                    text = liveWeight?.let { formatWeight(it, locale, decimals = 1) } ?: "— — —",
-                    color = Color.White.copy(alpha = if (liveWeight != null) 1f else 0.6f),
-                    fontSize = 56.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                if (liveWeight != null) {
-                    Text(
-                        text = stringResource(R.string.weighing_unit_kg),
-                        color = Color.White.copy(alpha = 0.85f),
-                        fontSize = 15.sp,
-                        modifier = Modifier.padding(start = 8.dp, bottom = 12.dp)
-                    )
-                }
-            }
-
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(10.dp))
 
             Box(
-                modifier = Modifier.fillMaxWidth().height(32.dp),
+                modifier = Modifier.fillMaxWidth().height(6.dp),
                 contentAlignment = Alignment.Center
             ) {
-                when {
-                    state.stage == WeighingEngine.Stage.COLLECTING -> LinearProgressIndicator(
+                if (state.stage == WeighingEngine.Stage.COLLECTING) {
+                    LinearProgressIndicator(
                         progress = { progress },
                         modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)),
                         color = Color.White,
                         trackColor = Color.White.copy(alpha = 0.22f)
                     )
-
-                    done -> Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .graphicsLayer {
-                                scaleX = pulse.value
-                                scaleY = pulse.value
-                            }
-                            .clip(RoundedCornerShape(50))
-                            .background(Color.White)
-                            .padding(horizontal = 14.dp, vertical = 5.dp)
-                    ) {
-                        Text(
-                            text = "✓  " + stringResource(R.string.weighing_recorded_label),
-                            color = GashGreen,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            text = formatWeight(state.finalWeightKg ?: 0.0, locale, decimals = 2) + " " +
-                                    stringResource(R.string.weighing_unit_kg),
-                            color = GashGreen,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun WeightPanel(
+    label: String,
+    value: String?,
+    unit: String,
+    highlighted: Boolean,
+    showDot: Boolean,
+    dotActive: Boolean,
+    modifier: Modifier = Modifier
+) {
+    val shape = RoundedCornerShape(20.dp)
+    val labelColor = if (highlighted) GashGreen else Color.White.copy(alpha = 0.75f)
+    val valueColor = when {
+        highlighted -> GashGreen
+        value != null -> Color.White
+        else -> Color.White.copy(alpha = 0.6f)
+    }
+
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .background(if (highlighted) Color.White else Color.White.copy(alpha = 0.14f))
+            .padding(horizontal = 10.dp, vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            if (showDot) {
+                PulsingDot(color = Color.White, active = dotActive)
+                Spacer(Modifier.width(6.dp))
+            }
+            Text(
+                text = label,
+                color = labelColor,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.Medium,
+                maxLines = 1
+            )
+        }
+        Spacer(Modifier.height(4.dp))
+        Text(
+            text = value ?: "— — —",
+            color = valueColor,
+            fontSize = 36.sp,
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            textAlign = TextAlign.Center
+        )
+        Text(
+            text = if (value != null) unit else "",
+            color = labelColor,
+            fontSize = 13.sp,
+            maxLines = 1
+        )
     }
 }
 

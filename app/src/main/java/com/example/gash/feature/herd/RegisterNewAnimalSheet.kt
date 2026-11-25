@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
+import com.example.gash.core.common.toAsciiDigits
 import com.example.gash.core.feedback.FeedbackType
 import com.example.gash.core.feedback.LocalFeedback
 import com.example.gash.domain.model.AnimalTags
@@ -123,7 +124,8 @@ fun RegisterNewAnimalSheet(
 
             OutlinedTextField(
                 value = rfidCode,
-                onValueChange = { raw ->
+                onValueChange = { input ->
+                    val raw = input.toAsciiDigits()
                     if (feedback != null) {
                         onClearFeedback()
                     }

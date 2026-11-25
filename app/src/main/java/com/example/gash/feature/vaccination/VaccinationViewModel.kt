@@ -2,6 +2,7 @@ package com.example.gash.feature.vaccination
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.gash.core.common.withAsciiDigits
 import com.example.gash.domain.error.DomainError
 import com.example.gash.domain.model.InjectionSite
 import com.example.gash.domain.model.VaccinationOperation
@@ -121,9 +122,8 @@ class VaccinationViewModel @Inject constructor(
         observeHerdCount(herdId)
     }
 
-
     fun onRfidChange(text: String) {
-        _uiState.update { it.copy(rfidText = text, feedback = null) }
+        _uiState.update { it.copy(rfidText = text.withAsciiDigits(), feedback = null) }
     }
 
     fun onRegisterClick() {
