@@ -32,7 +32,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
-import com.example.gash.core.time.formatTime
+import com.example.gash.core.common.formatTime
 import com.example.gash.domain.model.VaccinationRecord
 import com.example.gash.ui.theme.GashBorder
 import com.example.gash.ui.theme.GashError_RED

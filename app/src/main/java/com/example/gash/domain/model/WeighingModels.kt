@@ -8,6 +8,8 @@ data class WeighingSession(
     val finishedAt: Long?
 ) {
     val isOpen: Boolean get() = finishedAt == null
+
+    val isImported: Boolean get() = finishedAt != null && finishedAt == startedAt
 }
 
 data class WeighingSessionSummary(

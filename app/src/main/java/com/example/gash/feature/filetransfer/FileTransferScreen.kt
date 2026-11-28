@@ -18,7 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
-import com.example.gash.core.time.formatDate
+import com.example.gash.core.common.formatDate
 import com.example.gash.ui.theme.GashGreen
 import com.example.gash.ui.theme.GashTextSecondary
 

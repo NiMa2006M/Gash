@@ -91,6 +91,9 @@
     <string name="error_no_activation_request">No pending request. Please request a code again.</string>
     <string name="error_census_operation_closed">This census is already closed</string>
     <string name="error_census_herd_not_found">The selected herd was not found</string>
+    <string name="error_import_no_valid_rows">No valid rows found. Column A must be the tag and column B the weight.</string>
+    <string name="error_import_file_unreadable">Could not read this file. Please choose an .xlsx Excel file.</string>
+    <string name="error_invalid_import_date">Enter a valid date that is not in the future</string>
 
     <!-- HOME -->
     <string name="operation_milking">Milking</string>
@@ -323,6 +326,10 @@
     <string name="export_col_session_number">Session number</string>
     <string name="export_col_session_herd">Session herd</string>
     <string name="export_col_tags">Tags</string>
+    <string name="export_col_prev_weight">Previous weight (kg)</string>
+    <string name="export_col_prev_weight_date">Previous weight date</string>
+    <string name="export_col_weight_change">Weight change (kg)</string>
+    <string name="export_col_weight_change_percent">Weight change (%)</string>
 
     <string name="about_copyright">All rights reserved</string>
 
@@ -486,6 +493,8 @@
     <string name="weighing_settings_scale_port">Scale port</string>
     <string name="weighing_settings_rfid_octet">Reader IP last number</string>
     <string name="weighing_settings_rfid_port">Reader port</string>
+    <string name="weighing_settings_advanced_closed">Advanced ▾</string>
+    <string name="weighing_settings_advanced_open">Advanced ▴</string>
     <string name="weighing_settings_reset">Reset to defaults</string>
     <string name="weighing_exit_title">Leave weighing?</string>
     <string name="weighing_exit_message">The session stays open and your records are kept. You can come back and continue anytime.</string>
@@ -500,5 +509,30 @@
     <string name="weighing_recorded_weight_label">Recorded weight</string>
     <string name="debug_log_share">Share device log (test build)</string>
     <string name="debug_log_empty">No log yet</string>
+    <string name="weighing_import_button">Import weights from Excel</string>
+    <string name="weighing_import_title">Import weighing session</string>
+    <string name="weighing_import_hint">Choose an Excel file with two columns: the tag (RFID or tag number) in column A and the weight in kg in column B. It is saved as a finished weighing session on the date you enter.</string>
+    <string name="weighing_import_choose_file">Choose Excel file</string>
+    <string name="weighing_import_change_file">Choose another file</string>
+    <string name="weighing_import_reading">Reading file…</string>
+    <string name="weighing_import_found">%1$s animals found in the file</string>
+    <string name="weighing_import_skipped">%1$s rows skipped (missing tag or invalid weight)</string>
+    <string name="weighing_import_merged">%1$s repeated tags merged (the last weight is used)</string>
+    <string name="weighing_import_herd_title">Herd</string>
+    <string name="weighing_import_date_title">Weighing date</string>
+    <string name="weighing_import_date_year">Year</string>
+    <string name="weighing_import_date_month">Month</string>
+    <string name="weighing_import_date_day">Day</string>
+    <string name="weighing_import_date_preview">Session date: %1$s</string>
+    <string name="weighing_import_btn">Register session</string>
+    <string name="weighing_import_btn_busy">Registering…</string>
+    <string name="weighing_import_done_title">Session registered</string>
+    <string name="weighing_import_done_session">Session #%1$s</string>
+    <string name="weighing_import_done_weighed">%1$s animals weighed</string>
+    <string name="weighing_import_done_new">%1$s new animals added to the herd</string>
+    <string name="weighing_import_done_duplicates">%1$s extra rows for animals already counted were ignored</string>
+    <string name="weighing_import_done_expired">%1$s removed animals were skipped</string>
+    <string name="weighing_import_close">Close</string>
+    <string name="weighing_import_advanced_hint">For experienced users: registers weights from an Excel file as a past weighing session.</string>
 
 </resources>

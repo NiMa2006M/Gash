@@ -32,7 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
-import com.example.gash.core.time.formatTime
+import com.example.gash.core.common.formatTime
 import com.example.gash.domain.model.WeighingRecord
 import com.example.gash.ui.theme.GashBackground_GRAY
 import com.example.gash.ui.theme.GashBackground_WHITE

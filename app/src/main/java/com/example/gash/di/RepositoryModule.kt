@@ -10,6 +10,7 @@ import com.example.gash.core.security.NonceGenerator
 import com.example.gash.core.security.SecureNonceGenerator
 import com.example.gash.core.sms.AndroidSmsSender
 import com.example.gash.core.sms.SmsSender
+import com.example.gash.data.importing.WeighingImportFileReaderImpl
 import com.example.gash.data.repository.ActivationRepositoryImpl
 import com.example.gash.data.repository.AnimalRepositoryImpl
 import com.example.gash.data.repository.CensusRepositoryImpl
@@ -30,6 +31,7 @@ import com.example.gash.domain.repository.HerdRepository
 import com.example.gash.domain.repository.ProfileImageRepository
 import com.example.gash.domain.repository.RfidTagRepository
 import com.example.gash.domain.repository.TagSettingsRepository
+import com.example.gash.domain.repository.WeighingImportFileReader
 import com.example.gash.domain.repository.WeighingRepository
 import com.example.gash.domain.repository.WeighingSettingsRepository
 import com.example.gash.domain.repository.VaccinationRepository
@@ -115,6 +117,9 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindWeighingSettingsRepository(impl: WeighingSettingsRepositoryImpl): WeighingSettingsRepository
+
+    @Binds
+    abstract fun bindWeighingImportFileReader(impl: WeighingImportFileReaderImpl): WeighingImportFileReader
 
     @Binds
     @Singleton

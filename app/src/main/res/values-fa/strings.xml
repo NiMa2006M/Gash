@@ -94,6 +94,9 @@
     <string name="error_census_herd_not_found">گله‌ی انتخاب‌شده پیدا نشد</string>
     <string name="error_weighing_session_closed">این جلسه‌ی وزن‌کشی بسته شده است</string>
     <string name="error_weighing_herd_not_found">گله‌ی انتخاب‌شده پیدا نشد</string>
+    <string name="error_import_no_valid_rows">ردیف معتبری پیدا نشد. ستون A باید پلاک و ستون B وزن باشد.</string>
+    <string name="error_import_file_unreadable">فایل خوانده نشد. یک فایل اکسل با پسوند xlsx انتخاب کن.</string>
+    <string name="error_invalid_import_date">تاریخ معتبر وارد کن (تاریخ آینده مجاز نیست)</string>
 
     <!-- HOME -->
     <string name="operation_milking">شیردوشی</string>
@@ -326,6 +329,10 @@
     <string name="export_col_session_number">شماره‌ی جلسه</string>
     <string name="export_col_session_herd">گله‌ی جلسه</string>
     <string name="export_col_tags">پلاک‌ها</string>
+    <string name="export_col_prev_weight">وزن قبلی (kg)</string>
+    <string name="export_col_prev_weight_date">تاریخ وزن قبلی</string>
+    <string name="export_col_weight_change">تغییر وزن (kg)</string>
+    <string name="export_col_weight_change_percent">درصد تغییر وزن</string>
 
     <string name="about_copyright">تمامی حقوق این اپلیکیشن محفوظ است</string>
 
@@ -487,6 +494,8 @@
     <string name="weighing_settings_rfid_octet">عدد آخر IP ریدر</string>
     <string name="weighing_settings_rfid_port">پورت ریدر</string>
     <string name="weighing_settings_reset">بازگشت به پیش‌فرض</string>
+    <string name="weighing_settings_advanced_closed">پیشرفته ▾</string>
+    <string name="weighing_settings_advanced_open">پیشرفته ▴</string>
     <string name="weighing_exit_title">خروج از وزن‌کشی؟</string>
     <string name="weighing_exit_message">جلسه باز می‌ماند و رکوردهای ثبت‌شده حفظ می‌شود. هر زمان بخواهید می‌توانید برگردید و ادامه دهید.</string>
     <string name="weighing_exit_confirm">خروج</string>
@@ -500,6 +509,30 @@
     <string name="weighing_recorded_weight_label">وزن ثبت‌شده</string>
     <string name="debug_log_share">اشتراک لاگ دستگاه‌ها (نسخه‌ی آزمایشی)</string>
     <string name="debug_log_empty">لاگی وجود ندارد</string>
-
+    <string name="weighing_import_button">ورود وزن‌ها از اکسل</string>
+    <string name="weighing_import_title">ورود جلسه‌ی وزن‌کشی</string>
+    <string name="weighing_import_hint">فایل اکسلی را انتخاب کن که ستون اول (A) پلاک (RFID یا شماره‌ی پلاک) و ستون دوم (B) وزن به کیلوگرم باشد. فایل به‌عنوان یک جلسه‌ی وزن‌کشی تمام‌شده، با تاریخی که وارد می‌کنی ثبت می‌شود.</string>
+    <string name="weighing_import_choose_file">انتخاب فایل اکسل</string>
+    <string name="weighing_import_change_file">انتخاب فایل دیگر</string>
+    <string name="weighing_import_reading">در حال خواندن فایل…</string>
+    <string name="weighing_import_found">%1$s دام در فایل پیدا شد</string>
+    <string name="weighing_import_skipped">%1$s ردیف رد شد (پلاک خالی یا وزن نامعتبر)</string>
+    <string name="weighing_import_merged">%1$s پلاک تکراری ادغام شد (آخرین وزن ثبت می‌شود)</string>
+    <string name="weighing_import_herd_title">گله</string>
+    <string name="weighing_import_date_title">تاریخ وزن‌کشی</string>
+    <string name="weighing_import_date_year">سال</string>
+    <string name="weighing_import_date_month">ماه</string>
+    <string name="weighing_import_date_day">روز</string>
+    <string name="weighing_import_date_preview">تاریخ جلسه: %1$s</string>
+    <string name="weighing_import_btn">ثبت جلسه</string>
+    <string name="weighing_import_btn_busy">در حال ثبت…</string>
+    <string name="weighing_import_done_title">جلسه ثبت شد</string>
+    <string name="weighing_import_done_session">جلسه‌ی شماره %1$s</string>
+    <string name="weighing_import_done_weighed">وزن %1$s دام ثبت شد</string>
+    <string name="weighing_import_done_new">%1$s دام جدید به گله اضافه شد</string>
+    <string name="weighing_import_done_duplicates">%1$s ردیف اضافه برای دام‌های تکراری نادیده گرفته شد</string>
+    <string name="weighing_import_done_expired">%1$s دام حذف‌شده رد شد</string>
+    <string name="weighing_import_close">بستن</string>
+    <string name="weighing_import_advanced_hint">مخصوص کاربران حرفه‌ای: وزن‌ها را از فایل اکسل به‌صورت یک جلسه‌ی وزن‌کشی قبلی ثبت می‌کند.</string>
 
 </resources>

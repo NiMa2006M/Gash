@@ -38,7 +38,9 @@ data class WeighingExportRow(
     val tag2: String?,
     val tag3: String?,
     val animalHerdName: String?,
-    val weightKg: Double
+    val weightKg: Double,
+    val previousWeightKg: Double?,
+    val previousRecordedAt: Long?
 )
 
 @Dao
@@ -93,11 +95,21 @@ interface ExportDao {
         """
         SELECT w.id AS recordId, w.recordedAt AS recordedAt, w.animalId AS animalId,
                r.code AS rfidCode, a.tag1 AS tag1, a.tag2 AS tag2, a.tag3 AS tag3,
-               h.name AS animalHerdName, w.weightKg AS weightKg
+               h.name AS animalHerdName, w.weightKg AS weightKg,
+               p.weightKg AS previousWeightKg, p.recordedAt AS previousRecordedAt
         FROM weight_records w
         INNER JOIN animals a ON a.id = w.animalId
         LEFT JOIN herds h ON h.id = a.herdId
         LEFT JOIN rfid_tags r ON r.animalId = a.id AND r.isActive = 1
+        LEFT JOIN weight_records p ON p.id = (
+            SELECT p2.id FROM weight_records p2
+            WHERE p2.animalId = w.animalId
+              AND p2.id <> w.id
+              AND (p2.recordedAt < w.recordedAt OR (p2.recordedAt = w.recordedAt AND p2.id < w.id))
+              AND (w.sessionId IS NULL OR p2.sessionId IS NULL OR p2.sessionId <> w.sessionId)
+            ORDER BY p2.recordedAt DESC, p2.id DESC
+            LIMIT 1
+        )
         WHERE w.sessionId = :sessionId
         ORDER BY w.recordedAt ASC, w.id ASC
         """

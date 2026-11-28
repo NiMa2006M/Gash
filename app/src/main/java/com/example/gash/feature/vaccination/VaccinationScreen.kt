@@ -13,7 +13,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.example.gash.R
 import com.example.gash.core.operation.OperationHeader
-import com.example.gash.core.time.formatDateTime
+import com.example.gash.core.common.formatDateTime
 
 @Composable
 fun VaccinationScreen(

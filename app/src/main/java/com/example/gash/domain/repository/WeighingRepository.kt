@@ -11,6 +11,7 @@ interface WeighingRepository {
     suspend fun getOpenSession(): WeighingSession?
     suspend fun getSession(sessionId: Long): WeighingSession?
     suspend fun createSession(herd: Herd): Long
+    suspend fun createImportedSession(herd: Herd, at: Long): Long
     suspend fun finishSession(sessionId: Long)
     suspend fun deleteSession(sessionId: Long)
     suspend fun countRecords(sessionId: Long): Int

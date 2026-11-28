@@ -31,6 +31,16 @@ class WeighingRepositoryImpl @Inject constructor(
             )
         )
 
+    override suspend fun createImportedSession(herd: Herd, at: Long): Long =
+        dao.insertSession(
+            WeighingSessionEntity(
+                herdId = herd.id,
+                herdNameSnapshot = herd.name,
+                startedAt = at,
+                finishedAt = at
+            )
+        )
+
     override suspend fun finishSession(sessionId: Long) =
         dao.finishSession(sessionId, System.currentTimeMillis())
 

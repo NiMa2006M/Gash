@@ -8,7 +8,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -17,6 +20,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.gash.core.feedback.FeedbackType
 import com.example.gash.core.feedback.LocalFeedback
+import com.example.gash.feature.weight.WeighingImportSheet
 import com.example.gash.ui.theme.GashGreen
 
 @Composable
@@ -30,6 +34,7 @@ fun WeightScreen(
     val player = LocalFeedback.current
     val context = LocalContext.current
     val view = LocalView.current
+    var isImportSheetOpen by rememberSaveable { mutableStateOf(false) }
 
     DisposableEffect(isActive) {
         viewModel.setActive(isActive)
@@ -92,6 +97,10 @@ fun WeightScreen(
         }
     }
 
+    if (isImportSheetOpen) {
+        WeighingImportSheet(onDismiss = { isImportSheetOpen = false })
+    }
+
     state.manualEntry?.let { entry ->
         WeighingManualEntrySheet(
             entry = entry,
@@ -132,7 +141,11 @@ fun WeightScreen(
         WeighingSettingsSheet(
             onCalibrate = viewModel::onCalibrateClick,
             isCalibrating = state.isCalibrating,
-            onDismiss = { viewModel.onSettingsSheet(false) }
+            onDismiss = { viewModel.onSettingsSheet(false) },
+            onImportClick = {
+                viewModel.onSettingsSheet(false)
+                isImportSheetOpen = true
+            }
         )
     }
 }
