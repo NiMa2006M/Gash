@@ -9,6 +9,8 @@ import com.example.gash.data.mapper.toDomain
 import com.example.gash.domain.error.DomainError
 import com.example.gash.domain.model.RfidTagAssignment
 import com.example.gash.domain.repository.RfidTagRepository
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class RfidTagRepositoryImpl @Inject constructor(
@@ -72,4 +74,12 @@ class RfidTagRepositoryImpl @Inject constructor(
     override suspend fun unassignTag(tagId: Long) {
         rfidTagDao.deactivate(tagId, System.currentTimeMillis())
     }
+
+    override suspend fun unassignActiveTagOfAnimal(animalId: Long) {
+        val active = rfidTagDao.getActiveByAnimal(animalId) ?: return
+        rfidTagDao.deactivate(active.id, System.currentTimeMillis())
+    }
+
+    override fun observeHistory(animalId: Long): Flow<List<RfidTagAssignment>> =
+        rfidTagDao.observeHistoryByAnimal(animalId).map { list -> list.map { it.toDomain() } }
 }

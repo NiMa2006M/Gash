@@ -22,4 +22,8 @@ class WeightRecordRepositoryImpl @Inject constructor(
     override suspend fun recordWeight(animalId: Long, weightKg: Double, recordedAt: Long) {
         dao.insert(WeightRecordEntity(animalId = animalId, weightKg = weightKg, recordedAt = recordedAt))
     }
+
+    override suspend fun deleteRecord(animalId: Long, recordId: Long) {
+        dao.deleteById(animalId, recordId)
+    }
 }

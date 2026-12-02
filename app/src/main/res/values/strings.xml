@@ -30,6 +30,8 @@
     <string name="common_msg_please_wait">Please wait …</string>
     <string name="common_msg_success">Operation completed successfully.</string>
     <string name="common_msg_no_data">No data available.</string>
+    <string name="common_show_all">Show all (%1$d)</string>
+    <string name="common_show_less">Show less</string>
 
     <!-- COMMON ERRORS -->
     <string name="common_error_network">Please check your internet connection.</string>
@@ -187,6 +189,39 @@
     <string name="animal_detail_tags_title">Tags</string>
     <string name="animal_detail_tag_not_set">Not set</string>
     <string name="animal_detail_edit_tags_title">Edit Tags</string>
+    <string name="animal_detail_registered_on">Registered %1$s</string>
+    <string name="animal_detail_rfid_title">RFID tag</string>
+    <string name="animal_detail_rfid_none">No RFID tag assigned</string>
+    <string name="animal_detail_rfid_assigned_on">Assigned %1$s</string>
+    <string name="animal_detail_rfid_assign_button">Assign tag</string>
+    <string name="animal_detail_rfid_change_button">Change tag</string>
+    <string name="animal_detail_rfid_edit_title">Edit RFID tag</string>
+    <string name="animal_detail_rfid_assign_title">Assign RFID tag</string>
+    <string name="animal_detail_rfid_edit_hint">New RFID code</string>
+    <string name="animal_detail_rfid_edit_scan_hint">Scan the tag or type its code</string>
+    <string name="animal_detail_rfid_replace_note">The current tag will be released and kept in this animal\'s tag history.</string>
+    <string name="animal_detail_rfid_same_code">This is already the current tag</string>
+    <string name="animal_detail_rfid_remove_button">Remove tag</string>
+    <string name="animal_detail_rfid_remove_confirm_title">Remove RFID tag</string>
+    <string name="animal_detail_rfid_remove_confirm_message">Tag %1$s will be detached from this animal. It stays in the tag history.</string>
+    <string name="animal_detail_rfid_history_title">Tag history</string>
+    <string name="animal_detail_rfid_history_current">Current</string>
+    <string name="animal_detail_rfid_history_range">%1$s – %2$s</string>
+    <string name="animal_detail_weight_stat_latest">Latest</string>
+    <string name="animal_detail_weight_stat_change">Total change</string>
+    <string name="animal_detail_weight_stat_adg">Daily gain</string>
+    <string name="animal_detail_weight_value_kg">%1$s kg</string>
+    <string name="animal_detail_weight_value_kg_per_day">%1$s kg/day</string>
+    <string name="animal_detail_weight_records_title">Records</string>
+    <string name="animal_detail_weight_empty">No weight recorded yet</string>
+    <string name="animal_detail_weight_delete_title">Delete weight record</string>
+    <string name="animal_detail_weight_delete_message">The %1$s kg record from %2$s will be deleted.</string>
+    <string name="animal_detail_weight_last_hint">Last weight: %1$s kg</string>
+    <string name="animal_detail_weight_range">%1$s – %2$s kg</string>
+    <string name="animal_detail_vaccines_title">Vaccinations</string>
+    <string name="animal_detail_vaccines_empty">No vaccine has been recorded for this animal yet</string>
+    <string name="animal_detail_vaccines_stat">Vaccines</string>
+    <string name="animal_detail_vaccine_operator">Operator: %1$s</string>
 
     <!-- ACCOUNT -->
     <string name="account_logout">Log Out</string>

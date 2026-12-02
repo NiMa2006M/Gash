@@ -23,6 +23,16 @@ data class VaccinationOperationSummaryRow(
     val recordCount: Int
 )
 
+data class AnimalVaccinationRow(
+    val recordId: Long,
+    val operationId: Long,
+    val vaccineTypeName: String,
+    val injectionSite: String,
+    val doseMl: Double?,
+    val operatorName: String?,
+    val recordedAt: Long
+)
+
 @Dao
 interface VaccinationDao {
 
@@ -98,4 +108,18 @@ interface VaccinationDao {
     """
     )
     fun observeOperationSummaries(): Flow<List<VaccinationOperationSummaryRow>>
+
+    @Query(
+        """
+    SELECT r.id AS recordId, r.operationId AS operationId, vt.name AS vaccineTypeName,
+           op.injectionSite AS injectionSite, op.doseMl AS doseMl,
+           op.operatorName AS operatorName, r.recordedAt AS recordedAt
+    FROM vaccination_records r
+    INNER JOIN vaccination_operations op ON op.id = r.operationId
+    INNER JOIN vaccine_types vt ON vt.id = op.vaccineTypeId
+    WHERE r.animalId = :animalId
+    ORDER BY r.recordedAt DESC, r.id DESC
+    """
+    )
+    fun observeAnimalVaccinations(animalId: Long): Flow<List<AnimalVaccinationRow>>
 }

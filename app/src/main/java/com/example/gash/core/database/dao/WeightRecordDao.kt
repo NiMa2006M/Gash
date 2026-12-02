@@ -15,6 +15,9 @@ interface WeightRecordDao {
     @Query("SELECT * FROM weight_records WHERE animalId = :animalId ORDER BY recordedAt DESC LIMIT 1")
     suspend fun getLatest(animalId: Long): WeightRecordEntity?
 
+    @Query("DELETE FROM weight_records WHERE id = :recordId AND animalId = :animalId")
+    suspend fun deleteById(animalId: Long, recordId: Long)
+
     @Insert
     suspend fun insert(record: WeightRecordEntity): Long
 }

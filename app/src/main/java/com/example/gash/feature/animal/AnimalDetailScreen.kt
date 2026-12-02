@@ -36,36 +36,29 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
-import com.example.gash.domain.model.AnimalTags
+import com.example.gash.core.common.formatDate
+import com.example.gash.feature.weight.formatWeight
+import com.example.gash.feature.weight.formatWeightCount
+import com.example.gash.feature.weight.rememberWeighingLocale
 import com.example.gash.ui.theme.GashBackground_GRAY
 import com.example.gash.ui.theme.GashError_RED
 import com.example.gash.ui.theme.GashGreen
-import com.example.gash.ui.theme.GashTextPrimary
+import com.example.gash.ui.theme.GashSurface
 
 @Composable
 fun AnimalDetailScreen(
     uiState: AnimalDetailUiState,
-    onBack: () -> Unit,
-    onRecordWeightClick: () -> Unit,
-    onDismissRecordWeight: () -> Unit,
-    onConfirmRecordWeight: (Double) -> Unit,
-    onEditTagsClick: () -> Unit,
-    onDismissEditTags: () -> Unit,
-    onConfirmEditTags: (AnimalTags) -> Unit,
-    onMoveHerdClick: () -> Unit,
-    onDismissMoveHerd: () -> Unit,
-    onHerdSelected: (Long) -> Unit,
-    onExpireClick: () -> Unit,
-    onDismissExpireConfirm: () -> Unit,
-    onConfirmExpire: () -> Unit,
-    onRestoreClick: () -> Unit
+    actions: AnimalDetailActions
 ) {
     val animal = uiState.animal
     val isExpired = animal?.expiredAt != null
+    val locale = rememberWeighingLocale()
+    val summary = uiState.weightSummary
 
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .background(GashBackground_GRAY)
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(GashBackground_GRAY)
     ) {
         Column(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             Column(
@@ -75,16 +68,16 @@ fun AnimalDetailScreen(
                     .statusBarsPadding()
                     .padding(horizontal = 20.dp, vertical = 16.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_btn_back), tint = Color.White)
-                    }
+                IconButton(onClick = actions.onBack) {
+                    Icon(
+                        Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.common_btn_back),
+                        tint = Color.White
+                    )
                 }
-
                 Spacer(Modifier.height(4.dp))
-
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    AnimalAvatar(animalId = animal?.id ?: 0)
+                    AnimalAvatar()
                     Spacer(Modifier.width(14.dp))
                     Column {
                         Text(
@@ -94,30 +87,38 @@ fun AnimalDetailScreen(
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(Modifier.height(6.dp))
-                        Row {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             StatusChip(
-                                text = if (isExpired) stringResource(R.string.animal_detail_status_expired)
-                                else stringResource(R.string.animal_detail_status_active),
-                                background = if (isExpired) GashError_RED.copy(alpha = 0.25f) else Color.White.copy(alpha = 0.25f)
+                                text = stringResource(
+                                    if (isExpired) R.string.animal_detail_status_expired
+                                    else R.string.animal_detail_status_active
+                                ),
+                                background = if (isExpired) GashError_RED.copy(alpha = 0.35f)
+                                else Color.White.copy(alpha = 0.25f)
                             )
-                            Spacer(Modifier.width(8.dp))
-                            StatusChip(text = animal?.activeRfidCode?.let { "RFID: $it" } ?: stringResource(R.string.animal_list_item_no_rfid))
+                            animal?.let {
+                                StatusChip(
+                                    text = stringResource(
+                                        R.string.animal_detail_registered_on,
+                                        formatDate(it.createdAt, locale)
+                                    )
+                                )
+                            }
                         }
                     }
                 }
             }
-            Spacer(Modifier.height(6.dp))
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
-//                    .offset(y = (-16).dp)
-                    .background(Color.White, RoundedCornerShape(16.dp))
+                    .padding(horizontal = 20.dp, vertical = 14.dp)
+                    .background(GashSurface, RoundedCornerShape(18.dp))
                     .padding(vertical = 16.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 StatTile(
-                    value = uiState.weightHistory.maxByOrNull { it.recordedAt }?.weightKg?.let { "%.1f".format(it) } ?: "-",
+                    value = summary.latest?.let { formatWeight(it.weightKg, locale) } ?: "-",
                     label = stringResource(R.string.animal_detail_latest_weight),
                     modifier = Modifier.weight(1f)
                 )
@@ -127,83 +128,73 @@ fun AnimalDetailScreen(
                     modifier = Modifier.weight(1f)
                 )
                 StatTile(
-                    value = if (isExpired) stringResource(R.string.animal_detail_status_expired) else stringResource(R.string.animal_detail_status_active),
-                    label = stringResource(R.string.animal_detail_status_label),
+                    value = formatWeightCount(uiState.vaccinations.size, locale),
+                    label = stringResource(R.string.animal_detail_vaccines_stat),
                     modifier = Modifier.weight(1f)
                 )
             }
 
-            if (uiState.enabledTags.isNotEmpty() && animal != null) {
-                AnimalTagsCard(
-                    tagConfigs = uiState.enabledTags,
-                    tags = animal.tags,
-                    canEdit = !isExpired,
-                    onEditClick = onEditTagsClick,
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
-                )
-            }
-
+            // ---- sections ----
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
-                    .background(Color.White, RoundedCornerShape(16.dp))
+                modifier = Modifier.padding(horizontal = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth()
-                        .padding(horizontal = 6.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = stringResource(R.string.animal_detail_weight_history_title),
-                        fontWeight = FontWeight.Bold,
-                        color = GashTextPrimary
+                if (animal != null) {
+                    AnimalRfidCard(
+                        activeRfidCode = animal.activeRfidCode,
+                        history = uiState.rfidHistory,
+                        canEdit = !isExpired,
+                        onEditClick = actions.onEditRfidClick
                     )
-                    OutlinedButton(onClick = onRecordWeightClick) {
-                        Text(stringResource(R.string.animal_detail_record_weight_button))
-                    }
                 }
 
-                Spacer(Modifier.height(8.dp))
+                if (uiState.enabledTags.isNotEmpty() && animal != null) {
+                    AnimalTagsCard(
+                        tagConfigs = uiState.enabledTags,
+                        tags = animal.tags,
+                        canEdit = !isExpired,
+                        onEditClick = actions.onEditTagsClick
+                    )
+                }
 
-                WeightHistoryChart(
+                AnimalWeightSection(
+                    summary = summary,
                     history = uiState.weightHistory,
-                    modifier = Modifier.background(Color.White, RoundedCornerShape(14.dp))
+                    entries = uiState.weightEntries,
+                    canRecord = !isExpired,
+                    onRecordClick = actions.onRecordWeightClick,
+                    onDeleteClick = actions.onDeleteWeightClick
                 )
+
+                AnimalVaccinationCard(vaccinations = uiState.vaccinations)
+
             }
+            Spacer(Modifier.height(12.dp))
         }
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .background(GashSurface)
                 .navigationBarsPadding()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
+                .padding(horizontal = 20.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            OutlinedButton(
-                onClick = onMoveHerdClick,
-                modifier = Modifier.weight(1f)
-            ) {
+            OutlinedButton(onClick = actions.onMoveHerdClick, modifier = Modifier.weight(1f)) {
                 Text(stringResource(R.string.animal_detail_move_herd_button))
             }
-
             if (isExpired) {
                 Button(
-                    onClick = onRestoreClick,
+                    onClick = actions.onRestoreClick,
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = GashGreen)
-                ) {
-                    Text(stringResource(R.string.animal_detail_restore_button))
-                }
+                ) { Text(stringResource(R.string.animal_detail_restore_button)) }
             } else {
                 Button(
-                    onClick = onExpireClick,
+                    onClick = actions.onExpireClick,
                     modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors(containerColor = GashError_RED)
-                ) {
-                    Text(stringResource(R.string.animal_detail_expire_button))
-                }
+                ) { Text(stringResource(R.string.animal_detail_expire_button)) }
             }
         }
     }
@@ -212,22 +203,51 @@ fun AnimalDetailScreen(
         MoveHerdSheet(
             herds = uiState.availableHerds,
             currentHerdId = animal?.herdId,
-            onHerdSelected = onHerdSelected,
-            onDismiss = onDismissMoveHerd
+            onHerdSelected = actions.onHerdSelected,
+            onDismiss = actions.onDismissMoveHerd
         )
     }
 
     if (uiState.isRecordWeightSheetOpen) {
         RecordWeightSheet(
+            lastWeightKg = summary.latest?.weightKg,
             error = uiState.error,
             isSubmitting = uiState.isSubmitting,
-            onConfirm = onConfirmRecordWeight,
-            onDismiss = onDismissRecordWeight
+            onConfirm = actions.onConfirmRecordWeight,
+            onDismiss = actions.onDismissRecordWeight
+        )
+    }
+
+    uiState.weightPendingDelete?.let { record ->
+        DeleteWeightConfirmDialog(
+            record = record,
+            onConfirm = actions.onConfirmDeleteWeight,
+            onDismiss = actions.onDismissDeleteWeight
         )
     }
 
     if (uiState.isExpireConfirmOpen) {
-        ExpireConfirmDialog(onConfirm = onConfirmExpire, onDismiss = onDismissExpireConfirm)
+        ExpireConfirmDialog(onConfirm = actions.onConfirmExpire, onDismiss = actions.onDismissExpireConfirm)
+    }
+
+    if (uiState.isEditRfidSheetOpen && animal != null) {
+        EditRfidSheet(
+            currentCode = animal.activeRfidCode,
+            error = uiState.error,
+            isSubmitting = uiState.isSubmitting,
+            onConfirm = actions.onConfirmRfid,
+            onRemove = actions.onRemoveRfidClick,
+            onClearError = actions.onClearError,
+            onDismiss = actions.onDismissEditRfid
+        )
+    }
+
+    if (uiState.isRemoveRfidConfirmOpen && animal?.activeRfidCode != null) {
+        RemoveRfidConfirmDialog(
+            code = animal.activeRfidCode.orEmpty(),
+            onConfirm = actions.onConfirmRemoveRfid,
+            onDismiss = actions.onDismissRemoveRfid
+        )
     }
 
     if (uiState.isEditTagsSheetOpen && animal != null) {
@@ -236,23 +256,20 @@ fun AnimalDetailScreen(
             initialTags = animal.tags,
             error = uiState.error,
             isSubmitting = uiState.isSubmitting,
-            onConfirm = onConfirmEditTags,
-            onDismiss = onDismissEditTags
+            onConfirm = actions.onConfirmEditTags,
+            onDismiss = actions.onDismissEditTags
         )
     }
 }
 
 @Composable
-private fun AnimalAvatar(animalId: Long) {
+private fun AnimalAvatar() {
     Box(
         modifier = Modifier.size(56.dp).background(Color.White, CircleShape),
         contentAlignment = Alignment.Center
     ) {
-//        Text(text = "#$animalId", color = GashGreen, fontWeight = FontWeight.Bold, fontSize = 13.sp)
         Icon(
-            painter = painterResource(
-                R.drawable.icon_herd_management
-            ),
+            painter = painterResource(R.drawable.icon_herd_management),
             contentDescription = null,
             tint = GashGreen,
             modifier = Modifier.size(28.dp)
@@ -263,7 +280,9 @@ private fun AnimalAvatar(animalId: Long) {
 @Composable
 private fun StatusChip(text: String, background: Color = Color.White.copy(alpha = 0.2f)) {
     Box(
-        modifier = Modifier.background(background, RoundedCornerShape(10.dp)).padding(horizontal = 10.dp, vertical = 4.dp)
+        modifier = Modifier
+            .background(background, RoundedCornerShape(10.dp))
+            .padding(horizontal = 10.dp, vertical = 4.dp)
     ) {
         Text(text = text, color = Color.White, fontSize = 11.sp)
     }

@@ -1,5 +1,6 @@
 package com.example.gash.domain.repository
 
+import com.example.gash.domain.model.AnimalVaccination
 import com.example.gash.domain.model.VaccinationOperation
 import com.example.gash.domain.model.VaccinationOperationSummary
 import com.example.gash.domain.model.VaccinationRecord
@@ -20,4 +21,5 @@ interface VaccinationRepository {
     suspend fun countRecords(operationId: Long): Int
     fun observeRecentOperatorNames(): Flow<List<String>>
     fun observeOperationSummaries(): Flow<List<VaccinationOperationSummary>>
+    fun observeAnimalVaccinations(animalId: Long): Flow<List<AnimalVaccination>>
 }

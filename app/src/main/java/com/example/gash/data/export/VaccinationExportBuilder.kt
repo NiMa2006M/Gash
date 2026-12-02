@@ -1,4 +1,3 @@
-// VaccinationExportBuilder.kt
 package com.example.gash.data.export
 
 import android.content.Context

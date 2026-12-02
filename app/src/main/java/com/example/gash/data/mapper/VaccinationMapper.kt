@@ -1,9 +1,11 @@
 package com.example.gash.data.mapper
 
+import com.example.gash.core.database.dao.AnimalVaccinationRow
 import com.example.gash.core.database.dao.VaccinationOperationRow
 import com.example.gash.core.database.dao.VaccinationOperationSummaryRow
 import com.example.gash.core.database.entity.VaccinationRecordEntity
 import com.example.gash.core.database.entity.VaccineTypeEntity
+import com.example.gash.domain.model.AnimalVaccination
 import com.example.gash.domain.model.InjectionSite
 import com.example.gash.domain.model.VaccinationOperation
 import com.example.gash.domain.model.VaccinationOperationSummary
@@ -42,4 +44,11 @@ fun VaccinationOperationSummaryRow.toDomain(): VaccinationOperationSummary = Vac
     herdName = herdName,
     operatorName = operatorName,
     recordCount = recordCount
+)
+
+fun AnimalVaccinationRow.toDomain(): AnimalVaccination = AnimalVaccination(
+    recordId = recordId, operationId = operationId, vaccineTypeName = vaccineTypeName,
+    injectionSite = InjectionSite.entries.firstOrNull { it.name == injectionSite }
+        ?: InjectionSite.INTRAMUSCULAR,
+    doseMl = doseMl, operatorName = operatorName, recordedAt = recordedAt
 )

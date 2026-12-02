@@ -4,6 +4,7 @@ import com.example.gash.core.database.dao.VaccinationDao
 import com.example.gash.core.database.entity.VaccinationOperationEntity
 import com.example.gash.core.database.entity.VaccinationRecordEntity
 import com.example.gash.data.mapper.toDomain
+import com.example.gash.domain.model.AnimalVaccination
 import com.example.gash.domain.model.VaccinationOperation
 import com.example.gash.domain.model.VaccinationOperationSummary
 import com.example.gash.domain.model.VaccinationRecord
@@ -73,4 +74,7 @@ class VaccinationRepositoryImpl @Inject constructor(
     private companion object {
         const val RECENT_OPERATOR_LIMIT = 8
     }
+
+    override fun observeAnimalVaccinations(animalId: Long): Flow<List<AnimalVaccination>> =
+        dao.observeAnimalVaccinations(animalId).map { list -> list.map { it.toDomain() } }
 }
