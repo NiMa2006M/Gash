@@ -335,6 +335,13 @@
     <string name="file_transfer_picker_choose_session">Tap to choose a session</string>
     <string name="file_transfer_picker_search_hint">Search by number, herd, vaccine or date</string>
     <string name="file_transfer_picker_no_results">Nothing matches your search</string>
+    <string name="file_transfer_option_census_title">Census</string>
+    <string name="file_transfer_option_census_desc">Excel of one finished census, with present, absent and surplus animals</string>
+    <string name="file_transfer_choose_census">Choose the census</string>
+    <string name="file_transfer_picker_choose_census">Tap to choose a census</string>
+    <string name="file_transfer_census_empty">No finished census yet</string>
+    <string name="file_transfer_census_title">Census #%1$d</string>
+    <string name="file_transfer_census_counts">%1$d present · %2$d absent · %3$d surplus</string>
 
     <!-- EXCEL SHEETS & COLUMNS -->
     <string name="export_sheet_animals">Animals</string>
@@ -365,6 +372,13 @@
     <string name="export_col_prev_weight_date">Previous weight date</string>
     <string name="export_col_weight_change">Weight change (kg)</string>
     <string name="export_col_weight_change_percent">Weight change (%)</string>
+    <string name="export_sheet_census">Census %1$d</string>
+    <string name="export_col_census_number">Census number</string>
+    <string name="export_col_census_herd">Census herd</string>
+    <string name="export_col_census_date">Census date</string>
+    <string name="export_col_census_status">Status</string>
+    <string name="export_col_census_reason">Surplus reason</string>
+    <string name="export_col_census_read_at">Read at</string>
 
     <string name="about_copyright">All rights reserved</string>
 

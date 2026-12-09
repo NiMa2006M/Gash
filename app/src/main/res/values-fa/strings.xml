@@ -338,6 +338,13 @@
     <string name="file_transfer_picker_choose_session">برای انتخاب جلسه بزنید</string>
     <string name="file_transfer_picker_search_hint">جستجو با شماره، گله، واکسن یا تاریخ</string>
     <string name="file_transfer_picker_no_results">موردی با این جستجو پیدا نشد</string>
+    <string name="file_transfer_option_census_title">سرشماری</string>
+    <string name="file_transfer_option_census_desc">اکسل یکی از سرشماری‌های تمام‌شده، با دام‌های حاضر، غایب و مازاد</string>
+    <string name="file_transfer_choose_census">سرشماری را انتخاب کن</string>
+    <string name="file_transfer_picker_choose_census">برای انتخاب سرشماری بزنید</string>
+    <string name="file_transfer_census_empty">هنوز سرشماری تمام‌شده‌ای ثبت نشده</string>
+    <string name="file_transfer_census_title">سرشماری شماره‌ی %1$d</string>
+    <string name="file_transfer_census_counts">%1$d حاضر · %2$d غایب · %3$d مازاد</string>
 
     <!-- EXCEL SHEETS & COLUMNS -->
     <string name="export_sheet_animals">گوسفندها</string>
@@ -368,6 +375,13 @@
     <string name="export_col_prev_weight_date">تاریخ وزن قبلی</string>
     <string name="export_col_weight_change">تغییر وزن (kg)</string>
     <string name="export_col_weight_change_percent">درصد تغییر وزن</string>
+    <string name="export_sheet_census">سرشماری %1$d</string>
+    <string name="export_col_census_number">شماره‌ی سرشماری</string>
+    <string name="export_col_census_herd">گله‌ی سرشماری</string>
+    <string name="export_col_census_date">تاریخ سرشماری</string>
+    <string name="export_col_census_status">وضعیت</string>
+    <string name="export_col_census_reason">دلیل مازاد بودن</string>
+    <string name="export_col_census_read_at">زمان خوانده‌شدن</string>
 
     <string name="about_copyright">تمامی حقوق این اپلیکیشن محفوظ است</string>
 

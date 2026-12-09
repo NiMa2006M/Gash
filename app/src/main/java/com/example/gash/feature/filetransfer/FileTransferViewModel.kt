@@ -2,6 +2,7 @@ package com.example.gash.feature.filetransfer
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.gash.domain.usecase.census.ObserveCensusOperationSummariesUseCase
 import com.example.gash.domain.usecase.export.CreateExportFileUseCase
 import com.example.gash.domain.usecase.network.CheckInternetUseCase
 import com.example.gash.domain.usecase.network.ObserveInternetStatusUseCase
@@ -27,6 +28,7 @@ class FileTransferViewModel @Inject constructor(
     private val checkInternetUseCase: CheckInternetUseCase,
     observeVaccinationOperationSummariesUseCase: ObserveVaccinationOperationSummariesUseCase,
     observeWeighingSessionSummariesUseCase: ObserveWeighingSessionSummariesUseCase,
+    observeCensusOperationSummariesUseCase: ObserveCensusOperationSummariesUseCase,
     private val createExportFileUseCase: CreateExportFileUseCase
 ) : ViewModel() {
 
@@ -64,6 +66,21 @@ class FileTransferViewModel @Inject constructor(
                 }
             }
         }
+        viewModelScope.launch {
+            observeCensusOperationSummariesUseCase().collect { operations ->
+                _uiState.update { state ->
+                    state.copy(
+                        censusOperations = operations,
+                        selectedCensusId = state.selectedCensusId
+                            ?.takeIf { id -> operations.any { it.id == id } }
+                    )
+                }
+            }
+        }
+    }
+
+    fun onCensusSelected(operationId: Long) {
+        _uiState.update { it.copy(selectedCensusId = operationId, error = null) }
     }
 
     fun onSessionSelected(sessionId: Long) {

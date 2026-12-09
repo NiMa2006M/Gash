@@ -29,6 +29,7 @@ fun FileTransferScreen(
     onOptionSelected: (ExportOption) -> Unit,
     onOperationSelected: (Long) -> Unit,
     onSessionSelected: (Long) -> Unit,
+    onCensusSelected: (Long) -> Unit,
     onExportClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -56,6 +57,7 @@ fun FileTransferScreen(
                 onOptionSelected = onOptionSelected,
                 onOperationSelected = onOperationSelected,
                 onSessionSelected = onSessionSelected,
+                onCensusSelected = onCensusSelected,
                 onExportClick = onExportClick,
                 modifier = Modifier.weight(1f)
             )
@@ -69,6 +71,7 @@ private fun ExportContent(
     onOptionSelected: (ExportOption) -> Unit,
     onOperationSelected: (Long) -> Unit,
     onSessionSelected: (Long) -> Unit,
+    onCensusSelected: (Long) -> Unit,
     onExportClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -153,6 +156,37 @@ private fun ExportContent(
                         ) { session, selected, showRadio, onClick ->
                             WeighingSessionItem(
                                 summary = session,
+                                selected = selected,
+                                locale = locale,
+                                onClick = onClick,
+                                showRadio = showRadio
+                            )
+                        }
+                    }
+                }
+
+                if (option == ExportOption.CENSUS && uiState.selectedOption == option) {
+                    item(key = "census_picker") {
+                        OperationPicker(
+                            items = uiState.censusOperations,
+                            selectedId = uiState.selectedCensusId,
+                            idOf = { it.id },
+                            startedAtOf = { it.startedAt },
+                            searchTextOf = { census, loc ->
+                                listOf(
+                                    census.id.toString(),
+                                    census.herdName,
+                                    formatDate(census.startedAt, loc)
+                                ).joinToString(" ")
+                            },
+                            sheetTitle = stringResource(R.string.file_transfer_choose_census),
+                            placeholder = stringResource(R.string.file_transfer_picker_choose_census),
+                            emptyText = stringResource(R.string.file_transfer_census_empty),
+                            onSelect = onCensusSelected,
+                            modifier = Modifier.padding(start = 12.dp)
+                        ) { census, selected, showRadio, onClick ->
+                            CensusOperationItem(
+                                summary = census,
                                 selected = selected,
                                 locale = locale,
                                 onClick = onClick,

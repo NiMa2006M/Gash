@@ -43,6 +43,19 @@ data class WeighingExportRow(
     val previousRecordedAt: Long?
 )
 
+data class CensusExportRow(
+    val recordId: Long,
+    val status: String,
+    val surplusReason: String?,
+    val recordedAt: Long,
+    val animalId: Long?,
+    val rfidCode: String,
+    val tag1: String?,
+    val tag2: String?,
+    val tag3: String?,
+    val animalHerdName: String?
+)
+
 @Dao
 interface ExportDao {
 
@@ -115,4 +128,19 @@ interface ExportDao {
         """
     )
     suspend fun getWeighingRows(sessionId: Long): List<WeighingExportRow>
+
+    @Query(
+        """
+        SELECT r.id AS recordId, r.status AS status, r.surplusReason AS surplusReason,
+               r.recordedAt AS recordedAt, r.animalId AS animalId, r.rfidCode AS rfidCode,
+               a.tag1 AS tag1, a.tag2 AS tag2, a.tag3 AS tag3, h.name AS animalHerdName
+        FROM census_records r
+        LEFT JOIN animals a ON a.id = r.animalId
+        LEFT JOIN herds h ON h.id = a.herdId
+        WHERE r.operationId = :operationId
+        ORDER BY CASE r.status WHEN 'PRESENT' THEN 0 WHEN 'SURPLUS' THEN 1 ELSE 2 END ASC,
+                 r.recordedAt ASC, r.id ASC
+        """
+    )
+    suspend fun getCensusRows(operationId: Long): List<CensusExportRow>
 }

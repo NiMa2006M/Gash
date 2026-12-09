@@ -2,6 +2,7 @@ package com.example.gash.domain.repository
 
 import com.example.gash.domain.model.CensusMode
 import com.example.gash.domain.model.CensusOperation
+import com.example.gash.domain.model.CensusOperationSummary
 import com.example.gash.domain.model.CensusRecord
 import com.example.gash.domain.model.CensusRecordStatus
 import com.example.gash.domain.model.Herd
@@ -21,6 +22,7 @@ interface CensusRepository {
     fun observeRecords(operationId: Long): Flow<List<CensusRecord>>
     suspend fun getRecords(operationId: Long): List<CensusRecord>
     suspend fun countScans(operationId: Long): Int
+    fun observeFinishedOperationSummaries(): Flow<List<CensusOperationSummary>>
 
     suspend fun addRecord(
         operationId: Long,

@@ -31,6 +31,7 @@ fun FileTransferRoute(viewModel: FileTransferViewModel = hiltViewModel()) {
         onOptionSelected = viewModel::onOptionSelected,
         onOperationSelected = viewModel::onOperationSelected,
         onSessionSelected = viewModel::onSessionSelected,
+        onCensusSelected = viewModel::onCensusSelected,
         onExportClick = viewModel::onExportClick
     )
 }

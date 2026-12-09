@@ -16,6 +16,16 @@ data class CensusRecordRow(
     val tag3: String?
 )
 
+data class CensusOperationSummaryRow(
+    val id: Long,
+    val herdName: String,
+    val startedAt: Long,
+    val finishedAt: Long?,
+    val presentCount: Int,
+    val absentCount: Int,
+    val surplusCount: Int
+)
+
 @Dao
 interface CensusDao {
 
@@ -59,4 +69,18 @@ interface CensusDao {
         """
     )
     fun observeRecords(operationId: Long): Flow<List<CensusRecordRow>>
+
+    @Query(
+        """
+        SELECT op.id AS id, op.herdNameSnapshot AS herdName, op.startedAt AS startedAt,
+               op.finishedAt AS finishedAt,
+               (SELECT COUNT(*) FROM census_records r WHERE r.operationId = op.id AND r.status = 'PRESENT') AS presentCount,
+               (SELECT COUNT(*) FROM census_records r WHERE r.operationId = op.id AND r.status = 'ABSENT') AS absentCount,
+               (SELECT COUNT(*) FROM census_records r WHERE r.operationId = op.id AND r.status = 'SURPLUS') AS surplusCount
+        FROM census_operations op
+        WHERE op.finishedAt IS NOT NULL
+        ORDER BY op.id DESC
+        """
+    )
+    fun observeFinishedOperationSummaries(): Flow<List<CensusOperationSummaryRow>>
 }

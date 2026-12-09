@@ -6,6 +6,7 @@ import com.example.gash.core.database.entity.CensusRecordEntity
 import com.example.gash.data.mapper.toDomain
 import com.example.gash.domain.model.CensusMode
 import com.example.gash.domain.model.CensusOperation
+import com.example.gash.domain.model.CensusOperationSummary
 import com.example.gash.domain.model.CensusRecord
 import com.example.gash.domain.model.CensusRecordStatus
 import com.example.gash.domain.model.Herd
@@ -52,6 +53,9 @@ class CensusRepositoryImpl @Inject constructor(
         dao.getRecords(operationId).map { it.toDomain() }
 
     override suspend fun countScans(operationId: Long): Int = dao.countScans(operationId)
+
+    override fun observeFinishedOperationSummaries(): Flow<List<CensusOperationSummary>> =
+        dao.observeFinishedOperationSummaries().map { rows -> rows.map { it.toDomain() } }
 
     override suspend fun addRecord(
         operationId: Long,

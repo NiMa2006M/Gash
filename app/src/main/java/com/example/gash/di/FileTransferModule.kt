@@ -5,6 +5,7 @@ import com.example.gash.core.export.XlsxSpreadsheetWriter
 import com.example.gash.core.network.ConnectivityNetworkMonitor
 import com.example.gash.core.network.NetworkMonitor
 import com.example.gash.data.export.AnimalsWeightsExportBuilder
+import com.example.gash.data.export.CensusExportBuilder
 import com.example.gash.data.export.ExportBuilder
 import com.example.gash.data.export.ExportRepositoryImpl
 import com.example.gash.data.export.VaccinationExportBuilder
@@ -38,4 +39,7 @@ abstract class FileTransferModule {
 
     @Binds @IntoSet
     abstract fun bindWeighingExportBuilder(impl: WeighingExportBuilder): ExportBuilder
+
+    @Binds @IntoSet
+    abstract fun bindCensusExportBuilder(impl: CensusExportBuilder): ExportBuilder
 }

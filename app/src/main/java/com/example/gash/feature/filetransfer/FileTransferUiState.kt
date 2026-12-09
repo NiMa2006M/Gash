@@ -1,5 +1,6 @@
 package com.example.gash.feature.filetransfer
 
+import com.example.gash.domain.model.CensusOperationSummary
 import com.example.gash.domain.model.ExportFile
 import com.example.gash.domain.model.ExportRequest
 import com.example.gash.domain.model.VaccinationOperationSummary
@@ -19,6 +20,8 @@ data class FileTransferUiState(
     val selectedOperationId: Long? = null,
     val weighingSessions: List<WeighingSessionSummary> = emptyList(),
     val selectedSessionId: Long? = null,
+    val censusOperations: List<CensusOperationSummary> = emptyList(),
+    val selectedCensusId: Long? = null,
     val isExporting: Boolean = false,
     val error: UiText? = null
 ) {
@@ -29,6 +32,8 @@ data class FileTransferUiState(
                 selectedOperationId?.let { ExportRequest.VaccinationOperation(it) }
             ExportOption.WEIGHING_SESSION ->
                 selectedSessionId?.let { ExportRequest.WeighingSession(it) }
+            ExportOption.CENSUS ->
+                selectedCensusId?.let { ExportRequest.CensusOperation(it) }
             null -> null
         }
 
