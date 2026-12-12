@@ -23,6 +23,12 @@ class LiveRfidClient @Inject constructor(
     )
     val scans: Flow<TagScan> = _scans.asSharedFlow()
 
+    private val _rawChunks = MutableSharedFlow<String>(
+        extraBufferCapacity = 256,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
+    val rawChunks: Flow<String> = _rawChunks.asSharedFlow()
+
     private val _battery = MutableStateFlow<Int?>(null)
     val batteryPercent: StateFlow<Int?> = _battery.asStateFlow()
 
@@ -31,6 +37,7 @@ class LiveRfidClient @Inject constructor(
         logger = logger,
         silenceTimeoutMs = 0
     ) { chunk ->
+        _rawChunks.tryEmit(chunk)
         parser.feed(chunk).forEach { scan ->
             scan.batteryPercent?.let { _battery.value = it }
             _scans.tryEmit(scan)

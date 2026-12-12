@@ -257,7 +257,31 @@
     <string name="vaccine_type_name_hint">نام واکسن (مثلاً بروسلوز)</string>
     <string name="vaccine_type_archive_title">حذف واکسن</string>
     <string name="vaccine_type_archive_message">«%1$s» از لیست انتخاب حذف می‌شه. عملیات‌های قبلی که با این واکسن انجام شدن دست‌نخورده می‌مونن.</string>
-
+    <string name="reader_debug_title">تست ریدر</string>
+    <string name="reader_debug_section_hint">بررسی داده‌های خامی که باسکول و ریدر RFID از طریق شبکه می‌فرستند</string>
+    <string name="reader_debug_expand">باز کردن</string>
+    <string name="reader_debug_collapse">بستن</string>
+    <string name="reader_debug_intro_hint">به هر ریدر وصل شو تا ببینی چه بایت‌هایی می‌فرسته. برای اطمینان از اتصال درست باسکول و ریدر قبل از وزن‌کشی یا سرشماری مفید است.</string>
+    <string name="reader_debug_tab_scale">باسکول</string>
+    <string name="reader_debug_tab_rfid">ریدر RFID</string>
+    <string name="reader_debug_state_connected">متصل</string>
+    <string name="reader_debug_state_connecting">در حال اتصال…</string>
+    <string name="reader_debug_state_disconnected">قطع‌شده</string>
+    <string name="reader_debug_state_error">خطا</string>
+    <string name="reader_debug_address_label">آدرس: %1$s</string>
+    <string name="reader_debug_chunks_count">بسته‌های دریافتی: %1$d</string>
+    <string name="reader_debug_connect">اتصال</string>
+    <string name="reader_debug_disconnect">قطع اتصال</string>
+    <string name="reader_debug_clear">پاک کردن</string>
+    <string name="reader_debug_no_data_scale">هنوز به باسکول وصل نیستیم. روی «اتصال» بزن تا داده‌ی خام دریافت بشه.</string>
+    <string name="reader_debug_no_data_rfid">هنوز به ریدر RFID وصل نیستیم. روی «اتصال» بزن تا داده‌ی خام دریافت بشه.</string>
+    <string name="reader_debug_rfid_disabled_hint">ریدر RFID داخل تنظیمات باسکول غیرفعال است. اونجا فعالش کن تا اینجا بتونی تستش کنی.</string>
+    <string name="reader_debug_share">اشتراک</string>
+    <string name="reader_debug_share_scale">اشتراک لاگ باسکول</string>
+    <string name="reader_debug_share_rfid">اشتراک لاگ ریدر</string>
+    <string name="reader_debug_size_label">حجم فایل: %1$s</string>
+    <string name="reader_debug_empty_share">هنوز لاگی ذخیره نشده. اول به ریدر وصل شو.</string>
+    
     <!-- VACCINATION -->
     <string name="vaccination_title">عملیات واکسن</string>
     <string name="vaccination_header_new_operation">عملیات جدید</string>

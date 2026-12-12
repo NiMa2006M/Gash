@@ -20,11 +20,18 @@ class WeightBridgeClient @Inject constructor(
     )
     val weights: Flow<Float> = _weights.asSharedFlow()
 
+    private val _rawChunks = MutableSharedFlow<String>(
+        extraBufferCapacity = 256,
+        onBufferOverflow = BufferOverflow.DROP_OLDEST
+    )
+    val rawChunks: Flow<String> = _rawChunks.asSharedFlow()
+
     private val client = TcpStreamClient(
         name = "scale",
         logger = logger,
         silenceTimeoutMs = SILENCE_TIMEOUT_MS
     ) { chunk ->
+        _rawChunks.tryEmit(chunk)
         parser.feed(chunk).forEach { _weights.tryEmit(it) }
     }
 

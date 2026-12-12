@@ -254,6 +254,30 @@
     <string name="vaccine_type_name_hint">Vaccine name (e.g. Brucellosis)</string>
     <string name="vaccine_type_archive_title">Remove Vaccine</string>
     <string name="vaccine_type_archive_message">“%1$s” will be removed from the selection list. Past operations that used it stay intact.</string>
+    <string name="reader_debug_title">Reader test</string>
+    <string name="reader_debug_section_hint">Check what the scale and RFID reader are sending over the network</string>
+    <string name="reader_debug_expand">Open</string>
+    <string name="reader_debug_collapse">Close</string>
+    <string name="reader_debug_intro_hint">Connect to each reader to see the raw bytes it sends. Useful for verifying that the scale and RFID reader are wired up correctly before weighing or counting.</string>
+    <string name="reader_debug_tab_scale">Scale</string>
+    <string name="reader_debug_tab_rfid">RFID</string>
+    <string name="reader_debug_state_connected">Connected</string>
+    <string name="reader_debug_state_connecting">Connecting…</string>
+    <string name="reader_debug_state_disconnected">Disconnected</string>
+    <string name="reader_debug_state_error">Error</string>
+    <string name="reader_debug_address_label">Address: %1$s</string>
+    <string name="reader_debug_chunks_count">Packets received: %1$d</string>
+    <string name="reader_debug_connect">Connect</string>
+    <string name="reader_debug_disconnect">Disconnect</string>
+    <string name="reader_debug_clear">Clear</string>
+    <string name="reader_debug_no_data_scale">Not connected to the scale yet. Tap «Connect» to start receiving raw data.</string>
+    <string name="reader_debug_no_data_rfid">Not connected to the RFID reader yet. Tap «Connect» to start receiving raw data.</string>
+    <string name="reader_debug_rfid_disabled_hint">RFID reader is disabled in the scale settings. Enable it there to test it here.</string>
+    <string name="reader_debug_share">Share</string>
+    <string name="reader_debug_share_scale">Share scale log</string>
+    <string name="reader_debug_share_rfid">Share RFID log</string>
+    <string name="reader_debug_size_label">File size: %1$s</string>
+    <string name="reader_debug_empty_share">No log saved yet. Connect to the reader first.</string>
 
     <!-- VACCINATION -->
     <string name="vaccination_title">Vaccination</string>
