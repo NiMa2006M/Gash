@@ -168,6 +168,8 @@ fun AnimalDetailScreen(
 
                 AnimalVaccinationCard(vaccinations = uiState.vaccinations)
 
+                AnimalTreatmentCard(treatments = uiState.treatments)
+
             }
             Spacer(Modifier.height(12.dp))
         }

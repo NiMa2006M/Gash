@@ -46,11 +46,11 @@ fun OperationHeader(
     title: String,
     subtitle: String,
     @DrawableRes iconRes: Int,
-    tabs: List<String>,
-    selectedTabIndex: Int,
-    onTabSelected: (Int) -> Unit,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    tabs: List<String> = emptyList(),
+    selectedTabIndex: Int = 0,
+    onTabSelected: (Int) -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -105,14 +105,16 @@ fun OperationHeader(
             }
         }
 
-        Spacer(Modifier.height(12.dp))
+        if (tabs.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
 
-        OperationTabs(
-            tabs = tabs,
-            selectedIndex = selectedTabIndex,
-            onTabSelected = onTabSelected,
-            modifier = Modifier.padding(horizontal = 20.dp)
-        )
+            OperationTabs(
+                tabs = tabs,
+                selectedIndex = selectedTabIndex,
+                onTabSelected = onTabSelected,
+                modifier = Modifier.padding(horizontal = 20.dp)
+            )
+        }
     }
 }
 

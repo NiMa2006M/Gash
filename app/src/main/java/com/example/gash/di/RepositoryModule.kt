@@ -19,6 +19,8 @@ import com.example.gash.data.repository.ProfileImageRepositoryImpl
 import com.example.gash.data.repository.RfidTagRepositoryImpl
 import com.example.gash.data.repository.TagSettingsRepositoryImpl
 import com.example.gash.data.repository.VaccinationRepositoryImpl
+import com.example.gash.data.repository.TreatmentCatalogRepositoryImpl
+import com.example.gash.data.repository.TreatmentRepositoryImpl
 import com.example.gash.data.repository.VaccineTypeRepositoryImpl
 import com.example.gash.data.repository.WeighingRepositoryImpl
 import com.example.gash.data.repository.WeighingSettingsRepositoryImpl
@@ -35,6 +37,8 @@ import com.example.gash.domain.repository.WeighingImportFileReader
 import com.example.gash.domain.repository.WeighingRepository
 import com.example.gash.domain.repository.WeighingSettingsRepository
 import com.example.gash.domain.repository.VaccinationRepository
+import com.example.gash.domain.repository.TreatmentCatalogRepository
+import com.example.gash.domain.repository.TreatmentRepository
 import com.example.gash.domain.repository.VaccineTypeRepository
 import com.example.gash.domain.repository.WeightRecordRepository
 import com.example.gash.domain.transaction.TransactionRunner
@@ -124,4 +128,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindSmsSender(impl: AndroidSmsSender): SmsSender
+
+    @Binds
+    abstract fun bindTreatmentCatalogRepository(impl: TreatmentCatalogRepositoryImpl): TreatmentCatalogRepository
+
+    @Binds
+    abstract fun bindTreatmentRepository(impl: TreatmentRepositoryImpl): TreatmentRepository
 }

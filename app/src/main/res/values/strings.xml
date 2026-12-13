@@ -608,4 +608,89 @@
     <string name="weighing_import_close">Close</string>
     <string name="weighing_import_advanced_hint">For experienced users: registers weights from an Excel file as a past weighing session.</string>
 
+    <!-- Treatment module -->
+    <string name="treatment_title">Treatment</string>
+    <string name="treatment_hub_subtitle">Record and review treatments</string>
+    <string name="treatment_hub_individual">Individual treatment</string>
+    <string name="treatment_hub_individual_desc">Treat one animal, found by its plate number</string>
+    <string name="treatment_hub_group">Group treatment</string>
+    <string name="treatment_hub_group_desc">Treat every animal of a group at once</string>
+    <string name="treatment_hub_history">History</string>
+    <string name="treatment_hub_history_desc">All recorded treatments</string>
+    <string name="treatment_kind_individual">Individual</string>
+    <string name="treatment_kind_group">Group</string>
+
+    <string name="treatment_form_title_individual">Individual treatment</string>
+    <string name="treatment_form_title_group">Group treatment</string>
+    <string name="treatment_form_subtitle">Fill in the steps in order</string>
+    <string name="treatment_step_plaque">Plate number</string>
+    <string name="treatment_plaque_hint">RFID or ear-tag number</string>
+    <string name="treatment_plaque_find">Find animal</string>
+    <string name="treatment_step_group">Group name</string>
+    <string name="treatment_group_placeholder">Select a group</string>
+    <string name="treatment_group_none">No group</string>
+    <string name="treatment_group_animals">%1$s animals</string>
+    <string name="treatment_picker_group_title">Select group</string>
+    <string name="treatment_step_disease">Disease type</string>
+    <string name="treatment_disease_placeholder">Select a disease</string>
+    <string name="treatment_picker_disease_title">Select disease</string>
+    <string name="treatment_disease_new_hint">New disease name</string>
+    <string name="treatment_step_treatment">Treatment</string>
+    <string name="treatment_protocols_title">Saved protocols</string>
+    <string name="treatment_protocol_new">New treatment</string>
+    <string name="treatment_field_name">Treatment / drug name</string>
+    <string name="treatment_field_dosage">Dose (e.g. 5 ml)</string>
+    <string name="treatment_field_duration">Duration (days)</string>
+    <string name="treatment_field_notes">Notes</string>
+    <string name="treatment_save_as_protocol">Save as a protocol for this disease</string>
+    <string name="treatment_remove_protocol">Remove this protocol</string>
+    <string name="treatment_remove_protocol_title">Remove protocol</string>
+    <string name="treatment_remove_protocol_message">“%1$s” will no longer be offered for this disease. Past treatments keep their record.</string>
+    <string name="treatment_btn_save">Save treatment</string>
+    <string name="treatment_saved_title">Treatment recorded</string>
+    <string name="treatment_saved_message">Recorded for %1$s animals.</string>
+    <string name="treatment_saved_another">Record another</string>
+    <string name="treatment_saved_done">Done</string>
+    <string name="treatment_duration_days">%1$s days</string>
+
+    <string name="treatment_history_title">Treatment history</string>
+    <string name="treatment_history_subtitle">%1$s records</string>
+    <string name="treatment_history_empty">No treatment has been recorded yet</string>
+    <string name="treatment_history_animals">%1$s animals</string>
+    <string name="treatment_history_delete_title">Delete treatment record</string>
+    <string name="treatment_history_delete_message">This record will also disappear from the profile of every animal it was recorded for.</string>
+
+    <string name="animal_detail_treatments_title">Treatments</string>
+    <string name="animal_detail_treatments_empty">No treatment has been recorded for this animal yet</string>
+
+    <string name="error_plaque_not_found">No active animal has this RFID or tag number</string>
+    <string name="error_plaque_ambiguous">More than one animal has this number. Use the RFID code instead</string>
+    <string name="error_empty_disease_name">Enter the disease name</string>
+    <string name="error_duplicate_disease_name">This disease already exists</string>
+    <string name="error_disease_not_found">This disease no longer exists</string>
+    <string name="error_empty_treatment_name">Enter the treatment name</string>
+    <string name="error_treatment_target_missing">Select an animal or a group first</string>
+    <string name="error_herd_has_no_animals">This group has no active animals</string>
+
+    <!-- Default diseases (editable by the user later) -->
+    <string name="treatment_seed_disease_pneumonia">Pneumonia</string>
+    <string name="treatment_seed_disease_mastitis">Mastitis</string>
+    <string name="treatment_seed_disease_foot_rot">Foot rot</string>
+    <string name="treatment_seed_disease_diarrhea">Diarrhea</string>
+    <string name="treatment_seed_disease_bloat">Bloat</string>
+    <string name="treatment_seed_disease_internal_parasites">Internal parasites</string>
+    <string name="treatment_seed_disease_external_parasites">External parasites / mange</string>
+    <string name="treatment_seed_disease_pink_eye">Pink eye</string>
+    <string name="treatment_seed_disease_enterotoxemia">Enterotoxemia</string>
+    <string name="treatment_seed_drug_oxytetracycline">Oxytetracycline</string>
+    <string name="treatment_seed_drug_pen_strep">Penicillin–streptomycin</string>
+    <string name="treatment_seed_drug_intramammary">Intramammary antibiotic</string>
+    <string name="treatment_seed_drug_zinc_footbath">Zinc sulfate foot bath</string>
+    <string name="treatment_seed_drug_ors">Oral rehydration solution</string>
+    <string name="treatment_seed_drug_simethicone">Anti-bloat (simethicone)</string>
+    <string name="treatment_seed_drug_albendazole">Albendazole</string>
+    <string name="treatment_seed_drug_ivermectin">Ivermectin</string>
+    <string name="treatment_seed_drug_eye_ointment">Oxytetracycline eye ointment</string>
+    <string name="treatment_seed_drug_antitoxin">Enterotoxemia antitoxin</string>
+
 </resources>

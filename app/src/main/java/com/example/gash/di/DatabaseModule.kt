@@ -12,6 +12,8 @@ import com.example.gash.core.database.dao.CensusDao
 import com.example.gash.core.database.dao.ExportDao
 import com.example.gash.core.database.dao.HerdDao
 import com.example.gash.core.database.dao.RfidTagDao
+import com.example.gash.core.database.dao.TreatmentCatalogDao
+import com.example.gash.core.database.dao.TreatmentDao
 import com.example.gash.core.database.dao.VaccinationDao
 import com.example.gash.core.database.dao.VaccineTypeDao
 import com.example.gash.core.database.dao.WeighingDao
@@ -65,4 +67,10 @@ object DatabaseModule {
 
     @Provides
     fun provideWeighingDao(db: AppDatabase): WeighingDao = db.weighingDao()
+
+    @Provides
+    fun provideTreatmentCatalogDao(db: AppDatabase): TreatmentCatalogDao = db.treatmentCatalogDao()
+
+    @Provides
+    fun provideTreatmentDao(db: AppDatabase): TreatmentDao = db.treatmentDao()
 }

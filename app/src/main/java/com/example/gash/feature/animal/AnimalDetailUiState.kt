@@ -1,6 +1,7 @@
 package com.example.gash.feature.animal
 
 import com.example.gash.domain.model.Animal
+import com.example.gash.domain.model.AnimalTreatment
 import com.example.gash.domain.model.AnimalVaccination
 import com.example.gash.domain.model.Herd
 import com.example.gash.domain.model.RfidTagAssignment
@@ -16,6 +17,7 @@ data class AnimalDetailUiState(
     val herd: Herd? = null,
     val weightHistory: List<WeightRecord> = emptyList(),
     val vaccinations: List<AnimalVaccination> = emptyList(),
+    val treatments: List<AnimalTreatment> = emptyList(),
     val rfidHistory: List<RfidTagAssignment> = emptyList(),
     val isMoveHerdSheetOpen: Boolean = false,
     val availableHerds: List<Herd> = emptyList(),

@@ -41,5 +41,14 @@ sealed interface GashRoute {
 
     @Serializable
     data object Census : GashRoute
+
+    @Serializable
+    data object Treatment : GashRoute
+
+    @Serializable
+    data class TreatmentForm(val isGroup: Boolean) : GashRoute
+
+    @Serializable
+    data object TreatmentHistory : GashRoute
 }
 

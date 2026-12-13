@@ -43,5 +43,13 @@ sealed class DomainError(cause: Throwable? = null) : Exception(cause) {
     data object TooManyActivationAttempts : DomainError()
     data object NoActivationRequest : DomainError()
     class SmsSendFailed(cause: Throwable? = null) : DomainError(cause)
+    data object PlaqueNotFound : DomainError()
+    data object AmbiguousPlaque : DomainError()
+    data object EmptyDiseaseName : DomainError()
+    data object DuplicateDiseaseName : DomainError()
+    data object DiseaseNotFound : DomainError()
+    data object EmptyTreatmentName : DomainError()
+    data object TreatmentTargetMissing : DomainError()
+    data object HerdHasNoAnimals : DomainError()
     class Unknown(cause: Throwable? = null) : DomainError(cause)
 }

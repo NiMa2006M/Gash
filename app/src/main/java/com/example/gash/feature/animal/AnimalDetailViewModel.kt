@@ -18,6 +18,7 @@ import com.example.gash.domain.usecase.animal.UpdateAnimalTagsUseCase
 import com.example.gash.domain.usecase.herd.GetHerdsUseCase
 import com.example.gash.domain.usecase.herd.ObserveHerdUseCase
 import com.example.gash.domain.usecase.settings.ObserveTagSettingsUseCase
+import com.example.gash.domain.usecase.treatment.ObserveAnimalTreatmentsUseCase
 import com.example.gash.domain.usecase.vaccination.ObserveAnimalVaccinationsUseCase
 import com.example.gash.domain.usecase.weight.DeleteWeightRecordUseCase
 import com.example.gash.domain.usecase.weight.GetWeightHistoryUseCase
@@ -51,7 +52,8 @@ class AnimalDetailViewModel @Inject constructor(
     private val assignRfidTagUseCase: AssignRfidTagUseCase,
     private val removeRfidTagUseCase: RemoveRfidTagUseCase,
     private val observeRfidHistoryUseCase: ObserveRfidHistoryUseCase,
-    private val observeAnimalVaccinationsUseCase: ObserveAnimalVaccinationsUseCase
+    private val observeAnimalVaccinationsUseCase: ObserveAnimalVaccinationsUseCase,
+    private val observeAnimalTreatmentsUseCase: ObserveAnimalTreatmentsUseCase
 ) : ViewModel() {
 
     private val animalId: Long = savedStateHandle.toRoute<GashRoute.AnimalDetail>().animalId
@@ -79,6 +81,11 @@ class AnimalDetailViewModel @Inject constructor(
         viewModelScope.launch {
             observeAnimalVaccinationsUseCase(animalId).collect { list ->
                 _uiState.update { it.copy(vaccinations = list) }
+            }
+        }
+        viewModelScope.launch {
+            observeAnimalTreatmentsUseCase(animalId).collect { list ->
+                _uiState.update { it.copy(treatments = list) }
             }
         }
         viewModelScope.launch {
