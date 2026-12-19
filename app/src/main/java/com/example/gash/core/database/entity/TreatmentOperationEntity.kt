@@ -5,7 +5,6 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-
 @Entity(
     tableName = "treatment_operations",
     foreignKeys = [
@@ -16,9 +15,9 @@ import androidx.room.PrimaryKey
             onDelete = ForeignKey.RESTRICT
         ),
         ForeignKey(
-            entity = TreatmentProtocolEntity::class,
+            entity = TreatmentEntity::class,
             parentColumns = ["id"],
-            childColumns = ["protocolId"],
+            childColumns = ["treatmentId"],
             onDelete = ForeignKey.SET_NULL
         ),
         ForeignKey(
@@ -30,7 +29,7 @@ import androidx.room.PrimaryKey
     ],
     indices = [
         Index("diseaseTypeId"),
-        Index("protocolId"),
+        Index("treatmentId"),
         Index("herdId"),
         Index("treatedAt")
     ]
@@ -41,7 +40,7 @@ data class TreatmentOperationEntity(
     val kind: String,
     val diseaseTypeId: Long,
     val diseaseName: String,
-    val protocolId: Long?,
+    val treatmentId: Long?,
     val treatmentName: String,
     val dosageText: String?,
     val durationDays: Int?,

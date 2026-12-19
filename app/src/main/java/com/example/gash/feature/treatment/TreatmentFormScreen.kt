@@ -4,7 +4,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,21 +27,21 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -58,6 +57,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.gash.R
+import kotlinx.coroutines.delay
 import com.example.gash.core.operation.OperationHeader
 import com.example.gash.feature.weight.formatWeightCount
 import com.example.gash.feature.weight.rememberWeighingLocale
@@ -76,6 +76,23 @@ fun TreatmentFormScreen(
 ) {
     val locale = rememberWeighingLocale()
     val animal = uiState.animal
+    val scrollState = rememberScrollState()
+    val plaqueFocus = remember(uiState.formVersion) { FocusRequester() }
+
+    LaunchedEffect(uiState.formVersion) {
+        if (!uiState.isGroup) runCatching { plaqueFocus.requestFocus() }
+    }
+
+    val visibleSteps = when {
+        !uiState.isTargetReady -> if (uiState.isGroup) 1 else 2
+        !uiState.isDiseaseReady -> 3
+        else -> 4
+    }
+    val scrollKey = visibleSteps * 10 + if (uiState.treatment != null) 1 else 0
+    LaunchedEffect(scrollKey) {
+        delay(80)
+        scrollState.animateScrollTo(scrollState.maxValue)
+    }
 
     Column(
         modifier = Modifier
@@ -89,14 +106,14 @@ fun TreatmentFormScreen(
                 else R.string.treatment_form_title_individual
             ),
             subtitle = stringResource(R.string.treatment_form_subtitle),
-            iconRes = R.drawable.gash_home_icon_disease,
+            iconRes = R.drawable.gash_home_icon_treatment,
             onBack = actions.onBack
         )
 
         Column(
             modifier = Modifier
                 .weight(1f)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scrollState)
                 .padding(horizontal = 20.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -109,7 +126,7 @@ fun TreatmentFormScreen(
                     title = stringResource(R.string.treatment_step_plaque),
                     done = animal != null
                 ) {
-                    PlaqueField(uiState, actions)
+                    PlaqueField(uiState, actions, plaqueFocus)
                     if (animal != null) {
                         Spacer(Modifier.height(10.dp))
                         FoundAnimalCard(
@@ -125,7 +142,7 @@ fun TreatmentFormScreen(
                 StepCard(
                     number = step++,
                     title = stringResource(R.string.treatment_step_group),
-                    done = uiState.isGroup && uiState.herdId != null || !uiState.isGroup && animal != null
+                    done = uiState.isTargetReady
                 ) {
                     SelectorField(
                         value = uiState.herdName
@@ -168,9 +185,16 @@ fun TreatmentFormScreen(
                 StepCard(
                     number = step++,
                     title = stringResource(R.string.treatment_step_treatment),
-                    done = uiState.treatmentName.isNotBlank()
+                    done = uiState.treatment != null
                 ) {
-                    TreatmentFields(uiState, actions)
+                    SelectorField(
+                        value = uiState.treatment?.name,
+                        placeholder = stringResource(R.string.treatment_placeholder),
+                        onClick = { actions.onOpenPicker(TreatmentPicker.TREATMENT) }
+                    )
+                    if (uiState.treatment != null) {
+                        TreatmentDetailsFields(uiState, actions)
+                    }
                 }
             }
         }
@@ -250,7 +274,11 @@ private fun StepCard(
 }
 
 @Composable
-private fun PlaqueField(uiState: TreatmentFormUiState, actions: TreatmentFormActions) {
+private fun PlaqueField(
+    uiState: TreatmentFormUiState,
+    actions: TreatmentFormActions,
+    focusRequester: FocusRequester
+) {
     OutlinedTextField(
         value = uiState.plaqueText,
         onValueChange = actions.onPlaqueChange,
@@ -271,7 +299,7 @@ private fun PlaqueField(uiState: TreatmentFormUiState, actions: TreatmentFormAct
         keyboardActions = KeyboardActions(onSearch = { actions.onFindAnimal() }),
         modifier = Modifier
             .fillMaxWidth()
-            // A keyboard-wedge RFID reader "types" the code and presses Enter.
+            .focusRequester(focusRequester)
             .onPreviewKeyEvent { event ->
                 if (event.key == Key.Enter || event.key == Key.NumPadEnter) {
                     if (event.type == KeyEventType.KeyDown) actions.onFindAnimal()
@@ -335,46 +363,9 @@ private fun SelectorField(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TreatmentFields(uiState: TreatmentFormUiState, actions: TreatmentFormActions) {
-    Column {
-        // Saved protocols for this disease; "New" starts from an empty form.
-        if (uiState.protocols.isNotEmpty()) {
-            Text(
-                text = stringResource(R.string.treatment_protocols_title),
-                fontSize = 12.sp,
-                color = GashTextSecondary
-            )
-            Spacer(Modifier.height(6.dp))
-            Row(
-                modifier = Modifier.horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                FilterChip(
-                    selected = uiState.selectedProtocolId == null,
-                    onClick = { actions.onProtocolSelected(null) },
-                    label = { Text(stringResource(R.string.treatment_protocol_new)) }
-                )
-                uiState.protocols.forEach { protocol ->
-                    FilterChip(
-                        selected = protocol.id == uiState.selectedProtocolId,
-                        onClick = { actions.onProtocolSelected(protocol) },
-                        label = { Text(protocol.name) }
-                    )
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-        }
-
-        OutlinedTextField(
-            value = uiState.treatmentName,
-            onValueChange = actions.onTreatmentNameChange,
-            label = { Text(stringResource(R.string.treatment_field_name)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
-        Spacer(Modifier.height(8.dp))
+private fun TreatmentDetailsFields(uiState: TreatmentFormUiState, actions: TreatmentFormActions) {
+    Column(modifier = Modifier.padding(top = 10.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(
                 value = uiState.dosageText,
@@ -403,26 +394,16 @@ private fun TreatmentFields(uiState: TreatmentFormUiState, actions: TreatmentFor
             modifier = Modifier.fillMaxWidth()
         )
 
-        if (uiState.selectedProtocolId == null && uiState.treatmentName.isNotBlank()) {
+        if (uiState.detailsChanged) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable(role = Role.Checkbox) { actions.onSaveAsProtocolChange(!uiState.saveAsProtocol) }
+                    .clickable(role = Role.Checkbox) { actions.onSaveAsDefaultsChange(!uiState.saveAsDefaults) }
                     .padding(top = 6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Checkbox(checked = uiState.saveAsProtocol, onCheckedChange = actions.onSaveAsProtocolChange)
-                Text(text = stringResource(R.string.treatment_save_as_protocol), fontSize = 13.sp)
-            }
-        }
-
-        if (uiState.selectedProtocolId != null) {
-            TextButton(onClick = actions.onArchiveProtocolClick) {
-                Text(
-                    text = stringResource(R.string.treatment_remove_protocol),
-                    color = GashDanger_RED,
-                    fontSize = 13.sp
-                )
+                Checkbox(checked = uiState.saveAsDefaults, onCheckedChange = actions.onSaveAsDefaultsChange)
+                Text(text = stringResource(R.string.treatment_remember_details), fontSize = 13.sp)
             }
         }
     }

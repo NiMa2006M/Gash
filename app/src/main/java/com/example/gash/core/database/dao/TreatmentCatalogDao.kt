@@ -5,7 +5,7 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 import com.example.gash.core.database.entity.DiseaseTypeEntity
-import com.example.gash.core.database.entity.TreatmentProtocolEntity
+import com.example.gash.core.database.entity.TreatmentEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -31,19 +31,33 @@ interface TreatmentCatalogDao {
 
     @Query(
         """
-        SELECT * FROM treatment_protocols
+        SELECT * FROM treatments
         WHERE diseaseTypeId = :diseaseTypeId AND isArchived = 0
         ORDER BY name COLLATE NOCASE ASC
         """
     )
-    fun observeProtocols(diseaseTypeId: Long): Flow<List<TreatmentProtocolEntity>>
+    fun observeTreatmentsForDisease(diseaseTypeId: Long): Flow<List<TreatmentEntity>>
 
-    @Query("SELECT * FROM treatment_protocols WHERE id = :id")
-    suspend fun getProtocolById(id: Long): TreatmentProtocolEntity?
+    @Query("SELECT * FROM treatments WHERE id = :id")
+    suspend fun getTreatmentById(id: Long): TreatmentEntity?
+
+    @Query(
+        """
+        SELECT * FROM treatments
+        WHERE diseaseTypeId = :diseaseTypeId AND normalizedName = :normalizedName LIMIT 1
+        """
+    )
+    suspend fun getTreatmentByNormalizedName(diseaseTypeId: Long, normalizedName: String): TreatmentEntity?
 
     @Insert
-    suspend fun insertProtocol(entity: TreatmentProtocolEntity): Long
+    suspend fun insertTreatment(entity: TreatmentEntity): Long
 
-    @Query("UPDATE treatment_protocols SET isArchived = 1 WHERE id = :id")
-    suspend fun archiveProtocol(id: Long)
+    @Update
+    suspend fun updateTreatment(entity: TreatmentEntity)
+
+    @Query("UPDATE treatments SET isArchived = 1 WHERE id = :id")
+    suspend fun archiveTreatment(id: Long)
+
+    @Query("UPDATE disease_types SET isArchived = 1 WHERE id = :id")
+    suspend fun archiveDisease(id: Long)
 }

@@ -99,6 +99,16 @@
     <string name="error_import_no_valid_rows">ردیف معتبری پیدا نشد. ستون A باید پلاک و ستون B وزن باشد.</string>
     <string name="error_import_file_unreadable">فایل خوانده نشد. یک فایل اکسل با پسوند xlsx انتخاب کن.</string>
     <string name="error_invalid_import_date">تاریخ معتبر وارد کن (تاریخ آینده مجاز نیست)</string>
+    <string name="error_plaque_not_found">دام فعالی با این شماره RFID یا پلاک پیدا نشد</string>
+    <string name="error_plaque_ambiguous">بیشتر از یک دام این شماره رو دارن. به‌جاش کد RFID رو وارد کن</string>
+    <string name="error_empty_disease_name">نام بیماری رو وارد کن</string>
+    <string name="error_duplicate_disease_name">این بیماری قبلاً ثبت شده</string>
+    <string name="error_disease_not_found">این بیماری دیگه وجود نداره</string>
+    <string name="error_empty_treatment_name">نام درمان رو وارد کن</string>
+    <string name="error_duplicate_treatment_name">این درمان قبلاً برای این بیماری ثبت شده</string>
+    <string name="error_treatment_not_found">این درمان دیگه وجود نداره</string>
+    <string name="error_treatment_target_missing">اول دام یا گروه رو انتخاب کن</string>
+    <string name="error_herd_has_no_animals">این گروه دام فعالی نداره</string>
 
     <!-- HOME -->
     <string name="operation_milking">شیردوشی</string>
@@ -109,8 +119,8 @@
     <string name="operation_drying">خشکی</string>
     <string name="operation_insemination">تلقیح</string>
     <string name="operation_weaning">قطع شیر</string>
-    <string name="operation_disease">بیماری</string>
     <string name="operation_census">سرشماری</string>
+    <string name="operation_treatment">درمان</string>
 
     <string name="home_shortcut_weight">وزن گیری</string>
     <string name="home_shortcut_operations_census">عملیات</string>
@@ -169,7 +179,6 @@
     <string name="herd_detail_register_and_next">ثبت و بعدی</string>
     <string name="herd_detail_register_finish">پایان</string>
 
-
     <!-- ANIMAL DETAIL -->
     <string name="animal_detail_status_active">فعال</string>
     <string name="animal_detail_status_expired">منقضی</string>
@@ -225,6 +234,8 @@
     <string name="animal_detail_vaccines_empty">هنوز واکسنی برای این دام ثبت نشده</string>
     <string name="animal_detail_vaccines_stat">واکسن</string>
     <string name="animal_detail_vaccine_operator">اپراتور: %1$s</string>
+    <string name="animal_detail_treatments_title">درمان‌ها</string>
+    <string name="animal_detail_treatments_empty">هنوز درمانی برای این دام ثبت نشده</string>
 
     <!-- ACCOUNT -->
     <string name="account_logout">خروج از حساب</string>
@@ -608,7 +619,7 @@
     <string name="weighing_import_close">بستن</string>
     <string name="weighing_import_advanced_hint">مخصوص کاربران حرفه‌ای: وزن‌ها را از فایل اکسل به‌صورت یک جلسه‌ی وزن‌کشی قبلی ثبت می‌کند.</string>
 
-    <!-- بخش درمان -->
+    <!-- Treatment -->
     <string name="treatment_title">درمان</string>
     <string name="treatment_hub_subtitle">ثبت و مرور درمان‌ها</string>
     <string name="treatment_hub_individual">درمان فردی</string>
@@ -619,7 +630,6 @@
     <string name="treatment_hub_history_desc">همه‌ی درمان‌های ثبت‌شده</string>
     <string name="treatment_kind_individual">فردی</string>
     <string name="treatment_kind_group">گروهی</string>
-
     <string name="treatment_form_title_individual">درمان فردی</string>
     <string name="treatment_form_title_group">درمان گروهی</string>
     <string name="treatment_form_subtitle">مرحله‌ها را به ترتیب پر کن</string>
@@ -631,48 +641,46 @@
     <string name="treatment_group_none">بدون گروه</string>
     <string name="treatment_group_animals">%1$s راس</string>
     <string name="treatment_picker_group_title">انتخاب گروه</string>
-    <string name="treatment_step_disease">نوع بیماری</string>
+    <string name="treatment_step_disease">بیماری</string>
     <string name="treatment_disease_placeholder">یک بیماری انتخاب کن</string>
     <string name="treatment_picker_disease_title">انتخاب بیماری</string>
-    <string name="treatment_disease_new_hint">نام بیماری جدید</string>
+    <string name="treatment_disease_search_hint">جست‌وجو یا افزودن بیماری</string>
+    <string name="treatment_disease_add">افزودن «%1$s»</string>
+    <string name="treatment_disease_empty">هنوز بیماری نیست. یک نام بنویس تا اضافه بشه</string>
+    <string name="treatment_remove_disease_title">حذف بیماری</string>
+    <string name="treatment_remove_disease_message">«%1$s» و درمان‌های ذخیره‌شده‌اش دیگه پیشنهاد نمی‌شن. درمان‌هایی که قبلاً ثبت شدن سر جاشون می‌مونن.</string>
     <string name="treatment_step_treatment">درمان</string>
-    <string name="treatment_protocols_title">پروتکل‌های ثبت‌شده</string>
-    <string name="treatment_protocol_new">درمان جدید</string>
-    <string name="treatment_field_name">نام درمان / دارو</string>
+    <string name="treatment_placeholder">یک درمان انتخاب کن</string>
+    <string name="treatment_picker_treatment_title">انتخاب درمان</string>
+    <string name="treatment_picker_search_hint">جست‌وجو یا افزودن درمان</string>
+    <string name="treatment_picker_add">افزودن «%1$s»</string>
+    <string name="treatment_picker_empty">هنوز درمانی برای این بیماری نیست. یک نام بنویس تا اضافه بشه</string>
     <string name="treatment_field_dosage">دوز (مثلاً ۵ میلی‌لیتر)</string>
     <string name="treatment_field_duration">مدت (روز)</string>
     <string name="treatment_field_notes">توضیحات</string>
-    <string name="treatment_save_as_protocol">به‌عنوان پروتکل این بیماری ذخیره بشه</string>
-    <string name="treatment_remove_protocol">حذف این پروتکل</string>
-    <string name="treatment_remove_protocol_title">حذف پروتکل</string>
-    <string name="treatment_remove_protocol_message">«%1$s» دیگه برای این بیماری پیشنهاد نمی‌شه. درمان‌های قبلی سر جاشون می‌مونن.</string>
+    <string name="treatment_remember_details">این مشخصات برای همین درمان یادت بمونه</string>
+    <string name="treatment_remove_title">حذف درمان</string>
+    <string name="treatment_remove_message">«%1$s» دیگه برای این بیماری پیشنهاد نمی‌شه. درمان‌هایی که قبلاً ثبت شدن سر جاشون می‌مونن.</string>
     <string name="treatment_btn_save">ثبت درمان</string>
     <string name="treatment_saved_title">درمان ثبت شد</string>
     <string name="treatment_saved_message">برای %1$s راس ثبت شد.</string>
     <string name="treatment_saved_another">ثبت درمان بعدی</string>
     <string name="treatment_saved_done">تمام</string>
     <string name="treatment_duration_days">%1$s روز</string>
-
     <string name="treatment_history_title">سابقه‌ی درمان</string>
     <string name="treatment_history_subtitle">%1$s مورد</string>
     <string name="treatment_history_empty">هنوز درمانی ثبت نشده</string>
+    <string name="treatment_history_no_match">درمانی با این جست‌وجو پیدا نشد</string>
+    <string name="treatment_history_search_hint">جست‌وجوی درمان، گروه یا پلاک</string>
     <string name="treatment_history_animals">%1$s راس</string>
     <string name="treatment_history_delete_title">حذف رکورد درمان</string>
     <string name="treatment_history_delete_message">این رکورد از پروفایل همه‌ی دام‌هایی که برایشان ثبت شده هم پاک می‌شه.</string>
-
-    <string name="animal_detail_treatments_title">درمان‌ها</string>
-    <string name="animal_detail_treatments_empty">هنوز درمانی برای این دام ثبت نشده</string>
-
-    <string name="error_plaque_not_found">دام فعالی با این شماره RFID یا پلاک پیدا نشد</string>
-    <string name="error_plaque_ambiguous">بیشتر از یک دام این شماره رو دارن. به‌جاش کد RFID رو وارد کن</string>
-    <string name="error_empty_disease_name">نام بیماری رو وارد کن</string>
-    <string name="error_duplicate_disease_name">این بیماری قبلاً ثبت شده</string>
-    <string name="error_disease_not_found">این بیماری دیگه وجود نداره</string>
-    <string name="error_empty_treatment_name">نام درمان رو وارد کن</string>
-    <string name="error_treatment_target_missing">اول دام یا گروه رو انتخاب کن</string>
-    <string name="error_herd_has_no_animals">این گروه دام فعالی نداره</string>
-
-    <!-- بیماری‌های پیش‌فرض (بعداً قابل ویرایشن) -->
+    <string name="treatment_filter_all">همه</string>
+    <string name="treatment_detail_group">گروه</string>
+    <string name="treatment_detail_dose">دوز</string>
+    <string name="treatment_detail_duration">مدت</string>
+    <string name="treatment_detail_notes">توضیحات</string>
+    <string name="treatment_detail_animals">دام‌ها (%1$s)</string>
     <string name="treatment_seed_disease_pneumonia">ذات‌الریه</string>
     <string name="treatment_seed_disease_mastitis">ورم پستان</string>
     <string name="treatment_seed_disease_foot_rot">پوسیدگی سم</string>
@@ -692,5 +700,4 @@
     <string name="treatment_seed_drug_ivermectin">ایورمکتین</string>
     <string name="treatment_seed_drug_eye_ointment">پماد چشمی اکسی‌تتراسایکلین</string>
     <string name="treatment_seed_drug_antitoxin">آنتی‌توکسین آنتروتوکسمی</string>
-
 </resources>

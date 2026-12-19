@@ -1,7 +1,6 @@
 package com.example.gash.domain.usecase.treatment
 
 import com.example.gash.domain.error.DomainError
-import com.example.gash.domain.model.TreatmentDetails
 import com.example.gash.domain.model.TreatmentKind
 import com.example.gash.domain.model.TreatmentRequest
 import com.example.gash.domain.model.TreatmentSaved
@@ -19,8 +18,11 @@ class RecordTreatmentUseCase @Inject constructor(
     private val transactionRunner: TransactionRunner
 ) {
     suspend operator fun invoke(request: TreatmentRequest): Result<TreatmentSaved> {
-        val details = request.details.normalized()
-        if (details.name.isEmpty()) return Result.failure(DomainError.EmptyTreatmentName)
+        val dosage = request.dosageText?.trim()?.ifEmpty { null }
+        val duration = request.durationDays?.takeIf { it > 0 }
+        val notes = request.notes?.trim()?.ifEmpty { null }
+        val treatmentName = request.treatmentName.trim()
+        if (treatmentName.isEmpty()) return Result.failure(DomainError.EmptyTreatmentName)
 
         return try {
             val saved = transactionRunner.run {
@@ -43,25 +45,23 @@ class RecordTreatmentUseCase @Inject constructor(
                     }
                 }
 
-                val protocolId = if (request.saveAsProtocol) {
-                    catalogRepository.addProtocol(disease.id, details)
-                } else {
-                    request.protocolId
-                }
-
                 val operationId = treatmentRepository.createOperation(
                     kind = request.kind,
                     diseaseTypeId = disease.id,
                     diseaseName = disease.name,
-                    protocolId = protocolId,
-                    treatmentName = details.name,
-                    dosageText = details.dosageText,
-                    durationDays = details.durationDays,
-                    notes = details.notes,
+                    treatmentId = request.treatmentId,
+                    treatmentName = treatmentName,
+                    dosageText = dosage,
+                    durationDays = duration,
+                    notes = notes,
                     herdId = request.herdId,
                     herdName = request.herdName
                 )
                 treatmentRepository.addRecords(operationId, animals)
+
+                if (request.saveAsDefaults && request.treatmentId != null) {
+                    catalogRepository.updateDefaults(request.treatmentId, dosage, duration, notes)
+                }
                 TreatmentSaved(operationId, animals.size)
             }
             Result.success(saved)
@@ -73,11 +73,4 @@ class RecordTreatmentUseCase @Inject constructor(
             Result.failure(DomainError.Unknown(e))
         }
     }
-
-    private fun TreatmentDetails.normalized() = TreatmentDetails(
-        name = name.trim(),
-        dosageText = dosageText?.trim()?.ifEmpty { null },
-        durationDays = durationDays?.takeIf { it > 0 },
-        notes = notes?.trim()?.ifEmpty { null }
-    )
 }

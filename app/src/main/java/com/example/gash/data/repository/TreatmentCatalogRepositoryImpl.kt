@@ -4,13 +4,13 @@ import androidx.room.withTransaction
 import com.example.gash.core.database.AppDatabase
 import com.example.gash.core.database.dao.TreatmentCatalogDao
 import com.example.gash.core.database.entity.DiseaseTypeEntity
-import com.example.gash.core.database.entity.TreatmentProtocolEntity
+import com.example.gash.core.database.entity.TreatmentEntity
 import com.example.gash.data.mapper.toDomain
 import com.example.gash.domain.model.DiseaseSeed
 import com.example.gash.domain.model.DiseaseType
-import com.example.gash.domain.model.TreatmentDetails
-import com.example.gash.domain.model.TreatmentProtocol
+import com.example.gash.domain.model.Treatment
 import com.example.gash.domain.repository.FoundDisease
+import com.example.gash.domain.repository.FoundTreatment
 import com.example.gash.domain.repository.TreatmentCatalogRepository
 import com.example.gash.ui.helper.normalizedForSearch
 import kotlinx.coroutines.flow.Flow
@@ -40,23 +40,32 @@ class TreatmentCatalogRepositoryImpl @Inject constructor(
             entity.copy(name = name, normalizedName = name.normalizedForSearch(), isArchived = false)
         )
     }
+    override suspend fun archiveDisease(id: Long) = dao.archiveDisease(id)
 
-    override fun observeProtocols(diseaseTypeId: Long): Flow<List<TreatmentProtocol>> =
-        dao.observeProtocols(diseaseTypeId).map { list -> list.map { it.toDomain() } }
+    override fun observeTreatments(diseaseTypeId: Long): Flow<List<Treatment>> =
+        dao.observeTreatmentsForDisease(diseaseTypeId).map { list -> list.map { it.toDomain() } }
 
-    override suspend fun addProtocol(diseaseTypeId: Long, details: TreatmentDetails): Long =
-        dao.insertProtocol(
-            TreatmentProtocolEntity(
-                diseaseTypeId = diseaseTypeId,
-                name = details.name,
-                dosageText = details.dosageText,
-                durationDays = details.durationDays,
-                notes = details.notes,
-                createdAt = System.currentTimeMillis()
-            )
-        )
+    override suspend fun getTreatment(id: Long): Treatment? = dao.getTreatmentById(id)?.toDomain()
 
-    override suspend fun archiveProtocol(id: Long) = dao.archiveProtocol(id)
+    override suspend fun findByName(diseaseTypeId: Long, name: String): FoundTreatment? =
+        dao.getTreatmentByNormalizedName(diseaseTypeId, name.normalizedForSearch())?.let {
+            FoundTreatment(it.toDomain(), it.isArchived)
+        }
+
+    override suspend fun add(diseaseTypeId: Long, name: String): Long =
+        dao.insertTreatment(newEntity(diseaseTypeId, name))
+
+    override suspend fun restore(id: Long, name: String) {
+        val entity = dao.getTreatmentById(id) ?: return
+        dao.updateTreatment(entity.copy(name = name, normalizedName = name.normalizedForSearch(), isArchived = false))
+    }
+
+    override suspend fun updateDefaults(id: Long, dosageText: String?, durationDays: Int?, notes: String?) {
+        val entity = dao.getTreatmentById(id) ?: return
+        dao.updateTreatment(entity.copy(dosageText = dosageText, durationDays = durationDays, notes = notes))
+    }
+
+    override suspend fun archive(id: Long) = dao.archiveTreatment(id)
 
     override suspend fun seedDefaultsIfEmpty(seeds: List<DiseaseSeed>): Boolean =
         database.withTransaction {
@@ -64,14 +73,15 @@ class TreatmentCatalogRepositoryImpl @Inject constructor(
             val now = System.currentTimeMillis()
             seeds.forEach { seed ->
                 val diseaseId = dao.insertDisease(newDisease(seed.name, now))
-                seed.protocols.forEach { p ->
-                    dao.insertProtocol(
-                        TreatmentProtocolEntity(
+                seed.treatments.forEach { t ->
+                    dao.insertTreatment(
+                        TreatmentEntity(
                             diseaseTypeId = diseaseId,
-                            name = p.name,
-                            dosageText = p.dosageText,
-                            durationDays = p.durationDays,
-                            notes = p.notes,
+                            name = t.name,
+                            normalizedName = t.name.normalizedForSearch(),
+                            dosageText = t.dosageText,
+                            durationDays = t.durationDays,
+                            notes = t.notes,
                             createdAt = now
                         )
                     )
@@ -83,6 +93,16 @@ class TreatmentCatalogRepositoryImpl @Inject constructor(
     private fun newDisease(name: String, now: Long = System.currentTimeMillis()) = DiseaseTypeEntity(
         name = name,
         normalizedName = name.normalizedForSearch(),
+        createdAt = now
+    )
+
+    private fun newEntity(diseaseTypeId: Long, name: String, now: Long = System.currentTimeMillis()) = TreatmentEntity(
+        diseaseTypeId = diseaseTypeId,
+        name = name,
+        normalizedName = name.normalizedForSearch(),
+        dosageText = null,
+        durationDays = null,
+        notes = null,
         createdAt = now
     )
 }

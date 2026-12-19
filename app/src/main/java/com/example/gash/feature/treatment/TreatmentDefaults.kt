@@ -5,8 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.example.gash.R
 import com.example.gash.domain.model.DiseaseSeed
-import com.example.gash.domain.model.ProtocolSeed
-
+import com.example.gash.domain.model.TreatmentSeed
 
 @Composable
 fun rememberTreatmentSeeds(): List<DiseaseSeed> {
@@ -37,15 +36,15 @@ fun rememberTreatmentSeeds(): List<DiseaseSeed> {
         albendazole, ivermectin, eyeOintment, antitoxin
     ) {
         listOf(
-            DiseaseSeed(pneumonia, listOf(ProtocolSeed(oxytetracycline), ProtocolSeed(penStrep))),
-            DiseaseSeed(mastitis, listOf(ProtocolSeed(intramammary), ProtocolSeed(oxytetracycline))),
-            DiseaseSeed(footRot, listOf(ProtocolSeed(zincFootbath), ProtocolSeed(oxytetracycline))),
-            DiseaseSeed(diarrhea, listOf(ProtocolSeed(ors), ProtocolSeed(oxytetracycline))),
-            DiseaseSeed(bloat, listOf(ProtocolSeed(simethicone))),
-            DiseaseSeed(internalParasites, listOf(ProtocolSeed(albendazole), ProtocolSeed(ivermectin))),
-            DiseaseSeed(externalParasites, listOf(ProtocolSeed(ivermectin))),
-            DiseaseSeed(pinkEye, listOf(ProtocolSeed(eyeOintment))),
-            DiseaseSeed(enterotoxemia, listOf(ProtocolSeed(antitoxin)))
+            DiseaseSeed(pneumonia, listOf(TreatmentSeed(oxytetracycline), TreatmentSeed(penStrep))),
+            DiseaseSeed(mastitis, listOf(TreatmentSeed(intramammary), TreatmentSeed(oxytetracycline))),
+            DiseaseSeed(footRot, listOf(TreatmentSeed(zincFootbath), TreatmentSeed(oxytetracycline))),
+            DiseaseSeed(diarrhea, listOf(TreatmentSeed(ors), TreatmentSeed(oxytetracycline))),
+            DiseaseSeed(bloat, listOf(TreatmentSeed(simethicone))),
+            DiseaseSeed(internalParasites, listOf(TreatmentSeed(albendazole), TreatmentSeed(ivermectin))),
+            DiseaseSeed(externalParasites, listOf(TreatmentSeed(ivermectin))),
+            DiseaseSeed(pinkEye, listOf(TreatmentSeed(eyeOintment))),
+            DiseaseSeed(enterotoxemia, listOf(TreatmentSeed(antitoxin)))
         )
     }
 }

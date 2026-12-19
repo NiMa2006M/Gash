@@ -7,16 +7,9 @@ data class DiseaseType(
     val name: String
 )
 
-data class TreatmentProtocol(
+data class Treatment(
     val id: Long,
     val diseaseTypeId: Long,
-    val name: String,
-    val dosageText: String?,
-    val durationDays: Int?,
-    val notes: String?
-)
-
-data class TreatmentDetails(
     val name: String,
     val dosageText: String? = null,
     val durationDays: Int? = null,
@@ -30,9 +23,13 @@ data class TreatmentRequest(
     val herdId: Long?,
     val herdName: String?,
     val diseaseTypeId: Long,
-    val protocolId: Long?,
-    val details: TreatmentDetails,
-    val saveAsProtocol: Boolean
+    val diseaseName: String,
+    val treatmentId: Long?,
+    val treatmentName: String,
+    val dosageText: String?,
+    val durationDays: Int?,
+    val notes: String?,
+    val saveAsDefaults: Boolean
 )
 
 data class TreatmentSaved(
@@ -68,12 +65,18 @@ data class AnimalTreatment(
     val treatedAt: Long
 )
 
-data class DiseaseSeed(
-    val name: String,
-    val protocols: List<ProtocolSeed> = emptyList()
+data class TreatmentAnimal(
+    val animalId: Long,
+    val plaque: String?,
+    val rfidCode: String?
 )
 
-data class ProtocolSeed(
+data class DiseaseSeed(
+    val name: String,
+    val treatments: List<TreatmentSeed> = emptyList()
+)
+
+data class TreatmentSeed(
     val name: String,
     val dosageText: String? = null,
     val durationDays: Int? = null,

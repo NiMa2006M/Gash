@@ -30,19 +30,26 @@ fun TreatmentFormRoute(
             onDismissPicker = viewModel::onDismissPicker,
             onHerdSelected = viewModel::onHerdSelected,
             onDiseaseSelected = viewModel::onDiseaseSelected,
-            onNewDiseaseChange = viewModel::onNewDiseaseChange,
+            onDiseaseQueryChange = viewModel::onDiseaseQueryChange,
             onAddDisease = viewModel::onAddDisease,
-            onProtocolSelected = viewModel::onProtocolSelected,
-            onTreatmentNameChange = viewModel::onTreatmentNameChange,
+            onArchiveDiseaseClick = viewModel::onArchiveDiseaseClick,
+            onDismissArchiveDisease = viewModel::onDismissArchiveDisease,
+            onConfirmArchiveDisease = {
+                player?.play(FeedbackType.Warning)
+                viewModel.onConfirmArchiveDisease()
+            },
+            onTreatmentSelected = viewModel::onTreatmentSelected,
+            onTreatmentQueryChange = viewModel::onTreatmentQueryChange,
+            onAddTreatment = viewModel::onAddTreatment,
             onDosageChange = viewModel::onDosageChange,
             onDurationChange = viewModel::onDurationChange,
             onNotesChange = viewModel::onNotesChange,
-            onSaveAsProtocolChange = viewModel::onSaveAsProtocolChange,
-            onArchiveProtocolClick = viewModel::onArchiveProtocolClick,
-            onDismissArchiveProtocol = viewModel::onDismissArchiveProtocol,
-            onConfirmArchiveProtocol = {
+            onSaveAsDefaultsChange = viewModel::onSaveAsDefaultsChange,
+            onArchiveTreatmentClick = viewModel::onArchiveTreatmentClick,
+            onDismissArchiveTreatment = viewModel::onDismissArchiveTreatment,
+            onConfirmArchiveTreatment = {
                 player?.play(FeedbackType.Warning)
-                viewModel.onConfirmArchiveProtocol()
+                viewModel.onConfirmArchiveTreatment()
             },
             onSave = viewModel::onSave,
             onRecordAnother = viewModel::onRecordAnother

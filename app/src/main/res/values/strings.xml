@@ -96,6 +96,16 @@
     <string name="error_import_no_valid_rows">No valid rows found. Column A must be the tag and column B the weight.</string>
     <string name="error_import_file_unreadable">Could not read this file. Please choose an .xlsx Excel file.</string>
     <string name="error_invalid_import_date">Enter a valid date that is not in the future</string>
+    <string name="error_plaque_not_found">No active animal has this RFID or tag number</string>
+    <string name="error_plaque_ambiguous">More than one animal has this number. Use the RFID code instead</string>
+    <string name="error_empty_disease_name">Enter the disease name</string>
+    <string name="error_duplicate_disease_name">This disease already exists</string>
+    <string name="error_disease_not_found">This disease no longer exists</string>
+    <string name="error_empty_treatment_name">Enter the treatment name</string>
+    <string name="error_duplicate_treatment_name">This treatment already exists for this disease</string>
+    <string name="error_treatment_not_found">This treatment no longer exists</string>
+    <string name="error_treatment_target_missing">Select an animal or a group first</string>
+    <string name="error_herd_has_no_animals">This group has no active animals</string>
 
     <!-- HOME -->
     <string name="operation_milking">Milking</string>
@@ -106,8 +116,8 @@
     <string name="operation_drying">Drying</string>
     <string name="operation_insemination">Insemination</string>
     <string name="operation_weaning">Weaning</string>
-    <string name="operation_disease">Disease</string>
     <string name="operation_census">Census</string>
+    <string name="operation_treatment">Treatment</string>
 
     <string name="home_shortcut_weight">Weighing</string>
     <string name="home_shortcut_operations_census">Operations</string>
@@ -222,6 +232,8 @@
     <string name="animal_detail_vaccines_empty">No vaccine has been recorded for this animal yet</string>
     <string name="animal_detail_vaccines_stat">Vaccines</string>
     <string name="animal_detail_vaccine_operator">Operator: %1$s</string>
+    <string name="animal_detail_treatments_title">Treatments</string>
+    <string name="animal_detail_treatments_empty">No treatment has been recorded for this animal yet</string>
 
     <!-- ACCOUNT -->
     <string name="account_logout">Log Out</string>
@@ -608,7 +620,7 @@
     <string name="weighing_import_close">Close</string>
     <string name="weighing_import_advanced_hint">For experienced users: registers weights from an Excel file as a past weighing session.</string>
 
-    <!-- Treatment module -->
+    <!-- Treatment -->
     <string name="treatment_title">Treatment</string>
     <string name="treatment_hub_subtitle">Record and review treatments</string>
     <string name="treatment_hub_individual">Individual treatment</string>
@@ -619,7 +631,6 @@
     <string name="treatment_hub_history_desc">All recorded treatments</string>
     <string name="treatment_kind_individual">Individual</string>
     <string name="treatment_kind_group">Group</string>
-
     <string name="treatment_form_title_individual">Individual treatment</string>
     <string name="treatment_form_title_group">Group treatment</string>
     <string name="treatment_form_subtitle">Fill in the steps in order</string>
@@ -631,48 +642,46 @@
     <string name="treatment_group_none">No group</string>
     <string name="treatment_group_animals">%1$s animals</string>
     <string name="treatment_picker_group_title">Select group</string>
-    <string name="treatment_step_disease">Disease type</string>
+    <string name="treatment_step_disease">Disease</string>
     <string name="treatment_disease_placeholder">Select a disease</string>
     <string name="treatment_picker_disease_title">Select disease</string>
-    <string name="treatment_disease_new_hint">New disease name</string>
+    <string name="treatment_disease_search_hint">Search or add a disease</string>
+    <string name="treatment_disease_add">Add “%1$s”</string>
+    <string name="treatment_disease_empty">No disease yet. Type a name to add one</string>
+    <string name="treatment_remove_disease_title">Remove disease</string>
+    <string name="treatment_remove_disease_message">“%1$s” and its saved treatments will no longer be offered. Treatments already recorded keep their disease.</string>
     <string name="treatment_step_treatment">Treatment</string>
-    <string name="treatment_protocols_title">Saved protocols</string>
-    <string name="treatment_protocol_new">New treatment</string>
-    <string name="treatment_field_name">Treatment / drug name</string>
+    <string name="treatment_placeholder">Select a treatment</string>
+    <string name="treatment_picker_treatment_title">Select treatment</string>
+    <string name="treatment_picker_search_hint">Search or add a treatment</string>
+    <string name="treatment_picker_add">Add “%1$s”</string>
+    <string name="treatment_picker_empty">No treatment yet for this disease. Type a name to add one</string>
     <string name="treatment_field_dosage">Dose (e.g. 5 ml)</string>
     <string name="treatment_field_duration">Duration (days)</string>
     <string name="treatment_field_notes">Notes</string>
-    <string name="treatment_save_as_protocol">Save as a protocol for this disease</string>
-    <string name="treatment_remove_protocol">Remove this protocol</string>
-    <string name="treatment_remove_protocol_title">Remove protocol</string>
-    <string name="treatment_remove_protocol_message">“%1$s” will no longer be offered for this disease. Past treatments keep their record.</string>
+    <string name="treatment_remember_details">Remember these details for this treatment</string>
+    <string name="treatment_remove_title">Remove treatment</string>
+    <string name="treatment_remove_message">“%1$s” will no longer be offered for this disease. Treatments already recorded keep it.</string>
     <string name="treatment_btn_save">Save treatment</string>
     <string name="treatment_saved_title">Treatment recorded</string>
     <string name="treatment_saved_message">Recorded for %1$s animals.</string>
     <string name="treatment_saved_another">Record another</string>
     <string name="treatment_saved_done">Done</string>
     <string name="treatment_duration_days">%1$s days</string>
-
     <string name="treatment_history_title">Treatment history</string>
     <string name="treatment_history_subtitle">%1$s records</string>
     <string name="treatment_history_empty">No treatment has been recorded yet</string>
+    <string name="treatment_history_no_match">No treatment matches your search</string>
+    <string name="treatment_history_search_hint">Search treatment, group or plate</string>
     <string name="treatment_history_animals">%1$s animals</string>
     <string name="treatment_history_delete_title">Delete treatment record</string>
     <string name="treatment_history_delete_message">This record will also disappear from the profile of every animal it was recorded for.</string>
-
-    <string name="animal_detail_treatments_title">Treatments</string>
-    <string name="animal_detail_treatments_empty">No treatment has been recorded for this animal yet</string>
-
-    <string name="error_plaque_not_found">No active animal has this RFID or tag number</string>
-    <string name="error_plaque_ambiguous">More than one animal has this number. Use the RFID code instead</string>
-    <string name="error_empty_disease_name">Enter the disease name</string>
-    <string name="error_duplicate_disease_name">This disease already exists</string>
-    <string name="error_disease_not_found">This disease no longer exists</string>
-    <string name="error_empty_treatment_name">Enter the treatment name</string>
-    <string name="error_treatment_target_missing">Select an animal or a group first</string>
-    <string name="error_herd_has_no_animals">This group has no active animals</string>
-
-    <!-- Default diseases (editable by the user later) -->
+    <string name="treatment_filter_all">All</string>
+    <string name="treatment_detail_group">Group</string>
+    <string name="treatment_detail_dose">Dose</string>
+    <string name="treatment_detail_duration">Duration</string>
+    <string name="treatment_detail_notes">Notes</string>
+    <string name="treatment_detail_animals">Animals (%1$s)</string>
     <string name="treatment_seed_disease_pneumonia">Pneumonia</string>
     <string name="treatment_seed_disease_mastitis">Mastitis</string>
     <string name="treatment_seed_disease_foot_rot">Foot rot</string>

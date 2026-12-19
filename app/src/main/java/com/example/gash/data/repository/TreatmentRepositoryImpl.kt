@@ -5,6 +5,7 @@ import com.example.gash.core.database.entity.TreatmentOperationEntity
 import com.example.gash.core.database.entity.TreatmentRecordEntity
 import com.example.gash.data.mapper.toDomain
 import com.example.gash.domain.model.AnimalTreatment
+import com.example.gash.domain.model.TreatmentAnimal
 import com.example.gash.domain.model.TreatmentHistoryItem
 import com.example.gash.domain.model.TreatmentKind
 import com.example.gash.domain.repository.TreatmentRepository
@@ -26,7 +27,7 @@ class TreatmentRepositoryImpl @Inject constructor(
         kind: TreatmentKind,
         diseaseTypeId: Long,
         diseaseName: String,
-        protocolId: Long?,
+        treatmentId: Long?,
         treatmentName: String,
         dosageText: String?,
         durationDays: Int?,
@@ -38,7 +39,7 @@ class TreatmentRepositoryImpl @Inject constructor(
             kind = kind.name,
             diseaseTypeId = diseaseTypeId,
             diseaseName = diseaseName,
-            protocolId = protocolId,
+            treatmentId = treatmentId,
             treatmentName = treatmentName,
             dosageText = dosageText,
             durationDays = durationDays,
@@ -70,4 +71,7 @@ class TreatmentRepositoryImpl @Inject constructor(
 
     override fun observeAnimalTreatments(animalId: Long): Flow<List<AnimalTreatment>> =
         dao.observeAnimalTreatments(animalId).map { list -> list.map { it.toDomain() } }
+
+    override fun observeOperationAnimals(operationId: Long): Flow<List<TreatmentAnimal>> =
+        dao.observeOperationAnimals(operationId).map { list -> list.map { it.toDomain() } }
 }

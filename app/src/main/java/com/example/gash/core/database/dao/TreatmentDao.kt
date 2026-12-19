@@ -35,6 +35,12 @@ data class AnimalTreatmentRow(
     val treatedAt: Long
 )
 
+data class TreatmentAnimalRow(
+    val animalId: Long,
+    val plaque: String?,
+    val rfidCode: String?
+)
+
 @Dao
 interface TreatmentDao {
 
@@ -76,7 +82,6 @@ interface TreatmentDao {
     )
     fun observeAnimalTreatments(animalId: Long): Flow<List<AnimalTreatmentRow>>
 
-    /** Active animals whose RFID or any ear-tag equals [code]. More than one row means the code is ambiguous. */
     @Query(
         """
         SELECT DISTINCT a.id FROM animals a
@@ -93,4 +98,15 @@ interface TreatmentDao {
 
     @Query("SELECT id FROM animals WHERE herdId = :herdId AND expiredAt IS NULL ORDER BY id")
     suspend fun getActiveAnimalIdsByHerd(herdId: Long): List<Long>
+
+    @Query(
+        """
+        SELECT r.animalId AS animalId, r.plaque AS plaque,
+               (SELECT t.code FROM rfid_tags t WHERE t.animalId = r.animalId AND t.isActive = 1 LIMIT 1) AS rfidCode
+        FROM treatment_records r
+        WHERE r.operationId = :operationId
+        ORDER BY r.id
+        """
+    )
+    fun observeOperationAnimals(operationId: Long): Flow<List<TreatmentAnimalRow>>
 }

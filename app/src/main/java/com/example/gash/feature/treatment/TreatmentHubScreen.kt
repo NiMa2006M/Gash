@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,8 +34,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.gash.R
 import com.example.gash.core.operation.OperationHeader
+import com.example.gash.feature.weight.formatWeightCount
+import com.example.gash.feature.weight.rememberWeighingLocale
 import com.example.gash.ui.theme.GashBackground_GRAY
 import com.example.gash.ui.theme.GashGreen
 import com.example.gash.ui.theme.GashSurface
@@ -50,13 +54,15 @@ fun TreatmentHubRoute(
     viewModel: TreatmentHubViewModel = hiltViewModel()
 ) {
     val seeds = rememberTreatmentSeeds()
+    val historyCount by viewModel.historyCount.collectAsStateWithLifecycle()
+    val locale = rememberWeighingLocale()
     LaunchedEffect(seeds) { viewModel.seedDefaults(seeds) }
 
     Column(modifier = Modifier.fillMaxSize().background(GashBackground_GRAY)) {
         OperationHeader(
             title = stringResource(R.string.treatment_title),
             subtitle = stringResource(R.string.treatment_hub_subtitle),
-            iconRes = R.drawable.gash_home_icon_disease,
+            iconRes = R.drawable.gash_home_icon_treatment,
             onBack = onBack
         )
 
@@ -71,19 +77,20 @@ fun TreatmentHubRoute(
             HubCard(
                 titleRes = R.string.treatment_hub_individual,
                 descriptionRes = R.string.treatment_hub_individual_desc,
-                iconRes = R.drawable.icon_animal_add,
+                iconRes = R.drawable.icon_treatment_individual,
                 onClick = onIndividualClick
             )
             HubCard(
                 titleRes = R.string.treatment_hub_group,
                 descriptionRes = R.string.treatment_hub_group_desc,
-                iconRes = R.drawable.icon_herd_management,
+                iconRes = R.drawable.icon_treatment_group,
                 onClick = onGroupClick
             )
             HubCard(
                 titleRes = R.string.treatment_hub_history,
                 descriptionRes = R.string.treatment_hub_history_desc,
-                iconRes = R.drawable.icon_operations_census,
+                iconRes = R.drawable.icon_treatment_history,
+                badge = historyCount.takeIf { it > 0 }?.let { formatWeightCount(it, locale) },
                 onClick = onHistoryClick
             )
         }
@@ -95,7 +102,8 @@ private fun HubCard(
     @StringRes titleRes: Int,
     @StringRes descriptionRes: Int,
     @DrawableRes iconRes: Int,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    badge: String? = null
 ) {
     Row(
         modifier = Modifier
@@ -130,6 +138,16 @@ private fun HubCard(
                 fontSize = 12.sp,
                 color = GashTextSecondary
             )
+        }
+        if (badge != null) {
+            Spacer(Modifier.width(12.dp))
+            Box(
+                modifier = Modifier
+                    .background(GashGreen.copy(alpha = 0.12f), RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp, vertical = 4.dp)
+            ) {
+                Text(text = badge, color = GashGreen, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+            }
         }
     }
 }

@@ -92,7 +92,7 @@ fun GashApp(viewModel: GashAppViewModel = hiltViewModel()) {
                     when (operation) {
                         HomeOperation.VACCINATION -> navController.navigate(GashRoute.Vaccination)
                         HomeOperation.CENSUS -> navController.navigate(GashRoute.Census)
-                        HomeOperation.DISEASE -> navController.navigate(GashRoute.Treatment)
+                        HomeOperation.TREATMENT -> navController.navigate(GashRoute.Treatment)
                         else -> Unit
                     }
                 }

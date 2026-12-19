@@ -1,6 +1,7 @@
 package com.example.gash.domain.repository
 
 import com.example.gash.domain.model.AnimalTreatment
+import com.example.gash.domain.model.TreatmentAnimal
 import com.example.gash.domain.model.TreatmentHistoryItem
 import com.example.gash.domain.model.TreatmentKind
 import kotlinx.coroutines.flow.Flow
@@ -13,7 +14,7 @@ interface TreatmentRepository {
         kind: TreatmentKind,
         diseaseTypeId: Long,
         diseaseName: String,
-        protocolId: Long?,
+        treatmentId: Long?,
         treatmentName: String,
         dosageText: String?,
         durationDays: Int?,
@@ -23,9 +24,9 @@ interface TreatmentRepository {
     ): Long
 
     suspend fun addRecords(operationId: Long, animals: List<Pair<Long, String?>>)
-
     suspend fun deleteOperation(operationId: Long)
 
     fun observeHistory(): Flow<List<TreatmentHistoryItem>>
     fun observeAnimalTreatments(animalId: Long): Flow<List<AnimalTreatment>>
+    fun observeOperationAnimals(operationId: Long): Flow<List<TreatmentAnimal>>
 }

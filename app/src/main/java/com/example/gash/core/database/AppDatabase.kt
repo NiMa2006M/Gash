@@ -20,7 +20,7 @@ import com.example.gash.core.database.entity.DiseaseTypeEntity
 import com.example.gash.core.database.entity.HerdEntity
 import com.example.gash.core.database.entity.RfidTagEntity
 import com.example.gash.core.database.entity.TreatmentOperationEntity
-import com.example.gash.core.database.entity.TreatmentProtocolEntity
+import com.example.gash.core.database.entity.TreatmentEntity
 import com.example.gash.core.database.entity.TreatmentRecordEntity
 import com.example.gash.core.database.entity.VaccinationOperationEntity
 import com.example.gash.core.database.entity.VaccinationRecordEntity
@@ -41,7 +41,7 @@ import com.example.gash.core.database.entity.WeightRecordEntity
         CensusRecordEntity::class,
         WeighingSessionEntity::class,
         DiseaseTypeEntity::class,
-        TreatmentProtocolEntity::class,
+        TreatmentEntity::class,
         TreatmentOperationEntity::class,
         TreatmentRecordEntity::class
     ],

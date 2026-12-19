@@ -49,6 +49,8 @@ sealed class DomainError(cause: Throwable? = null) : Exception(cause) {
     data object DuplicateDiseaseName : DomainError()
     data object DiseaseNotFound : DomainError()
     data object EmptyTreatmentName : DomainError()
+    data object DuplicateTreatmentName : DomainError()
+    data object TreatmentNotFound : DomainError()
     data object TreatmentTargetMissing : DomainError()
     data object HerdHasNoAnimals : DomainError()
     class Unknown(cause: Throwable? = null) : DomainError(cause)

@@ -6,7 +6,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 @Entity(
-    tableName = "treatment_protocols",
+    tableName = "treatments",
     foreignKeys = [
         ForeignKey(
             entity = DiseaseTypeEntity::class,
@@ -15,13 +15,17 @@ import androidx.room.PrimaryKey
             onDelete = ForeignKey.CASCADE
         )
     ],
-    indices = [Index("diseaseTypeId")]
+    indices = [
+        Index("diseaseTypeId"),
+        Index(value = ["diseaseTypeId", "normalizedName"], unique = true)
+    ]
 )
-data class TreatmentProtocolEntity(
+data class TreatmentEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Long = 0,
     val diseaseTypeId: Long,
     val name: String,
+    val normalizedName: String,
     val dosageText: String?,
     val durationDays: Int?,
     val notes: String?,

@@ -2,7 +2,7 @@ package com.example.gash.core.database
 
 const val DATABASE_NAME = "gash.db"
 
-const val DATABASE_VERSION = 10
+const val DATABASE_VERSION = 12
 
 const val DATABASE_BASELINE_VERSION = 9
 

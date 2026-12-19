@@ -32,6 +32,8 @@ fun DomainError.toUiText(): UiText = when (this) {
     is DomainError.DuplicateDiseaseName -> UiText.StringResource(R.string.error_duplicate_disease_name)
     is DomainError.DiseaseNotFound -> UiText.StringResource(R.string.error_disease_not_found)
     is DomainError.EmptyTreatmentName -> UiText.StringResource(R.string.error_empty_treatment_name)
+    is DomainError.DuplicateTreatmentName -> UiText.StringResource(R.string.error_duplicate_treatment_name)
+    is DomainError.TreatmentNotFound -> UiText.StringResource(R.string.error_treatment_not_found)
     is DomainError.TreatmentTargetMissing -> UiText.StringResource(R.string.error_treatment_target_missing)
     is DomainError.HerdHasNoAnimals -> UiText.StringResource(R.string.error_herd_has_no_animals)
     is DomainError.Unknown -> UiText.StringResource(R.string.common_error_unknown)

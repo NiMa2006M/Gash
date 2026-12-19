@@ -50,7 +50,8 @@ enum class HomeOperation(
         iconRes = R.drawable.gash_home_icon_hoof_trimming
     ),
 
-    DISEASE(
-        labelRes = R.string.operation_disease
+    TREATMENT(
+        labelRes = R.string.operation_treatment,
+        iconRes = R.drawable.gash_home_icon_treatment
     )
 }
